@@ -28,6 +28,8 @@ async function test(browser, lang) {
     await first.click()
     assert.equal(await page.locator('h3:target').textContent(), expected[0])
     assert.equal(await page.locator('article h3').count(), 12)
+    assert.equal(await page.locator('.benefits details[open]').count(), 1)
+    assert.equal(await page.locator('.benefits summary').count(), 8)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
     assert(requests.some(([p, s]) => p.endsWith('.parquet') && s === 206))
     assert(
@@ -69,6 +71,15 @@ async function test(browser, lang) {
     await page.waitForFunction(() =>
       document.querySelector('output').textContent.includes('SELECT'),
     )
+    await page.click('[data-view="sql"]')
+    await rows(3)
+    assert.deepEqual(
+      await page.locator('#rows td:last-child').allTextContents(),
+      ['7', '3', '1'],
+    )
+    await page.click('[data-view="search"]')
+    assert.equal(await page.inputValue('input'), 'SQL')
+    await page.waitForFunction(() => document.querySelector('#rows a'))
     for (const width of [320, 390, 768, 1013, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       assert(

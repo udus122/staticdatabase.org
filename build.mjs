@@ -1,3 +1,4 @@
+import { illustrate } from './benefits.mjs'
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
@@ -56,13 +57,15 @@ for (const lang of ['en', 'ja']) {
   let html = template
     .replaceAll(/{{(\w+)}}/g, (_, key) => vars[key])
     .replace('<!--guide-->', () =>
-      marked
-        .parse(source)
-        .replaceAll('<h3>', () => '<h3 id="section-' + ++headingIndex + '">')
-        .replace(
-          '<h2>' + ui.uses + '</h2>',
-          '<h2 id="uses">' + ui.uses + '</h2>',
-        ),
+      illustrate(
+        marked
+          .parse(source)
+          .replaceAll('<h3>', () => '<h3 id="section-' + ++headingIndex + '">')
+          .replace(
+            '<h2>' + ui.uses + '</h2>',
+            '<h2 id="uses">' + ui.uses + '</h2>',
+          ),
+      ),
     )
   // The sample baseline omits the third benefit in both languages.
   const added = sections.filter((s) => s.category === ui.principles)[2]
@@ -78,7 +81,15 @@ for (const lang of ['en', 'ja']) {
       stdio: ['pipe', 'pipe', 'inherit'],
     }),
   )
-  for (const [version, id] of Object.entries(ids))
-    html = html.replace('HASH-' + version, id)
+  for (const [version, id] of Object.entries(ids)) {
+    const counts = [ui.principles, ui.uses, ui.limits].map(
+      (category) =>
+        snapshots[version].filter((row) => row.category === category).length,
+    )
+    html = html.replace(
+      'data-id="HASH-' + version + '"',
+      'data-id="' + id + '" data-counts="' + counts.join(',') + '"',
+    )
+  }
   writeFileSync(dir + '/index.html', html)
 }

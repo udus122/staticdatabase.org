@@ -26,6 +26,12 @@ function show({ columns, values, error }) {
       if (index && columns[column] === 'title' && headings.has(value)) {
         const link = document.createElement('a')
         link.href = '#' + headings.get(value)
+        link.onclick = () => {
+          const detail = document
+            .getElementById(headings.get(value))
+            .closest('details')
+          if (detail) detail.open = true
+        }
         link.textContent = value
         cell.append(link)
       } else cell.textContent = value ?? 'NULL'
@@ -71,7 +77,24 @@ function run() {
     seq: ++seq,
   })
 }
+function drawFlow() {
+  const counts = version.selectedOptions[0].dataset.counts
+    .split(',')
+    .map(Number)
+  $('#sourceVersion').textContent = 'v' + version.value
+  $('.reply').textContent = messages.answer.replace('{n}', counts[0])
+  $('#chart').replaceChildren(
+    ...counts.map((n, i) => {
+      const bar = document.createElement('span')
+      bar.style.width = (n / Math.max(...counts)) * 81 + '%'
+      bar.textContent = n
+      bar.title = category.options[i].text + ' · ' + n
+      return bar
+    }),
+  )
+}
 function load() {
+  drawFlow()
   worker?.terminate()
   const id = version.selectedOptions[0].dataset.id
   $('#size').textContent = ''
@@ -137,3 +160,12 @@ sql.onkeydown = (e) => {
 }
 $('.cta').onclick = () => switchMode('sql')
 switchMode('filter')
+for (const link of document.querySelectorAll('[data-view]')) {
+  link.onclick = () => {
+    if (link.dataset.view === 'sql')
+      sql.value =
+        'SELECT category, COUNT(*) AS total\nFROM sections GROUP BY category\nORDER BY total DESC;'
+    else search.value = 'SQL'
+    switchMode(link.dataset.view)
+  }
+}

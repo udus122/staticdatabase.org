@@ -104,7 +104,7 @@ small {
   letter-spacing: 0.19em;
 }
 h1 {
-  font-size: clamp(40px, 5.2vw, 68px);
+  font-size: clamp(40px, 5vw, 63px);
   letter-spacing: -0.055em;
   line-height: 1.08;
   margin: 12px 0 18px;
@@ -441,4 +441,226 @@ article h3:target {
   background: #f0eaff;
   border-radius: 5px;
   outline: 5px solid #f0eaff;
+}
+.hero > div {
+  width: 51%;
+}
+.flow {
+  width: 48%;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 500/356;
+  margin: 0;
+  container-type: inline-size;
+}
+.hero .flow svg {
+  position: static;
+  width: 100%;
+  filter: none;
+}
+.hero .flow .routes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.source {
+  position: absolute;
+  top: 72%;
+  left: 0;
+  width: 38%;
+  text-align: center;
+  font:
+    bold 3.25cqw/1.6 Menlo,
+    monospace;
+  color: #392569;
+}
+#sourceVersion {
+  color: #7648ce;
+  font-size: 2.85cqw;
+}
+.destinations {
+  position: absolute;
+  inset: 3% 1% 3% 53%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3.8%;
+}
+.destinations > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fffffffa;
+  border: 1px solid #d9d0f6;
+  border-radius: 3cqw;
+  padding: 1.7cqw 3cqw;
+  box-shadow: 0 1.3cqw 3cqw #3e18880d;
+  gap: 1.5cqw;
+}
+.destinations a:hover {
+  border-color: #9863f7;
+  transform: translateY(-2px);
+}
+.destinations strong {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  font-size: 3.15cqw;
+  line-height: 1.25;
+}
+.hero .destinations svg {
+  width: 4cqw;
+  height: 4cqw;
+  fill: none;
+  stroke: #7041ef;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mockSearch,
+.reply {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8cqw 1.6cqw;
+  background: #f4f0ff;
+  color: #5326ae;
+  border-radius: 1cqw;
+  font-size: 2.94cqw;
+}
+.mockSearch {
+  font-family: monospace;
+  color: #392569;
+  background: white;
+  border: 1px solid #e1daf5;
+}
+.destinations small {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-size: 2.4cqw;
+  color: #776892;
+}
+.bars {
+  display: grid;
+  gap: 1.2cqw;
+}
+.bars span {
+  height: 1.65cqw;
+  background: #7544ed;
+  border-radius: 0 1cqw 1cqw;
+  text-indent: calc(100% + 1.6cqw);
+  font: 600 2.45cqw/1.65cqw Arial;
+  color: #493971;
+}
+.bars span:nth-child(2) {
+  background: #a583ff;
+}
+.bars span:last-child {
+  background: #c3afff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: flow 2.6s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -58;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .hero > div {
+    width: 100%;
+  }
+  .hero p {
+    max-width: 34em;
+  }
+  .flow {
+    width: min(100%, 480px);
+  }
+  h1 {
+    font-size: min(9.3vw, 56px);
+  }
+}
+article {
+  max-width: 960px;
+}
+article > p {
+  max-width: 730px;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 30px 0;
+  align-items: start;
+}
+.benefits details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  font-size: 16px;
+}
+.benefits summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  padding: 20px 18px;
+}
+.benefits summary::-webkit-details-marker {
+  display: none;
+}
+.benefits summary:after {
+  content: '+';
+  font: 22px Arial;
+  color: var(--purple);
+  margin-left: auto;
+}
+.benefits details[open] summary:after {
+  content: '−';
+}
+.benefits details:hover,
+.benefits details[open] {
+  border-color: #b599ff;
+  background: #faf8ff;
+}
+.benefits h3 {
+  font-size: 16px;
+  color: #271d40;
+  line-height: 1.5;
+  margin: 0;
+}
+.benefits svg {
+  flex: none;
+  width: 62px;
+  stroke: #7041ef;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 2.8;
+}
+.benefits .fill {
+  fill: #dfd2ff;
+}
+.benefits p {
+  margin: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+@media (max-width: 800px) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+  .benefits summary {
+    padding: 14px;
+  }
+  .benefits svg {
+    width: 48px;
+  }
+  .benefits h3 {
+    font-size: 15px;
+  }
 }

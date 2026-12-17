@@ -34,7 +34,7 @@ for (const lang of ['en', 'ja']) {
   let category, section
   for (const token of marked.lexer(source)) {
     if (token.type === 'heading' && token.depth === 2) {
-      category = token.text
+      category = token.text === ui.why ? ui.principles : token.text
       section = null
     }
     if (token.type === 'heading' && token.depth === 3) {

@@ -417,3 +417,10 @@ details a,
 #metrics {
   margin-bottom: 6px;
 }
+#rows td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#rows th {
+  min-width: 5em;
+}

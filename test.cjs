@@ -39,7 +39,10 @@ async function test(browser, lang) {
     await page.selectOption('#version', '1.1')
     assert.deepEqual(await rows(3), expected)
     await page.click('[data-mode=search]')
-    await page.fill('input', ja ? 'バージョンを管理する' : 'Version your data')
+    await page.fill(
+      'input',
+      ja ? '更新前の数字を再現する' : 'Reproduce past results',
+    )
     await rows(1)
     await page.fill('input', 'zzzzzz')
     await rows(0)
@@ -52,6 +55,7 @@ async function test(browser, lang) {
     await page.fill('textarea', 'SELECT count(*) FROM sections')
     await page.click('#run')
     assert.deepEqual(await rows(1), ['6'])
+    assert.match(await page.locator('#size').textContent(), / 0 B$/)
     await page.selectOption('#version', '1.0')
     await page.waitForFunction(
       () => document.querySelector('#rows td')?.textContent === '5',

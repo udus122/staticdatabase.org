@@ -1,35 +1,31 @@
-## Principles
+## Why use a static database?
 
-A static database is a set of files that people can query in their own environment. Build a snapshot, publish it to any file host, and let readers decide which questions to ask.
+A static database is a set of files that readers can query on their own devices. You decide which data to publish. Readers decide how to explore it.
 
-The host serves files. A browser or another application selects rows, joins tables, and calculates totals.
+### Skip database maintenance
 
-For example, a city can publish a Parquet file on its website. Readers can use DuckDB-Wasm to analyze it. Other formats and query engines work too.
+Serve a snapshot from the same storage you use for your website. A CDN can cache the files, and each reader’s device runs the queries. As more people visit, you can serve the same files without provisioning a database server for their queries.
 
-### Publish static files
+### Explore without a new API
 
-Choose a format that fits your data, such as JSON, SQLite, or Parquet. You can serve these files from the same host as a static website.
+Suppose a report shows yearly totals and you want a monthly breakdown. If the published data includes dates, change the SQL in your browser. You can answer the question without asking the publisher to build a new endpoint.
 
-### Query locally
+### Reproduce past results
 
-In this guide, FDL.js uses HTTP Range to read the title and category columns from Parquet. Your browser filters the rows. SQL and text search also read the body column. Only SQL queries load SQLite.
-
-### Version your data
-
-Publish a new snapshot when the data changes. Keep previous snapshots at their own URLs so readers can choose when to update.
+Give each snapshot its own URL. Share a query with the version you used, and a colleague can check your numbers even after the next update. Keep the old files available for as long as readers need them.
 
 ## Use cases
 
-### Search documentation
+### Add search to a documentation site
 
-This site turns Markdown headings and paragraphs into a table at build time. Switch to Search in the demo to find sections by keyword in that same table.
+This guide turns Markdown headings and paragraphs into a table at build time. The same files power the category filter, keyword search, and SQL editor. The site runs without a separate search service.
 
-### Reproduce a report
+### Let readers explore a report
 
-Publish the SQL and the exact data version behind a report. Readers can reproduce your results and try different filters.
+Publish the data behind a chart alongside the report. Readers can filter by region, change the date range, or compare releases without waiting for another export.
 
 ## Limits
 
-### Check access and size
+### Check who can read the files
 
-Readers can inspect every row in a downloaded file. Row-level permissions and concurrent inventory updates need additional infrastructure. For large files, check bandwidth and memory use on the devices your readers use.
+Anyone who can download a file can inspect every row. Publish only data those readers may access. Applications that need per-user permissions or frequent concurrent writes need additional infrastructure. Check download size and device memory before shipping large datasets.

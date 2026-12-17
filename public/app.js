@@ -69,13 +69,17 @@ function load() {
   $('#file').textContent = 'tables.json ↗'
   $('#record').href = root + 'versions/' + id + '/version.json'
   $('#record').textContent = 'FDL · ' + id + ' ↗'
+  let previous = null
   worker = new Worker('/worker.js')
   worker.onerror = () => fail(messages.failed)
   worker.onmessage = ({ data }) => {
     if (data.seq !== seq) return
     const { parquet, metadata, ranges, whole } = data.stats
+    const total = parquet + metadata
+    const label = previous === null ? messages.initial : messages.extra
     $('#size').textContent =
-      'FDL.js · ' + (parquet + metadata).toLocaleString() + ' B'
+      label + ' ' + (total - (previous ?? 0)).toLocaleString() + ' B'
+    previous = total
     $('#metrics').textContent =
       'Parquet ' +
       parquet +

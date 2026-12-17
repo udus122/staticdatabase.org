@@ -17,7 +17,7 @@ Open [English](http://127.0.0.1:8788/) or [Japanese](http://127.0.0.1:8788/ja/).
 
 ## Data flow
 
-1. build.mjs renders Markdown and extracts one row per third-level heading. The demo compares two sample snapshots. 1.0 omits the third principle. 1.1 includes every section.
+1. build.mjs renders Markdown and extracts one row per third-level heading. The demo compares two sample snapshots. 1.0 omits the third benefit. 1.1 includes every section.
 2. build_data.py writes the rows into DuckLake with inlining disabled. The pinned FDL CLI commits and pushes to a local folder under dist/data for each language. No remote is configured. Identical inputs reuse their stored version IDs. A clean build creates fresh IDs. The sample labels are local to a build.
 3. The HTML pins both FDL IDs. The worker opens an exact ID, reads main.sections via FDL.js, and filters two columns. Search loads all columns and performs substring matching. SQL lazily loads sql.js and copies the same rows into a read-only SQLite database. It accepts a single SELECT or WITH query and displays up to 500 rows.
 4. Counters sum successful data and metadata response bodies consumed since selecting a version, including cached responses. They exclude HTTP headers, scripts, and WASM. A host that ignores Range may send the whole file multiple times.

@@ -5,6 +5,12 @@ const version = $('#version'),
   output = $('output')
 const messages = JSON.parse($('#messages').textContent)
 const ja = document.documentElement.lang === 'ja'
+const headings = new Map(
+  [...document.querySelectorAll('article h3')].map((h) => [
+    h.textContent,
+    h.id,
+  ]),
+)
 function show({ columns, values, error }) {
   clearTimeout(timeout)
   $('#rows').replaceChildren()
@@ -15,9 +21,14 @@ function show({ columns, values, error }) {
   const table = document.createElement('table')
   for (const [index, row] of [columns, ...values].entries()) {
     const tr = table.insertRow()
-    for (const value of row) {
+    for (const [column, value] of row.entries()) {
       const cell = document.createElement(index ? 'td' : 'th')
-      cell.textContent = value ?? 'NULL'
+      if (index && columns[column] === 'title' && headings.has(value)) {
+        const link = document.createElement('a')
+        link.href = '#' + headings.get(value)
+        link.textContent = value
+        cell.append(link)
+      } else cell.textContent = value ?? 'NULL'
       tr.append(cell)
     }
   }

@@ -23,7 +23,11 @@ async function test(browser, lang) {
     return page.locator('#rows td:first-child').allTextContents()
   }
   try {
-    const expected = await rows(3)
+    const expected = await rows(8)
+    const first = page.locator('#rows a').first()
+    await first.click()
+    assert.equal(await page.locator('h3:target').textContent(), expected[0])
+    assert.equal(await page.locator('article h3').count(), 12)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
     assert(requests.some(([p, s]) => p.endsWith('.parquet') && s === 206))
     assert(
@@ -31,13 +35,13 @@ async function test(browser, lang) {
     )
     console.log(lang, expected, await page.locator('#metrics').textContent())
     await page.selectOption('#category', { index: 1 })
-    await rows(2)
-    await page.selectOption('#category', { index: 0 })
     await rows(3)
+    await page.selectOption('#category', { index: 0 })
+    await rows(8)
     await page.selectOption('#version', '1.0')
-    await rows(2)
+    await rows(7)
     await page.selectOption('#version', '1.1')
-    assert.deepEqual(await rows(3), expected)
+    assert.deepEqual(await rows(8), expected)
     await page.click('[data-mode=search]')
     await page.fill(
       'input',
@@ -47,18 +51,18 @@ async function test(browser, lang) {
     await page.fill('input', 'zzzzzz')
     await rows(0)
     await page.fill('input', '')
-    await rows(6)
+    await rows(12)
     assert(!requests.some(([p]) => p.includes('sql-wasm')))
     await page.click('[data-mode=sql]')
-    assert.deepEqual(await rows(3), expected)
+    assert.deepEqual(await rows(8), expected)
     assert(requests.some(([p]) => p.endsWith('.wasm')))
     await page.fill('textarea', 'SELECT count(*) FROM sections')
     await page.click('#run')
-    assert.deepEqual(await rows(1), ['6'])
+    assert.deepEqual(await rows(1), ['12'])
     assert.match(await page.locator('#size').textContent(), / 0 B$/)
     await page.selectOption('#version', '1.0')
     await page.waitForFunction(
-      () => document.querySelector('#rows td')?.textContent === '5',
+      () => document.querySelector('#rows td')?.textContent === '11',
     )
     await page.fill('textarea', 'DELETE FROM sections')
     await page.click('#run')
@@ -75,7 +79,7 @@ async function test(browser, lang) {
       )
     }
     await page.click('.language')
-    await rows(3)
+    await rows(8)
     assert.equal(
       await page.locator('html').getAttribute('lang'),
       ja ? 'en' : 'ja',

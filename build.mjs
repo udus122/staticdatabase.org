@@ -52,19 +52,21 @@ for (const lang of ['en', 'ja']) {
     lang,
     messages: JSON.stringify(ui).replaceAll('<', '\\u003c'),
   }
+  let headingIndex = 0
   let html = template
     .replaceAll(/{{(\w+)}}/g, (_, key) => vars[key])
     .replace('<!--guide-->', () =>
       marked
         .parse(source)
+        .replaceAll('<h3>', () => '<h3 id="section-' + ++headingIndex + '">')
         .replace(
           '<h2>' + ui.uses + '</h2>',
           '<h2 id="uses">' + ui.uses + '</h2>',
         ),
     )
-  // The sample baseline omits the third principle in both languages.
+  // The sample baseline omits the third benefit in both languages.
   const added = sections.filter((s) => s.category === ui.principles)[2]
-  if (!added) throw Error('The version demo requires three principles')
+  if (!added) throw Error('The version demo requires three benefits')
   const snapshots = {
     '1.0': sections.filter((s) => s !== added),
     1.1: sections,

@@ -234,7 +234,7 @@ input {
 }
 #rows {
   overflow: auto;
-  max-height: 240px;
+  max-height: 360px;
 }
 table {
   width: 100%;
@@ -423,4 +423,22 @@ details a,
 }
 #rows th {
   min-width: 5em;
+}
+#rows a {
+  color: #5430b2;
+  text-decoration: underline;
+  text-decoration-color: #d9ccfa;
+  text-underline-offset: 3px;
+}
+#rows a:hover {
+  text-decoration-color: currentColor;
+}
+#rows th {
+  position: sticky;
+  top: 0;
+}
+article h3:target {
+  background: #f0eaff;
+  border-radius: 5px;
+  outline: 5px solid #f0eaff;
 }

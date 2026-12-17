@@ -1,0 +1,4 @@
+node_modules/
+public/sql-*
+public/LICENSE*
+public/index.html

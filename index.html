@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Database | ファイルで配るデータベース</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="#" class="brand"><i></i>Static Database</a><nav><a href="#demo">デモ</a><a href="#guide">基本原則</a><a href="#uses">用途</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Build once. Query anywhere.</small>
+<h1>ファイルで配る、<br><em>データベース。</em></h1>
+<p>静的ファイルを好きな場所に置いて、自由にクエリを実行。<br>ブラウザでも、サーバーでも、同じデータを使えます。</p>
+<a class="cta" href="#demo">SQL を試す　↓</a><a class="more" href="#guide">仕組みを読む　→</a></div>
+<svg viewBox="0 0 420 340" aria-hidden="true">
+<defs>
+<linearGradient id="face" x2="1" y2=".5"><stop stop-color="#e7dfff"/><stop offset="1" stop-color="#9566fc"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#995fff"/><stop offset=".5" stop-color="#7240f7"/><stop offset=".51" stop-color="#4215b2"/><stop offset="1" stop-color="#8752fa"/></linearGradient>
+<pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 18 36 0 72 18 36 36Z" fill="none" stroke="#d6c7ff" stroke-width=".7"/></pattern>
+<g id="layer"><path d="M-144 0v14q0 5 10 10L-14 84q14 7 28 0l120-60q10-5 10-10V0" fill="url(#side)"/>
+<path d="M-134 -9 -14 -69Q0 -76 14 -69L134 -9Q154 0 134 9L14 69Q0 76 -14 69L-134 9Q-154 0 -134 -9Z" fill="url(#face)" stroke="white" stroke-width="2"/>
+<path d="M-115 25l14 7m6 3 5 2.5" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<rect width="420" height="340" fill="url(#grid)" style="mask-image:radial-gradient(ellipse,#000 40%,transparent 73%)"/>
+<g transform="translate(210 107)"><use href="#layer" y="118"/><use href="#layer" y="59"/><use href="#layer"/>
+<g transform="matrix(.96 .48 -1 .5 0 0)" fill="none" stroke="white" stroke-width="6"><rect x="-43" y="-36" width="86" height="72" rx="6"/><path d="M-43 -11H43M-43 12H43M-14 -36V36M15 -36V36"/></g>
+</g></svg>
+</section>
+<section id="demo">
+<div class="bar"><h2>郵便番号で町名を探す</h2><label>データ <select id="version"><option>1.0.0</option><option>1.0.1</option></select></label></div>
+<div class="panes"><div class="editor">
+<div class="tabs"><button aria-pressed="true">SQL</button><button aria-pressed="false">検索</button></div>
+<textarea aria-label="SQL" spellcheck="false" rows="3">SELECT postal_code, town
+FROM postal_codes
+WHERE postal_code LIKE '001%';</textarea>
+<input hidden aria-label="郵便番号の前方一致" value="001" placeholder="郵便番号を入力">
+<button id="run">▶　実行</button>
+</div><div class="results"><div class="status"><strong>実行結果</strong><span id="size"></span><output></output></div><div id="rows"></div></div></div>
+<footer>架空のデータです。1.0.1 に切り替えると、青葉町が青葉台に変わります。<a id="file"></a></footer>
+</section>
+<article id="guide"><!--guide--></article>
+</main>
+<script src="app.js"></script>
+</html>

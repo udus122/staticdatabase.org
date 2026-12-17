@@ -2,3 +2,9 @@ node_modules/
 public/sql-*
 public/LICENSE*
 public/index.html
+public/guide-1.1.json
+public/guide-1.0.json
+public/ja/
+
+.venv/
+dist/

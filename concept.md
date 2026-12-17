@@ -1,33 +1,35 @@
-## Static Database とは
+## Principles
 
-Static Database は、データベースを静的ファイルとしてビルドし、任意のストレージから配布する仕組みです。利用者は必要なデータを取得し、自分の環境でクエリを実行します。
+A static database is a set of files that people can query in their own environment. Build a snapshot, publish it to any file host, and let readers decide which questions to ask.
 
-配布元が受け取るのはファイルの取得リクエストだけです。どの行を選び、どう集計するかは、ブラウザや手元のアプリが決めます。
+The host serves files. A browser or another application selects rows, joins tables, and calculates totals.
 
-たとえば、自治体が集計用の Parquet ファイルを自分のサイトで公開し、読者が DuckDB-Wasm で分析する構成もその一例です。特定の製品やファイル形式に依存しません。
+For example, a city can publish a Parquet file on its website. Readers can use DuckDB-Wasm to analyze it. Other formats and query engines work too.
 
-### 01　ファイルとして配る
+### Publish static files
 
-JSON、SQLite、Parquet など、用途に合わせた形式でデータを用意します。静的サイトと同じように、ファイルを置ける場所から配布できます。
+Choose a format that fits your data, such as JSON, SQLite, or Parquet. You can serve these files from the same host as a static website.
 
-### 02　手元で問い合わせる
+### Query locally
 
-検索や SQL を利用者の環境で実行します。このデモでは選んだ JSON を丸ごと読み込みます。検索語や SQL を変えても、同じバージョンなら追加の通信は発生しません。大きなデータでは、ファイル形式と配布先が対応していれば、HTTP Range で必要な範囲だけを取得できます。
+In this guide, FDL.js uses HTTP Range to read the title and category columns from Parquet. Your browser filters the rows. SQL and text search also read the body column. Only SQL queries load SQLite.
 
-### 03　更新は新しいファイルで届ける
+### Version your data
 
-データの更新時には、新しいスナップショットを作ります。前のファイルを残し、バージョンごとに URL を分けると、利用者は更新のタイミングを選べます。
+Publish a new snapshot when the data changes. Keep previous snapshots at their own URLs so readers can choose when to update.
 
-## どんな用途に向いている？
+## Use cases
 
-### 郵便番号から町名を探す
+### Search documentation
 
-住所入力フォームで、配布済みの辞書を使って候補を表示します。町名が変わったときは辞書を差し替えます。
+This site turns Markdown headings and paragraphs into a table at build time. Switch to Search in the demo to find sections by keyword in that same table.
 
-### 統計レポートの数字を再現する
+### Reproduce a report
 
-レポートと一緒に、集計に使ったデータのバージョンと SQL を公開します。読者は同じ数字を再現し、条件を変えて確かめられます。
+Publish the SQL and the exact data version behind a report. Readers can reproduce your results and try different filters.
 
-### 採用する前に
+## Limits
 
-利用者は取得したファイルの全行を読めます。行ごとのアクセス制御や、複数人が同時に書き込む在庫管理には別の仕組みが必要です。データが大きいときは、転送量と端末のメモリ使用量も確認します。
+### Check access and size
+
+Readers can inspect every row in a downloaded file. Row-level permissions and concurrent inventory updates need additional infrastructure. For large files, check bandwidth and memory use on the devices your readers use.

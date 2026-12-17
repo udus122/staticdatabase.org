@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="ja">
+<html lang="{{lang}}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Static Database | ファイルで配るデータベース</title>
-<link rel="stylesheet" href="style.css">
-<header><a href="#" class="brand"><i></i>Static Database</a><nav><a href="#demo">デモ</a><a href="#guide">基本原則</a><a href="#uses">用途</a></nav></header>
+<link rel="alternate" hreflang="en" href="/">
+<link rel="alternate" hreflang="ja" href="/ja/">
+<title>Static Database | Build databases like static websites.</title>
+<link rel="stylesheet" href="/style.css">
+<header><a href="#" class="brand"><i></i>Static Database</a><nav><a href="#demo">{{demo}}</a><a href="#guide">{{principles}}</a><a href="#uses">{{uses}}</a><a class="language" lang="{{other}}" hreflang="{{other}}" href="{{path}}">{{language}}</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Build once. Query anywhere.</small>
-<h1>ファイルで配る、<br><em>データベース。</em></h1>
-<p>静的ファイルを好きな場所に置いて、自由にクエリを実行。<br>ブラウザでも、サーバーでも、同じデータを使えます。</p>
-<a class="cta" href="#demo">SQL を試す　↓</a><a class="more" href="#guide">仕組みを読む　→</a></div>
+<div>
+<h1 lang="en">Build databases<br><em>like static websites.</em></h1>
+<p>{{intro}}</p>
+<a class="cta" href="#demo">{{try}} &nbsp;↓</a><a class="more" href="#guide">{{how}} &nbsp;→</a></div>
 <svg viewBox="0 0 420 340" aria-hidden="true">
 <defs>
 <linearGradient id="face" x2="1" y2=".5"><stop stop-color="#e7dfff"/><stop offset="1" stop-color="#9566fc"/></linearGradient>
@@ -26,18 +28,29 @@
 </g></svg>
 </section>
 <section id="demo">
-<div class="bar"><h2>郵便番号で町名を探す</h2><label>データ <select id="version"><option>1.0.0</option><option>1.0.1</option></select></label></div>
+<div class="bar"><h2>{{query}}</h2><label>{{version}} <select id="version"><option data-id="HASH-1.1">1.1</option><option data-id="HASH-1.0">1.0</option></select></label></div>
 <div class="panes"><div class="editor">
-<div class="tabs"><button aria-pressed="true">SQL</button><button aria-pressed="false">検索</button></div>
-<textarea aria-label="SQL" spellcheck="false" rows="3">SELECT postal_code, town
-FROM postal_codes
-WHERE postal_code LIKE '001%';</textarea>
-<input hidden aria-label="郵便番号の前方一致" value="001" placeholder="郵便番号を入力">
-<button id="run">▶　実行</button>
-</div><div class="results"><div class="status"><strong>実行結果</strong><span id="size"></span><output></output></div><div id="rows"></div></div></div>
-<footer>架空のデータです。1.0.1 に切り替えると、青葉町が青葉台に変わります。<a id="file"></a></footer>
+<div class="tabs">
+<button data-mode="filter" aria-pressed="true">{{filter}}</button>
+<button data-mode="sql" aria-pressed="false">SQL</button>
+<button data-mode="search" aria-pressed="false">{{search}}</button>
+</div>
+<div id="filters"><label>{{category}} <select id="category"><option>{{principles}}</option><option>{{uses}}</option><option>{{limits}}</option></select></label>
+<pre>readTable(store, version, 'main.sections', {
+  columns: ['title', 'category'],
+  filter: { category: '<span id="value"></span>' }
+})</pre></div>
+<textarea hidden aria-label="SQL" spellcheck="false" rows="3">SELECT title, category
+FROM sections
+WHERE category = '{{principles}}';</textarea>
+<input hidden aria-label="{{label}}" value="SQL" placeholder="{{placeholder}}">
+<button hidden id="run">▶ &nbsp;{{run}}</button>
+</div><div class="results"><div class="status"><strong>{{results}}</strong><span id="size"></span><output></output></div><div id="rows"></div></div></div>
+<footer><span id="hint"></span><a id="file" target="_blank" rel="noopener"></a></footer>
+<details><summary>{{details}}</summary><p>{{explain}}</p><div id="metrics"></div><a id="record" target="_blank" rel="noopener"></a></details>
 </section>
 <article id="guide"><!--guide--></article>
 </main>
-<script src="app.js"></script>
+<script type="application/json" id="messages">{{messages}}</script>
+<script src="/app.js"></script>
 </html>

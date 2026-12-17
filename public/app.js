@@ -1,20 +1,19 @@
-const hashes = {
-  "1.0.0": "e9979488b4a5377bba8b8e0704308d8154b7dfbe2e5211951fae3337e8d95a59",
-  "1.0.1": "7c678a7e98eb89aa36034a1721fa185a14eafd3501925450f27811f265eee2c6"
-};
-const $ = selector => document.querySelector(selector)
-const version = $('#version'), sql = $('textarea'), search = $('input'), output = $('output')
-let worker, timeout, data
-function clear() {
+const $ = (selector) => document.querySelector(selector)
+const version = $('#version'),
+  sql = $('textarea'),
+  search = $('input'),
+  output = $('output')
+const messages = JSON.parse($('#messages').textContent)
+const ja = document.documentElement.lang === 'ja'
+function show({ columns, values, error }) {
   clearTimeout(timeout)
   $('#rows').replaceChildren()
-}
-function show({columns, values, error}) {
-  clear()
-  output.textContent = error || values.length + ' 件'
+  output.textContent =
+    error ||
+    values.length + (ja ? ' 件' : values.length === 1 ? ' row' : ' rows')
   if (error) return
   const table = document.createElement('table')
-  for (const [index, row] of [columns,...values].entries()) {
+  for (const [index, row] of [columns, ...values].entries()) {
     const tr = table.insertRow()
     for (const value of row) {
       const cell = document.createElement(index ? 'td' : 'th')
@@ -24,40 +23,102 @@ function show({columns, values, error}) {
   }
   $('#rows').append(table)
 }
+const category = $('#category'),
+  tabs = document.querySelectorAll('.tabs button')
+const root = new URL(
+  '/data/' + document.documentElement.lang + '/',
+  location.origin,
+).href
+let worker,
+  timeout,
+  seq = 0,
+  mode = 'filter'
+
+function fail(error) {
+  worker?.terminate()
+  worker = null
+  show({ error })
+  $('#run').hidden = false
+  $('#run').textContent = messages.retry
+}
 function run() {
-  if (!data) return
-  clear()
-  output.textContent = '実行中…'
-  timeout = setTimeout(() => { worker.terminate(); data=false; show({error:"実行時間を超えました"}) },4000)
-  worker.postMessage({sql:sql.value, prefix:sql.hidden ? search.value : null})
+  if (!worker) return load()
+  clearTimeout(timeout)
+  $('#rows').replaceChildren()
+  $('#value').textContent = category.value
+  $('#run').hidden = mode !== 'sql'
+  $('#run').textContent = '▶  ' + messages.run
+  output.textContent = messages.running
+  timeout = setTimeout(() => fail(messages.timeout), 12000)
+  worker.postMessage({
+    root,
+    id: version.selectedOptions[0].dataset.id,
+    mode,
+    category: category.value,
+    term: search.value,
+    sql: sql.value,
+    seq: ++seq,
+  })
 }
 function load() {
   worker?.terminate()
-  clear()
-  data = false
-  $("#size").textContent = ""
-  output.textContent = '読み込み中…'
-  $('#file').href = $('#file').textContent = version.value+'.json'
-  worker = new Worker('worker.js')
-  worker.onerror = () => show({error:'読み込みに失敗しました'})
-  worker.onmessage = event => {
-    if (event.data.ready) {
-      $("#size").textContent = "ブラウザで実行 · JSON " + event.data.bytes + " B"
-      data = true
-      run()
-    } else show(event.data)
+  const id = version.selectedOptions[0].dataset.id
+  $('#size').textContent = ''
+  $('#metrics').textContent = ''
+  $('#file').href = root + 'versions/' + id + '/tables.json'
+  $('#file').textContent = 'tables.json ↗'
+  $('#record').href = root + 'versions/' + id + '/version.json'
+  $('#record').textContent = 'FDL · ' + id + ' ↗'
+  worker = new Worker('/worker.js')
+  worker.onerror = () => fail(messages.failed)
+  worker.onmessage = ({ data }) => {
+    if (data.seq !== seq) return
+    const { parquet, metadata, ranges, whole } = data.stats
+    $('#size').textContent =
+      'FDL.js · ' + (parquet + metadata).toLocaleString() + ' B'
+    $('#metrics').textContent =
+      'Parquet ' +
+      parquet +
+      ' B · ' +
+      messages.meta +
+      ' ' +
+      metadata +
+      ' B · ' +
+      messages.ranges +
+      ' ' +
+      ranges +
+      ' · ' +
+      messages.whole +
+      ' ' +
+      whole
+    if (data.error && mode !== 'sql') return fail(messages.failed)
+    if (data.error) return show({ error: messages[data.error] || data.error })
+    show(data)
   }
-  worker.postMessage({file:$('#file').textContent,hash:hashes[version.value]})
-}
-const tabs = document.querySelectorAll('.tabs button')
-tabs.forEach((tab,i) => tab.onclick = () => {
-  tabs.forEach(t => t.setAttribute('aria-pressed',String(t===tab)))
-  sql.hidden = i===1
-  search.hidden = !sql.hidden
   run()
-})
+}
+function switchMode(next) {
+  mode = next
+  tabs.forEach((tab) =>
+    tab.setAttribute('aria-pressed', String(tab.dataset.mode === mode)),
+  )
+  $('#filters').hidden = mode !== 'filter'
+  sql.hidden = mode !== 'sql'
+  search.hidden = mode !== 'search'
+  $('#hint').innerHTML = {
+    sql: messages.hint,
+    filter: messages.filtered,
+    search: messages.searchHint,
+  }[mode]
+  run()
+}
+tabs.forEach((tab) => (tab.onclick = () => switchMode(tab.dataset.mode)))
+$('#run').onclick = run
 version.onchange = load
-$('#run').onclick = () => data ? run() : load()
+category.onchange = run
 search.oninput = run
-sql.onkeydown = e => { if(e.key==='Enter' && (e.metaKey || e.ctrlKey)) run() }
-load()
+sql.onkeydown = (e) => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run()
+}
+$('.cta').onclick = () => switchMode('sql')
+switchMode('filter')

@@ -1,5 +1,5 @@
 #cards li.featured-story {
-  outline: 2px solid #7145ed;
+  outline: 2px solid var(--purple);
   outline-offset: 2px;
 }
 .directory {
@@ -19,7 +19,7 @@
 }
 .directory a:not(.more),
 .directory button {
-  color: #5932c4;
+  color: var(--purple);
   font-weight: 600;
 }
 .directory a:hover {
@@ -34,7 +34,7 @@
 }
 .tools input,
 .tools select {
-  background: white;
+  background: var(--surface);
   font: inherit;
   font-size: 15px;
   min-height: 46px;
@@ -53,7 +53,7 @@
 }
 .summary {
   margin: 14px 0 22px;
-  color: #59536c;
+  color: var(--muted);
   font-size: 14px;
 }
 .summary a {
@@ -68,9 +68,9 @@
   gap: 16px;
 }
 #cards li {
-  background: white;
+  background: var(--surface);
   border-radius: 15px;
-  border: 1px solid #ded8ef;
+  border: 1px solid var(--border);
   padding: 21px 23px;
   display: flex;
   flex-direction: column;
@@ -79,11 +79,11 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: #6b617f;
+  color: var(--muted);
   font-size: 13px;
 }
 #cards li > div:first-child span:first-child {
-  color: #6133cc;
+  color: var(--purple);
   font-weight: 600;
 }
 #cards section {
@@ -100,7 +100,7 @@
 #cards section > h2 span {
   font-size: 14px;
   font-weight: 500;
-  color: #675e7e;
+  color: var(--muted);
 }
 #cards li > h3 {
   margin-top: 0;
@@ -115,7 +115,7 @@
   gap: 12px;
 }
 #cards li :is(h2, h3) a {
-  color: #211937;
+  color: var(--ink);
   font-weight: 700;
 }
 #cards p {
@@ -129,8 +129,8 @@
   height: 34px;
   width: 34px;
   flex: none;
-  background: #f3efff;
-  color: #6231d6;
+  background: var(--tint);
+  color: var(--purple);
   border-radius: 9px;
   font-size: 18px;
 }
@@ -154,13 +154,13 @@
   font-size: 14px;
 }
 [data-page='showcase'] .related a {
-  background: #f4f0ff;
+  background: var(--tint);
   padding: 4px 10px;
   border-radius: 7px;
   font-size: 13px;
 }
 .related a:hover {
-  background: #ede6ff;
+  background: var(--highlight);
 }
 @media (max-width: 720px) {
   #cards ul {
@@ -181,6 +181,6 @@
 }
 .directory .powered {
   font-size: 14px;
-  color: #59536c;
+  color: var(--muted);
   margin: 0 0 20px;
 }

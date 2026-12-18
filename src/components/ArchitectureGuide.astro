@@ -71,6 +71,22 @@ const preview =
     </div>
     <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
   </section>
+  {
+    [
+      { id: 'benefits', heading: ui.why, items: site.benefits },
+      { id: 'limits', heading: ui.limits, items: site.limits },
+    ].map(({ id, heading, items }) => (
+      <section class="principles">
+        <h2 id={id}>{heading}</h2>
+        {items.map(({ title, detail }) => (
+          <div id={detail.id}>
+            <h3>{title}</h3>
+            <p>{detail.body}</p>
+          </div>
+        ))}
+      </section>
+    ))
+  }
 </main>
 <style>
   h1 {
@@ -91,6 +107,28 @@ const preview =
     color: var(--purple);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .principles > div {
+    display: grid;
+    grid-template-columns: minmax(160px, 22%) 1fr;
+    gap: 8px 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .principles > div:target {
+    border-color: var(--purple);
+  }
+  .principles h3 {
+    line-height: 1.7;
+  }
+  .principles p {
+    margin: 0;
+    font-size: 15px;
+  }
+  @media (max-width: 680px) {
+    .principles > div {
+      grid-template-columns: 1fr;
+    }
   }
   .architecture-tools {
     display: grid;

@@ -6,12 +6,13 @@ import en from '../../ui.en.json'
 import ja from '../../ui.ja.json'
 import { loadCatalog } from './catalog'
 
-function parseGuide(markdown: string, ui: typeof en) {
+function parseGuide(markdown: string, ui: typeof en | typeof ja) {
   const sections: {
     title: string
     category: string
     body: string
     anchor: string
+    story?: { label: string; url: string }
   }[] = []
   const groups: { title: string; description: string }[] = []
   const intro: string[] = []
@@ -35,7 +36,14 @@ function parseGuide(markdown: string, ui: typeof en) {
         sections.push(current)
       } else if (node.depth === 3) heading = title
     } else if (node.type === 'paragraph') {
-      if (current) current.body += `${nodeText(node)}\n`
+      const first = node.children[0]
+      if (
+        current?.category === ui.uses &&
+        first?.type === 'link' &&
+        node.children.length === 1
+      ) {
+        current.story = { label: nodeText(first), url: first.url }
+      } else if (current) current.body += `${nodeText(node)}\n`
       else if (category === ui.limits) limitsIntro = nodeText(node)
       else if (!category) {
         intro.push(
@@ -81,7 +89,26 @@ export async function loadSite(lang: 'en' | 'ja') {
   const entry = await getEntry('guides', lang)
   if (!entry?.body) throw Error(`Missing guide: ${lang}`)
   const guide = parseGuide(entry.body, ui)
+  const details = new Map(Object.entries(ui.archDetails))
+  const withDetails = (category: string) =>
+    guide.sections
+      .filter((s) => s.category === category)
+      .map((section) => {
+        const detail = details.get(section.title)
+        if (!detail)
+          throw Error(`Missing architecture detail for ${section.title}`)
+        return { ...section, detail }
+      })
+  const benefits = withDetails(ui.principles)
+  const limits = withDetails(ui.limits)
   const catalog = await loadCatalog(lang)
+  const links = new Set(
+    catalog.showcases.map((s) => `${home}showcase/#${s.id}`),
+  )
+  for (const section of guide.sections) {
+    if (section.category === ui.uses && !links.has(section.story?.url ?? ''))
+      throw Error(`Missing showcase for ${section.title}`)
+  }
   const sections = guide.sections.map(({ title, category, body }) => ({
     title,
     category,
@@ -107,6 +134,9 @@ export async function loadSite(lang: 'en' | 'ja') {
         ui.archPreview + ui.archPreviewText,
         ...guide.groups.map((g) => g.title),
         ...ui.archChoices,
+        ...[...benefits, ...limits].map(
+          ({ title, detail }) => `${title} ${detail.body}`,
+        ),
       ].join(' '),
       url: 'architecture/',
     },
@@ -133,6 +163,8 @@ export async function loadSite(lang: 'en' | 'ja') {
     id,
     searchData,
     guide,
+    benefits,
+    limits,
     technologies: catalog.technologies,
   }
 }

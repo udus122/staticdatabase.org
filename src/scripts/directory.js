@@ -67,10 +67,16 @@ function directory({
       control.value = query.get(key) || ''
       if (control.selectedIndex < 0) control.selectedIndex = 0
     }
-    render()
+    render(location.hash)
+    const story = !tools && document.getElementById(location.hash.slice(1))
+    if (story) {
+      story.classList.add('featured-story')
+      story.scrollIntoView({ block: 'center' })
+    }
   }
   function card(r) {
     const item = node('li')
+    if (!tools) item.id = r.id
     const heading = node(tools ? 'h3' : 'h2')
     const title = link((r.name || r.title) + ' ↗', r.url)
     if (tools) {
@@ -110,15 +116,17 @@ function directory({
     if (links.childElementCount) item.append(links)
     return item
   }
-  function render() {
+  function render(fragment = '') {
     const term = search.value.trim().toLowerCase()
     const query = new URLSearchParams()
     if (term) query.set('q', search.value)
     if (category.value) query.set('category', category.value)
     if (technology.value) query.set('tech', technology.value)
     const suffix = query.size ? '?' + query : ''
-    history.replaceState(null, '', location.pathname + suffix)
+    const hash = !tools && cases.has(fragment.slice(1)) ? fragment : ''
+    history.replaceState(null, '', location.pathname + suffix + hash)
     $('.language').search = suffix
+    $('.language').hash = hash
     technology.hidden = tools && !technology.value
     $('#reset').hidden = !query.size
     const visible = records.filter((r) => {
@@ -171,7 +179,7 @@ function directory({
     render()
     search.focus()
   }
-  search.oninput = category.onchange = technology.onchange = render
+  search.oninput = category.onchange = technology.onchange = () => render()
   restore()
 }
 run()

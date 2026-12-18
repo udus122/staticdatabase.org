@@ -1,0 +1,17 @@
+{
+  "id": "pmtiles-map",
+  "kind": "article",
+  "publisher": "Protomaps",
+  "url": "https://docs.protomaps.com/pmtiles/maplibre",
+  "technologies": [
+    "pmtiles"
+  ],
+  "title": {
+    "ja": "MapLibre で PMTiles の地図を表示する",
+    "en": "Display a PMTiles map with MapLibre"
+  },
+  "description": {
+    "ja": "Protomaps のガイドでは、MapLibre GL JS に PMTiles の読み込み処理を追加し、公開したファイルから地図タイルを直接表示します。",
+    "en": "This Protomaps guide connects MapLibre GL JS to a hosted PMTiles file so the browser can load map tiles directly."
+  }
+}

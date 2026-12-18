@@ -13,7 +13,7 @@
     "en": "Search across a static site"
   },
   "description": {
-    "ja": "Astro で生成したページと一緒に静的データベースを公開し、FDL.js で読み込んだデータを一覧表示と検索に使います。",
-    "en": "Publish a static database alongside Astro pages and use FDL.js to read the same tables for listings and search in the browser."
+    "ja": "このサイトでは、Astro で生成したページと一緒に技術や事例の表を公開しています。ブラウザが FDL.js で表を読み込み、技術一覧の分類による絞り込みとサイト内検索に使います。",
+    "en": "This site publishes tables of tools and projects alongside its Astro pages. The browser reads them with FDL.js to filter the technology directory by category and search across the site."
   }
 }

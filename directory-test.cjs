@@ -251,6 +251,27 @@ async function test(browser, lang) {
         lang === 'ja' ? 'コスト効率' : 'Cost efficiency',
       )
     }
+    await page.goto(base)
+    assert.equal(await page.locator('.benefit h3 a, #limits h3 a').count(), 0)
+    for (const [section, id] of [['guide', 'benefits'], ['limits', 'limits']]) {
+      const group = page.locator('#' + section)
+      const title = await group.locator('h2').innerText()
+      const items = await group.locator('h3').allTextContents()
+      await group.locator('a.catalog-link').click()
+      await page.waitForURL(base + 'architecture/#' + id)
+      assert.equal(await page.locator('h2:target').innerText(), title)
+      assert.deepEqual(await page.locator('.principles:has(h2:target) h3').allTextContents(), items)
+      await page.goto(base)
+    }
+    const links = await page.locator('#uses a').evaluateAll(nodes => nodes.map(a => a.href))
+    for (const href of links) {
+      await page.goto(href)
+      const story = page.locator('#cards li.featured-story')
+      await story.waitFor()
+      assert.equal(await story.getAttribute('id'), new URL(href).hash.slice(1))
+      assert.equal(new URL(await page.locator('.language').evaluate(a => a.href)).hash, new URL(href).hash)
+      await page.goto(base)
+    }
     console.log(lang, { technologies, showcases, searchPages: routes.length })
   } catch (error) {
     console.error(page.url(), parquet.slice(-5))

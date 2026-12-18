@@ -37,19 +37,27 @@ Preview a Parquet file in your browser, then use DuckDB to aggregate the same da
 
 ### Full-text search for documentation
 
-Publish a search index alongside the pages. Readers can find articles from anywhere on the site by searching for words in the text.
+Build the search index when you publish the docs. Readers can search the full text in their browsers, so you can run the site without a search server.
 
-### Product catalog filters
+[Search the Godot documentation](/showcase/#godot-search)
 
-Load the catalog in the browser once. As shoppers change the price range or category, the browser filters the products it already has.
+### Catalog filters
 
-### Interactive dashboards
+People often try several filters on the same list of products or tools. Once the browser has the catalog, changing a filter takes no extra round trip to the server.
 
-Chart monthly sales from a published dataset. When a reader selects a region, the browser recalculates the totals for that region.
+[How this site filters its technology directory](/showcase/#static-database-guide)
 
-### Nearby stores on a map
+### Analyzing historical data
 
-As visitors pan the map, the app finds stores in view and places pins on the map. It can also sort stores by distance from the visitor.
+Publish each month’s completed trips as Parquet files. Analysts can count trips by hour while reading only the months and columns they need.
+
+[Analyze taxi trips with DuckDB](/showcase/#duckdb-parquet)
+
+### Store locations on a map
+
+Group store locations into map tiles. The browser can fetch just the tiles in view without downloading every store in the country.
+
+[Display a map with PMTiles and MapLibre](/showcase/#pmtiles-map)
 
 ## FAQ
 

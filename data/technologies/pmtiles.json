@@ -1,0 +1,10 @@
+{
+  "id": "pmtiles",
+  "name": "PMTiles",
+  "category": "format",
+  "url": "https://docs.protomaps.com/pmtiles/",
+  "description": {
+    "ja": "地図タイルと索引を1つのファイルにまとめ、表示に必要なタイルだけを読み込める形式です。",
+    "en": "A single file stores map tiles and an index so clients can read just the tiles in view."
+  }
+}

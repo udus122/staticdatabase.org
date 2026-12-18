@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 
 export const GET: APIRoute = ({ site }) => {
   const urls = ['/', '/ja/'].flatMap((base) =>
-    ['', 'architecture/', 'ecosystem/', 'showcase/', 'fdl/'].map(
+    ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/'].map(
       (path) => `<url><loc>${new URL(base + path, site)}</loc></url>`,
     ),
   )

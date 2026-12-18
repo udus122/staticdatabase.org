@@ -48,25 +48,22 @@ function directory({
   }
   const records = tools ? technologies : showcases
   const group = (row) => (tools ? row.category : row.kind)
-  category.add(new Option(labels.all, ''))
-  for (const [key, text] of Object.entries(names))
-    if (records.some((r) => group(r) === key))
-      category.add(new Option(text, key))
   technology.add(new Option(labels.allToolsFilter, ''))
   for (const t of technologies)
     if (tools || related.get(t.id).length)
       technology.add(new Option(t.name, t.id))
+  const radios = Array.from(category.querySelectorAll('input'))
+  function setCategory(value) {
+    const selected = radios.find((radio) => radio.value === value) || radios[0]
+    selected.checked = true
+  }
   function restore() {
     const query = new URLSearchParams(location.search)
     if (tools && query.get('category') === 'search') query.set('category', 'engine')
     search.value = query.get('q') || ''
-    for (const [key, control] of [
-      ['tech', technology],
-      ['category', category],
-    ]) {
-      control.value = query.get(key) || ''
-      if (control.selectedIndex < 0) control.selectedIndex = 0
-    }
+    technology.value = query.get('tech') || ''
+    if (technology.selectedIndex < 0) technology.selectedIndex = 0
+    setCategory(query.get('category') || '')
     render(location.hash)
     const story = !tools && document.getElementById(location.hash.slice(1))
     if (story) {
@@ -78,7 +75,7 @@ function directory({
     const item = node('li')
     if (!tools) item.id = r.id
     const heading = node(tools ? 'h3' : 'h2')
-    const title = link((r.name || r.title) + ' ↗', r.url)
+    const title = link(r.name || r.title, r.url)
     if (tools) {
       const icon = node('span')
       icon.className = 'mark'
@@ -100,13 +97,13 @@ function directory({
     const links = node('div')
     links.className = 'related'
     if (tools) {
-      if (r.wasm) links.append(link('DuckDB-Wasm ↗', r.wasm))
+      if (r.wasm) links.append(link('DuckDB-Wasm', r.wasm))
       const n = related.get(r.id).length
       if (n)
         links.append(
           link(
             labels.stories + ' (' + n + ') →',
-            home + 'showcase/?tech=' + r.id,
+            home + 'resources/?tech=' + r.id,
           ),
         )
     } else
@@ -117,10 +114,11 @@ function directory({
     return item
   }
   function render(fragment = '') {
+    const selected = category.querySelector('input:checked').value
     const term = search.value.trim().toLowerCase()
     const query = new URLSearchParams()
     if (term) query.set('q', search.value)
-    if (category.value) query.set('category', category.value)
+    if (selected) query.set('category', selected)
     if (technology.value) query.set('tech', technology.value)
     const suffix = query.size ? '?' + query : ''
     const hash = !tools && cases.has(fragment.slice(1)) ? fragment : ''
@@ -130,7 +128,7 @@ function directory({
     technology.hidden = tools && !technology.value
     $('#reset').hidden = !query.size
     const visible = records.filter((r) => {
-      if (category.value && group(r) !== category.value) return false
+      if (selected && group(r) !== selected) return false
       const associated = tools ? [r] : cases.get(r.id)
       if (
         technology.value &&
@@ -175,7 +173,8 @@ function directory({
     cards.replaceChildren(...sections)
   }
   $('#reset').onclick = () => {
-    search.value = category.value = technology.value = ''
+    search.value = technology.value = ''
+    setCategory('')
     render()
     search.focus()
   }

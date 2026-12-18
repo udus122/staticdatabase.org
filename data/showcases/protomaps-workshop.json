@@ -1,0 +1,17 @@
+{
+  "id": "protomaps-workshop",
+  "kind": "slides",
+  "publisher": "Protomaps",
+  "url": "https://bdon.github.io/protomaps-workshop-sotmus24/slides.html",
+  "technologies": [
+    "pmtiles"
+  ],
+  "title": {
+    "ja": "Protomaps で地図タイルを作成して配信する",
+    "en": "Protomaps from the Ground Up"
+  },
+  "description": {
+    "ja": "OpenStreetMap のユタ州のトレイルデータから PMTiles ファイルを作り、MapLibre で地図に重ねる手順を紹介します。ブラウザは HTTP Range で必要なタイルを取得します。",
+    "en": "This workshop shows how to build a PMTiles archive from OpenStreetMap trails in Utah and display it in MapLibre. The browser fetches the tiles it needs using HTTP range requests."
+  }
+}

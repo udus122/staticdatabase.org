@@ -194,10 +194,10 @@ async function test(browser, lang) {
       0,
     )
     assert.equal(await page.locator('#demo').count(), 0)
-    assert.equal(await page.locator('#uses > .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'showcase/')
+    assert.equal(await page.locator('#uses > .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'resources/')
     const cases = page.locator('#uses .cases > div')
     assert.equal(await cases.count(), 4)
-    assert.equal(await cases.locator('a[href*="showcase/#"]').count(), 4)
+    assert.equal(await cases.locator('a[href*="resources/#"]').count(), 4)
     assert.equal(await cases.locator('svg + h3 + p').count(), 4)
     assert.deepEqual(
       await cases.locator('h3').allTextContents(),
@@ -249,7 +249,7 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#limits + #faq details').count(), 13)
     const ask = page.locator('#faq > .catalog-link:last-child')
     assert.equal(await ask.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/q-a')
-    assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions') + ' ↗')
+    assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions'))
     assert.equal(await page.locator('#faq summary').filter({ hasText: /SQLite/ }).count(), 1)
     assert.match(
       await page.locator('#faq summary').first().innerText(),
@@ -286,7 +286,7 @@ async function test(browser, lang) {
     await page.context().setOffline(false)
     await query.fill('FDL')
     await page.locator('#demo a[href*="ecosystem/?tech=fdl"]').waitFor()
-    await page.locator('#demo a[href*="showcase/?q="]').first().waitFor()
+    await page.locator('#demo a[href*="resources/?q="]').first().waitFor()
     await query.fill('zzzzzz')
     await status.getByText(ja ? '該当する項目がありません' : 'No matches').waitFor()
     await query.fill('')

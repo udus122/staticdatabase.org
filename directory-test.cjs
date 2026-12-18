@@ -43,37 +43,50 @@ async function test(browser, lang) {
 
   try {
     for (const [route, total] of [
-      ['showcase', showcases],
+      ['resources', showcases],
       ['ecosystem', technologies],
     ]) {
       const before = parquet.length
       await page.goto(base + route + '/')
       await waitCount(total)
       const copy = require(`./directory.${lang}.json`)
-      const sharing = page.locator('.lead a[href*="/discussions/"]')
-      assert.equal(await sharing.count(), route === 'showcase' ? 1 : 0)
-      if (route === 'showcase') {
+      const sharing = page.locator('.contribute a[href*="/discussions/"]')
+      assert.equal(await sharing.count(), route === 'resources' ? 1 : 0)
+      if (route === 'resources') {
+        assert.deepEqual(
+          await page.locator('#category label span').allTextContents(),
+          [copy.allKinds, ...Object.values(copy.kinds)],
+        )
+        for (const [kind, label] of Object.entries(copy.kinds)) {
+          await page.locator(`#category input[value="${kind}"]`).check()
+          assert.equal(new URL(page.url()).searchParams.get('category'), kind)
+          const types = await page.locator('#cards li > div:first-child span:first-child').allTextContents()
+          assert.ok(types.length && types.every(type => type === label))
+        }
+        await page.locator('#category input[value=""]').check()
+        await waitCount(total)
         assert.equal(await sharing.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/show-and-tell')
-        assert.equal(await sharing.innerText(), copy.shareProject + ' ↗')
+        assert.equal(await sharing.innerText(), copy.shareProject)
       }
-      const contribution = page.locator('.lead a[href$="/CONTRIBUTING.md"]')
+      const invite = page.locator(route === 'resources' ? '.contribute' : '.lead')
+      const contribution = invite.locator('a[href$="/CONTRIBUTING.md"]')
       assert.equal(await contribution.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md')
-      assert.equal(await contribution.innerText(), copy.instructions[route] + ' ↗')
-      assert.ok((await page.locator('.lead').innerText()).includes(copy.invite[route]))
+      assert.equal(await contribution.innerText(), copy.instructions[route])
+      assert.ok((await invite.innerText()).includes(copy.invite[route]))
       if (route === 'ecosystem') {
         const labels = require('./directory.en.json')
         const groups = page.locator('#cards section')
         const titles = await groups.locator('h2').evaluateAll(nodes =>
           nodes.map(node => node.firstChild.textContent))
         assert.deepEqual(titles, Object.values(labels.categories))
-        assert.deepEqual(await page.locator('#category option').allTextContents().then(items => items.slice(1)), titles)
+        assert.deepEqual(await page.locator('#category label span').allTextContents().then(items => items.slice(1)), titles)
         if (lang === 'ja') {
           await page.fill('#filter', 'オープンデータ形式')
           assert.equal(await groups.count(), 1)
           assert.match(await groups.innerText(), /Open Data Formats/)
           await page.fill('#filter', '')
         }
-        await page.selectOption('#category', 'engine')
+        await page.locator('#category input[value="engine"]').check()
         for (const name of ['DuckDB', 'DataFusion', 'LanceDB', 'Rangefind', 'Pagefind', 'SQLite'])
           assert.equal(await cards.filter({ hasText: name }).count(), 1)
         await page.fill('#filter', lang === 'ja' ? 'ベクトル検索' : 'vector')
@@ -95,7 +108,7 @@ async function test(browser, lang) {
       assert.equal(await page.locator('#cards section').count(), 0)
       await page.fill('#filter', '')
       await waitCount(total)
-      await page.selectOption('#category', { index: 1 })
+      await page.locator('#category label').nth(1).click()
       await page.waitForFunction((n) => {
         const size = document.querySelectorAll('#cards li').length
         return size > 0 && size < n
@@ -104,7 +117,10 @@ async function test(browser, lang) {
         assert.equal(await page.locator('#cards section').count(), 1)
         assert.match(await page.locator('#cards').innerText(), /Parquet/)
       }
-      await page.selectOption('#category', { index: 0 })
+      if (route === 'resources') {
+        await page.click('#reset')
+        assert.ok(await page.locator('#category input[value=""]').isChecked())
+      } else await page.locator('#category label').first().click()
       await waitCount(total)
       assert.equal(parquet.length, loaded)
       // The directory already read technologies and showcases. Only the guide is missing.
@@ -125,8 +141,8 @@ async function test(browser, lang) {
     await waitCount(technologies)
     await page.fill('#filter', 'LanceDB')
     const product = cards.filter({ hasText: 'LanceDB' }).first()
-    await product.locator('a[href*="showcase/?tech=lancedb"]').first().click()
-    await page.waitForURL(base + 'showcase/?tech=lancedb*')
+    await product.locator('a[href*="resources/?tech=lancedb"]').first().click()
+    await page.waitForURL(base + 'resources/?tech=lancedb*')
     await cards.first().waitFor()
     const related = page.locator('#cards a[href*="ecosystem/?tech=lancedb"]')
     assert.equal(await related.count(), await cards.count())
@@ -148,12 +164,12 @@ async function test(browser, lang) {
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
     assert.equal(await page.locator('#design').count(), 0)
-    const routes = ['', 'architecture/', 'ecosystem/', 'showcase/', 'fdl/']
+    const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
     for (const route of routes) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
-      const labels = lang === 'ja' ? ['エコシステム', 'ショーケース'] : ['Ecosystem', 'Showcase']
-      for (const [i, path] of ['ecosystem/', 'showcase/'].entries()) {
+      const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
+      for (const [i, path] of ['ecosystem/', 'resources/'].entries()) {
         assert.deepEqual(await page.locator('nav a:not(.language)[href$="/' + path + '"]').evaluateAll(links => links.map(link => link.textContent.trim())), [labels[i], labels[i]])
         if (route === path) assert.equal(await page.locator('h1').innerText(), labels[i])
       }
@@ -170,7 +186,8 @@ async function test(browser, lang) {
       assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.org/og.png')
       assert.ok(await page.locator('meta[name=description]').getAttribute('content'))
       const footer = page.locator('body > footer')
-      assert.equal(await footer.locator('.footer-demo').count(), route === 'fdl/' ? 0 : 1)
+      assert.equal(await footer.locator('.footer-intro a').count(), 1)
+      assert.equal(await footer.locator('.footer-intro p').innerText(), require('./ui.' + lang + '.json').footerIntro)
       assert.equal(await footer.locator('nav a').count(), 11)
       assert.doesNotMatch(await footer.innerText(), /undefined|{{|FLOPS|Queria/i)
       assert.equal(await page.locator('a[download][href*="CONTRIBUTING"]').count(), 0)
@@ -229,7 +246,7 @@ async function test(browser, lang) {
       await hits
         .locator('a[href="' + new URL(base).pathname + 'ecosystem/?tech=fdl"]')
         .waitFor()
-      await hits.locator('a[href*="showcase/?q="]').first().waitFor()
+      await hits.locator('a[href*="resources/?q="]').first().waitFor()
       for (const width of [320, 768, 1081, 1162]) {
         await page.setViewportSize({ width, height: 900 })
         assert(
@@ -280,6 +297,12 @@ async function test(browser, lang) {
       assert.equal(new URL(await page.locator('.language').evaluate(a => a.href)).hash, new URL(href).hash)
       await page.goto(base)
     }
+    const suffix = '?category=article&tech=duckdb#duckdb-parquet'
+    await page.goto(base + 'showcase/' + suffix)
+    await page.waitForURL(base + 'resources/' + suffix)
+    await page.locator('#duckdb-parquet.featured-story').waitFor()
+    assert.equal(await page.locator('#category input:checked').inputValue(), 'article')
+    assert.equal(await page.locator('#technology').inputValue(), 'duckdb')
     console.log(lang, { technologies, showcases, searchPages: routes.length })
   } catch (error) {
     console.error(page.url(), parquet.slice(-5))

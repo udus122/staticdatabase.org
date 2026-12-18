@@ -1,0 +1,19 @@
+{
+  "id": "duckdb-wasm-vldb",
+  "kind": "paper",
+  "publisher": "PVLDB",
+  "url": "https://duckdb.org/pdf/VLDB2022-kohn-duckdb-wasm.pdf",
+  "technologies": [
+    "duckdb",
+    "parquet",
+    "amazon-s3"
+  ],
+  "title": {
+    "ja": "DuckDB-Wasm でブラウザからデータを分析する",
+    "en": "DuckDB-Wasm: Fast Analytical Processing for the Web"
+  },
+  "description": {
+    "ja": "Amazon S3 上の Parquet に保存した株価と手元の保有銘柄を結合する例から、DuckDB-Wasm がブラウザでファイルの一部を読み込む仕組みを解説します。",
+    "en": "The authors explain how DuckDB-Wasm reads parts of remote files in the browser by joining stock prices in Parquet on Amazon S3 with a local portfolio."
+  }
+}

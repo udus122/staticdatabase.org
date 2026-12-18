@@ -1,19 +1,19 @@
 {
   "ecosystem": "Ecosystem",
-  "showcase": "Showcase",
+  "resources": "Resources",
   "ecosystemLead": "Explore tools for publishing and querying static databases, and see how people use them.",
-  "showcaseLead": "See how projects publish data and run searches through articles and interactive demos.",
+  "resourcesLead": "Explore how people build and use static databases.",
   "invite": {
     "ecosystem": "To suggest a technology, open a pull request on GitHub.",
-    "showcase": "To add a project to the showcase, open a pull request on GitHub."
+    "resources": "To add a resource, open a pull request on GitHub."
   },
   "instructions": {
     "ecosystem": "How to add a technology",
-    "showcase": "How to add an example"
+    "resources": "How to add a resource"
   },
-  "shareProject": "Share a project in Discussions",
+  "shareProject": "Share in GitHub Discussions",
   "findTool": "Search tools and descriptions",
-  "findStory": "Search examples, technologies, and publishers",
+  "findStory": "Search titles, technologies, and publishers",
   "category": "Category",
   "technology": "Technology",
   "allToolsFilter": "All technologies",
@@ -28,13 +28,17 @@
     "publishing": "Publishing"
   },
   "kinds": {
-    "article": "Article",
+    "article": "Technical article",
     "demo": "Demo",
-    "project": "Project"
+    "project": "Project",
+    "paper": "Paper",
+    "slides": "Slides",
+    "video": "Video"
   },
-  "stories": "Examples",
+  "stories": "Related resources",
   "noJS": "Enable JavaScript to browse the directory.",
   "loadError": "Could not load the data.",
   "noResults": "No results",
-  "powered": "This directory is a static database. Your browser reads Parquet files with FDL.js and searches them locally."
+  "powered": "This directory is a static database. Your browser reads Parquet files with FDL.js and searches them locally.",
+  "allKinds": "All"
 }

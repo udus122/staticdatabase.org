@@ -1,6 +1,6 @@
 # Static Database
 
-A static database lets an app query files served over HTTP. This bilingual guide is a working example. Astro builds the pages, and the browser searches the guide and filters the technology and project directories using data published alongside the HTML.
+A static database lets an app query files served over HTTP. This bilingual guide is a working example. Astro builds the pages, and the browser searches the guide and filters the technology and resource directories using data published alongside the HTML.
 
 [English guide](concept.md) · [日本語ガイド](concept.ja.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/udus122/staticdatabase.org/discussions)
 
@@ -26,7 +26,7 @@ Use `pnpm dev` for live editing at [localhost:4321](http://localhost:4321/). To 
 | Edit the guide | [concept.md](concept.md) and [concept.ja.md](concept.ja.md) |
 | Update labels and page copy | [ui.en.json](ui.en.json), [ui.ja.json](ui.ja.json), [directory.en.json](directory.en.json) and [directory.ja.json](directory.ja.json) |
 | Add a technology | [data/technologies](data/technologies) |
-| Share a project or article | [data/showcases](data/showcases) |
+| [Share a resource](CONTRIBUTING.md) | [data/showcases](data/showcases) |
 
 Keep guide headings unique within each language. For a catalog entry, follow [the contribution guide](CONTRIBUTING.md) and link the original source in your pull request.
 
@@ -74,4 +74,4 @@ In Workers Builds, check that a Git push triggered the build for the expected co
 
 After deployment, check [English](https://staticdatabase.org/), [Japanese](https://staticdatabase.org/ja/), [robots.txt](https://staticdatabase.org/robots.txt), [the sitemap](https://staticdatabase.org/sitemap.xml) and [the social preview](https://staticdatabase.org/og.png). Try a search in both languages and confirm a missing URL returns HTTP 404 with the bilingual error page. Submit the sitemap to the matching property in [Google Search Console](https://search.google.com/search-console/).
 
-Keep the old custom domain attached for DNS and TLS. In the `udus.dev` zone, configure a Cloudflare Single Redirect matching only `http.host eq "staticdatabase.udus.dev"` with status 301, target `concat("https://staticdatabase.org", http.request.uri.path)` and query string preservation enabled. Verify that `https://staticdatabase.udus.dev/ja/showcase/?tech=duckdb` redirects to `https://staticdatabase.org/ja/showcase/?tech=duckdb`.
+Keep the old custom domain attached for DNS and TLS. In the `udus.dev` zone, configure a Cloudflare Single Redirect matching only `http.host eq "staticdatabase.udus.dev"` with status 301, target `concat("https://staticdatabase.org", http.request.uri.path)` and query string preservation enabled. Verify that `https://staticdatabase.udus.dev/ja/resources/?tech=duckdb` redirects to `https://staticdatabase.org/ja/resources/?tech=duckdb`.

@@ -8,7 +8,7 @@ import '../styles/style.css'
 
 interface Props {
   site: Site
-  page: 'home' | 'architecture' | 'ecosystem' | 'showcase' | 'fdl'
+  page: 'home' | 'architecture' | 'ecosystem' | 'resources' | 'fdl'
 }
 
 const { site, page } = Astro.props
@@ -29,10 +29,10 @@ const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
   ecosystem: directory.ecosystemLead,
-  showcase: directory.showcaseLead,
+  resources: directory.resourcesLead,
   fdl:
     lang === 'ja'
-      ? 'Astro と FDL で同じ原稿からページと静的データベースを作り、ブラウザで技術や事例を検索する仕組みを紹介します。'
+      ? 'Astro と FDL で同じ原稿からページと静的データベースを作り、ブラウザで技術や資料を検索する仕組みを紹介します。'
       : 'See how this site uses Astro and FDL to build HTML and a static database from the same sources and search them in the browser.',
 }[page]
 const canonical = new URL(home + path, Astro.site).href
@@ -41,7 +41,7 @@ const japanese = new URL('/ja/' + path, Astro.site).href
 const links = [
   ['architecture', ui.archNav],
   ['ecosystem', directory.ecosystem],
-  ['showcase', directory.showcase],
+  ['resources', directory.resources],
   ['fdl', ui.searchNav],
 ] as const
 const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
@@ -135,7 +135,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
             ...searchData,
             sources: {
               ecosystem: directory.ecosystem,
-              showcase: directory.showcase,
+              resources: directory.resources,
             },
           }).replaceAll('<', '\\u003c')}
         />
@@ -147,16 +147,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
         <div class="footer-main">
           <div class="footer-intro">
             <a class="brand" href={home}><i></i>Static Database</a>
-            {
-              page !== 'fdl' && (
-                <>
-                  <p>{ui.footerIntro}</p>
-                  <a class="footer-demo" href={home + 'fdl/'}>
-                    {ui.footerDemo} →
-                  </a>
-                </>
-              )
-            }
+            <p>{ui.footerIntro}</p>
           </div>
           <nav aria-label={ui.footerGuide}>
             <strong>{ui.footerGuide}</strong>
@@ -169,7 +160,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
           <nav aria-label={ui.footerResources}>
             <strong>{ui.footerResources}</strong>
             <a href={home + 'ecosystem/'}>{directory.ecosystem}</a>
-            <a href={home + 'showcase/'}>{directory.showcase}</a>
+            <a href={home + 'resources/'}>{directory.resources}</a>
           </nav>
           <nav class="community" lang="en" aria-label="Community">
             <strong>Community</strong>
@@ -179,18 +170,16 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
                 width="16"
                 height="16"
                 alt=""
-              />GitHub <span aria-hidden="true">↗</span></a
+              />GitHub</a
             >
             <a href="https://github.com/udus122/staticdatabase.org/discussions"
-              >Discussions <span aria-hidden="true">↗</span></a
+              >Discussions</a
             >
             <a
               href="https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md"
-              >Contribute <span aria-hidden="true">↗</span></a
+              >Contribute</a
             >
-            <a href="https://x.com/hashtag/StaticDatabase"
-              >#StaticDatabase <span aria-hidden="true">↗</span></a
-            >
+            <a href="https://x.com/hashtag/StaticDatabase">#StaticDatabase</a>
           </nav>
         </div>
         <div class="footer-credits">

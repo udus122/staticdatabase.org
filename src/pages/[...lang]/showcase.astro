@@ -1,0 +1,22 @@
+---
+// Static hosts without Cloudflare's _redirects support, including Astro preview.
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'ja' } }]
+}
+const ja = Astro.params.lang === 'ja'
+const target = ja ? '/ja/resources/' : '/resources/'
+---
+
+<!doctype html>
+<html lang={ja ? 'ja' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <title>Resources | Static Database</title>
+    <script define:vars={{ target }}>
+      location.replace(target + location.search + location.hash)
+    </script>
+  </head>
+  <body><a href={target}>{ja ? 'リソース' : 'Resources'}</a></body>
+</html>

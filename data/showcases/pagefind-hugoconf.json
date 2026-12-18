@@ -1,0 +1,17 @@
+{
+  "id": "pagefind-hugoconf",
+  "kind": "video",
+  "publisher": "CloudCannon",
+  "url": "https://www.youtube.com/watch?v=74lsEXqRQys",
+  "technologies": [
+    "pagefind"
+  ],
+  "title": {
+    "ja": "Pagefind で大規模な静的サイトを検索する",
+    "en": "Introducing Pagefind: static low-bandwidth search at scale"
+  },
+  "description": {
+    "ja": "HugoConf 2022 で Liam Bigelow が静的サイトに Pagefind を導入する手順を実演し、MDN の全文検索に必要な通信量を紹介します。",
+    "en": "At HugoConf 2022, Liam Bigelow demonstrates how to add Pagefind to a static site and shows how much data the browser downloads to search MDN."
+  }
+}

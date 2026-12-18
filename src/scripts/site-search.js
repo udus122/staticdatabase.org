@@ -43,8 +43,8 @@ async function searchSite(term) {
       .map((s) => ({
         title: s.title,
         body: s.description,
-        source: 'showcase',
-        url: 'showcase/?q=' + encodeURIComponent(s.title),
+        source: 'resources',
+        url: 'resources/?q=' + encodeURIComponent(s.title),
       })),
   ]
 }

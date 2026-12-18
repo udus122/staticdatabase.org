@@ -39,25 +39,25 @@
 
 記事の公開時に検索インデックスも作っておけば、読者のブラウザで本文を検索できます。検索サーバーを運用する手間が省けます。
 
-[Godot のドキュメント検索](/ja/showcase/#godot-search)
+[Godot のドキュメント検索](/ja/resources/#godot-search)
 
 ### カタログの絞り込み
 
 このサイトの技術一覧は、最初に全件をブラウザに読み込みます。分類を切り替えたり検索語を変えたりしても、追加の通信は発生しません。
 
-[このサイトの技術一覧と検索](/ja/showcase/#static-database-guide)
+[このサイトの技術一覧と検索](/ja/resources/#static-database-guide)
 
 ### 乗車記録の集計
 
 月ごとに確定した乗車記録を Parquet で公開しておくと、利用者は必要な月と列だけを読み込んで、時間帯別の乗車数などを集計できます。
 
-[DuckDB でタクシーの乗車記録を分析](/ja/showcase/#duckdb-parquet)
+[DuckDB でタクシーの乗車記録を分析](/ja/resources/#duckdb-parquet)
 
 ### 地図上の店舗表示
 
 店舗の位置を地図の区画ごとにまとめておけば、ブラウザは表示範囲に必要な部分だけを読み込めます。全国の店舗を一度に取得せずに済みます。
 
-[PMTiles と MapLibre で地図を表示](/ja/showcase/#pmtiles-map)
+[PMTiles と MapLibre で地図を表示](/ja/resources/#pmtiles-map)
 
 ## よくある質問
 

@@ -50,6 +50,51 @@
 .tools select {
   flex: 0 1 auto;
   max-width: 100%;
+  padding-inline: 15px;
+}
+@supports (appearance: base-select) {
+  .tools select,
+  .tools select::picker(select) {
+    appearance: base-select;
+  }
+  .tools select {
+    align-items: center;
+    gap: 24px;
+  }
+  .tools select::picker-icon {
+    color: var(--muted);
+  }
+  .tools select::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    min-width: min(210px, 90vw);
+    max-height: min(380px, 50dvh);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 10px 30px rgb(20 12 45 / 18%);
+  }
+  .tools option {
+    padding: 9px 12px;
+    gap: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .tools option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+  .tools option:checked {
+    background: var(--tint);
+    color: var(--purple);
+    font-weight: 600;
+  }
+  .tools option:is(:hover, :focus-visible) {
+    background: var(--highlight);
+    color: var(--ink);
+  }
 }
 .summary {
   margin: 14px 0 22px;
@@ -153,7 +198,7 @@
   padding-top: 16px;
   font-size: 14px;
 }
-[data-page='showcase'] .related a {
+[data-page='resources'] .related a {
   background: var(--tint);
   padding: 4px 10px;
   border-radius: 7px;
@@ -183,4 +228,76 @@
   font-size: 14px;
   color: var(--muted);
   margin: 0 0 20px;
+}
+.directory fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.directory fieldset label {
+  position: relative;
+}
+.directory fieldset input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.directory fieldset span {
+  display: block;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.directory fieldset input:hover + span {
+  background: var(--tint);
+  color: var(--purple);
+}
+.directory fieldset input:checked + span {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--page);
+}
+.directory fieldset input:focus-visible + span {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+.directory .contribute {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.directory .contribute p {
+  margin: 0;
+  width: 100%;
+}
+.directory .contribute a {
+  white-space: nowrap;
+}
+.directory :is(.lead, .powered, .contribute p, #cards p, #cards h2 a) {
+  text-wrap: pretty;
+}
+:lang(ja) .directory :is(.lead, .powered, .contribute p, #cards p, #cards h2 a) {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+[data-page='resources'] #cards h2 a {
+  text-wrap: balance;
 }

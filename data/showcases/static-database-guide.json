@@ -6,16 +6,14 @@
   "technologies": [
     "fdl",
     "ducklake",
-    "parquet",
-    "sqlite",
-    "cloudflare-workers"
+    "parquet"
   ],
   "title": {
-    "ja": "このガイドをブラウザで検索・集計する",
-    "en": "Search and query this guide in your browser"
+    "ja": "このサイトの検索の仕組み",
+    "en": "How site search works"
   },
   "description": {
-    "ja": "FDL で公開したガイドをブラウザで検索し、同じ版を CLI とローカルの Worker で検索した結果と比較できます。",
-    "en": "Search the guide published with FDL and compare your results with searches run on the same snapshot in a CLI and a local Worker."
+    "ja": "FDL.js でガイドや技術一覧、事例を読み込み、検索語を変えたときのデータ取得量を確認できます。",
+    "en": "Load the guide, tools and examples with FDL.js and see how much data each search reads."
   }
 }

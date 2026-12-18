@@ -1,6 +1,6 @@
 ## 実装例
 
-### サイトに全文検索を導入する
+### ガイドの見出しと本文を検索する
 
 サイトのビルド時に検索用のデータを作り、ページと一緒に配布すれば、専用の検索サーバーを運用せずに済みます。このデモでは、ブラウザが見出しと本文を一度読み込み、部分一致で検索します。検索語を変えても、検索 API への問い合わせは発生しません。
 
@@ -14,9 +14,9 @@ import { httpStore, open, readTable } from '@queria-io/fdl'
 const store = httpStore(new URL('/data/ja/', location.origin).href)
 const snapshot = await open(store, 'SNAPSHOT_ID')
 const rows = await readTable(store, snapshot, 'main.sections')
-const term = 'Parquet'
+const term = 'parquet'
 console.table(rows.filter(row =>
-  row.title.includes(term) || row.body.includes(term)
+  row.title.toLowerCase().includes(term) || row.body.toLowerCase().includes(term)
 ))
 ```
 

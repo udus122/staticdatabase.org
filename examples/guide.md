@@ -1,6 +1,6 @@
 ## Implementations
 
-### Add full-text search to a website
+### Search guide headings and text
 
 Build the search data alongside your pages and publish both together. This saves you from running a dedicated search server. In this demo, the browser loads headings and body text once and looks for matching substrings locally. Changing the search term makes no requests to a search API.
 
@@ -14,9 +14,9 @@ import { httpStore, open, readTable } from '@queria-io/fdl'
 const store = httpStore(new URL('/data/en/', location.origin).href)
 const snapshot = await open(store, 'SNAPSHOT_ID')
 const rows = await readTable(store, snapshot, 'main.sections')
-const term = 'Parquet'
+const term = 'parquet'
 console.table(rows.filter(row =>
-  row.title.includes(term) || row.body.includes(term)
+  row.title.toLowerCase().includes(term) || row.body.toLowerCase().includes(term)
 ))
 ```
 

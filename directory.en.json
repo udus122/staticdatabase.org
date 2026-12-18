@@ -38,7 +38,6 @@
   "loadError": "Could not load the data.",
   "noResults": "No results",
   "sqlError": "Check your SQL.",
-  "contribute": "Contribute a tool or example (Markdown)",
   "powered": "This directory is a static database. Your browser reads Parquet files with FDL.js and searches them locally.",
   "duckHeading": "Query the same data in DuckDB",
   "duckIntro": "Paste this SQL into DuckDB to query the same version of the data as this page.",

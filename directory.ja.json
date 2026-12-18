@@ -38,7 +38,6 @@
   "loadError": "データを読み込めませんでした。",
   "noResults": "該当する項目がありません",
   "sqlError": "SQL を確認してください。",
-  "contribute": "技術や事例の追加方法（Markdown）",
   "powered": "この一覧は静的データベースです。ブラウザが FDL.js で Parquet ファイルを読み込み、端末内で検索します。",
   "duckHeading": "手元の DuckDB で同じデータを読む",
   "duckIntro": "手元の DuckDB に以下の SQL を貼り付けると、このページと同じ版のデータを直接参照できます。",

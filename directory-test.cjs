@@ -153,10 +153,10 @@ async function test(browser, lang) {
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
       assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
       assert.equal(await nav.locator('.language').evaluate(link => link.href), origin + (lang === 'ja' ? '/' : '/ja/') + route)
-      const canonical = 'https://staticdatabase.udus.dev' + new URL(base).pathname + route
+      const canonical = 'https://staticdatabase.org' + new URL(base).pathname + route
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
       assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical)
-      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.udus.dev/og.png')
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.org/og.png')
       assert.ok(await page.locator('meta[name=description]').getAttribute('content'))
       const footer = page.locator('body > footer')
       assert.equal(await footer.locator('.footer-demo').count(), route === 'fdl/' ? 0 : 1)
@@ -295,7 +295,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.udus.dev/').length - 1, 10)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 10)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

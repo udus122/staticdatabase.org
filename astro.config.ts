@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
-  site: 'https://staticdatabase.udus.dev',
+  site: 'https://staticdatabase.org',
   output: 'static',
   publicDir: './static',
   devToolbar: { enabled: false },

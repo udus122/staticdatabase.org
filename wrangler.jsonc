@@ -9,6 +9,7 @@
     "html_handling": "auto-trailing-slash"
   },
   "routes": [
+    { "pattern": "staticdatabase.org", "custom_domain": true },
     { "pattern": "staticdatabase.udus.dev", "custom_domain": true }
   ]
 }

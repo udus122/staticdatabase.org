@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the current main commit to staticdatabase.udus.dev
+        description: Publish the current main commit to staticdatabase.org
         required: true
         type: boolean
         default: false

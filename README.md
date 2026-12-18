@@ -54,12 +54,12 @@ During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudf
 
 ## Deployment
 
-The planned temporary host is [staticdatabase.udus.dev](https://staticdatabase.udus.dev/). The [Site workflow](.github/workflows/site.yml) checks pull requests and pushes to `main`, including a Cloudflare Workers Static Assets dry run. Merging alone does not publish the site.
+The canonical site is [staticdatabase.org](https://staticdatabase.org/). The [Site workflow](.github/workflows/site.yml) checks pull requests and pushes to `main`, including a Cloudflare Workers Static Assets dry run. Merging alone does not publish the site.
 
-Before the first release, confirm the subdomain is available in the Cloudflare zone for `udus.dev`. Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Limit access to the target account and zone for deploying Workers and configuring the custom domain.
+Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Limit access to the target account and both zones for deploying Workers and configuring the custom domain.
 
 After release approval, run [Site](https://github.com/udus122/staticdatabase.org/actions/workflows/site.yml) manually on `main` with publishing enabled. The job checks that the tested commit is still current and deploys the tested `dist/` artifact.
 
-After deployment, check [English](https://staticdatabase.udus.dev/), [Japanese](https://staticdatabase.udus.dev/ja/), [robots.txt](https://staticdatabase.udus.dev/robots.txt), [the sitemap](https://staticdatabase.udus.dev/sitemap.xml) and [the social preview](https://staticdatabase.udus.dev/og.png). Try a search in both languages and confirm a missing URL returns HTTP 404 with the bilingual error page. Submit the sitemap to the matching property in [Google Search Console](https://search.google.com/search-console/).
+After deployment, check [English](https://staticdatabase.org/), [Japanese](https://staticdatabase.org/ja/), [robots.txt](https://staticdatabase.org/robots.txt), [the sitemap](https://staticdatabase.org/sitemap.xml) and [the social preview](https://staticdatabase.org/og.png). Try a search in both languages and confirm a missing URL returns HTTP 404 with the bilingual error page. Submit the sitemap to the matching property in [Google Search Console](https://search.google.com/search-console/).
 
-When moving domains, update the site URL in [astro.config.ts](astro.config.ts), the custom domain in [wrangler.jsonc](wrangler.jsonc), the [browser checks](directory-test.cjs), the workflow label and these links together.
+Keep the old custom domain attached for DNS and TLS. In the `udus.dev` zone, configure a Cloudflare Single Redirect matching only `http.host eq "staticdatabase.udus.dev"` with status 301, target `concat("https://staticdatabase.org", http.request.uri.path)` and query string preservation enabled. Verify that `https://staticdatabase.udus.dev/ja/showcase/?tech=duckdb` redirects to `https://staticdatabase.org/ja/showcase/?tech=duckdb`.

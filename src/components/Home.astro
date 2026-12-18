@@ -52,11 +52,12 @@ const sections = (category: string) =>
       <h2>{ui.uses}</h2>
       <div class="cases">
         {
-          sections(ui.uses).map(({ anchor, title, body }, index) => (
+          sections(ui.uses).map(({ anchor, title, body, story }, index) => (
             <div>
               <UseIcon index={index} />
               <h3 id={anchor}>{title}</h3>
               <p>{body}</p>
+              {story && <a href={story.url}>{story.label} →</a>}
             </div>
           ))
         }
@@ -66,7 +67,7 @@ const sections = (category: string) =>
       <h2>{ui.why}</h2>
       <div class="benefits">
         {
-          sections(ui.principles).map(({ anchor, title, body }, index) => (
+          site.benefits.map(({ anchor, title, body }, index) => (
             <div class="benefit">
               <BenefitIcon index={index} />
               <h3 id={anchor}>{title}</h3>
@@ -75,18 +76,24 @@ const sections = (category: string) =>
           ))
         }
       </div>
+      <a class="catalog-link" href={home + 'architecture/#benefits'}
+        >{ui.benefitsMore} →</a
+      >
     </section>
     <section id="limits">
       <h2>{ui.limits}</h2>
       <p>{guide.limitsIntro}</p>
       {
-        sections(ui.limits).map(({ anchor, title, body }) => (
+        site.limits.map(({ anchor, title, body }) => (
           <div>
             <h3 id={anchor}>{title}</h3>
             <p>{body}</p>
           </div>
         ))
       }
+      <a class="catalog-link" href={home + 'architecture/#limits'}
+        >{ui.limitsMore} →</a
+      >
     </section>
     <section id="faq">
       <h2>{ui.faq}</h2>

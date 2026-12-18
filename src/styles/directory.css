@@ -1,3 +1,7 @@
+#cards li.featured-story {
+  outline: 2px solid #7145ed;
+  outline-offset: 2px;
+}
 .directory {
   margin: 52px auto 96px;
   max-width: 960px;

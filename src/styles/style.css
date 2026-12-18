@@ -608,6 +608,7 @@ article > p {
 }
 .cases > div {
   display: grid;
+  grid-template-rows: auto 1fr auto;
   grid-template-columns: 42px 1fr;
   gap: 5px 14px;
   align-content: start;
@@ -626,6 +627,18 @@ article > p {
   stroke-linejoin: round;
   stroke-width: 1.8;
   grid-row: span 2;
+}
+.cases a {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5932c4;
+  text-decoration: none;
+}
+.cases a:hover {
+  text-decoration: underline;
 }
 .cases h3 {
   font-size: 18px;

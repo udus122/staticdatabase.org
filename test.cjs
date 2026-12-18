@@ -155,21 +155,22 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#demo').count(), 0)
     const cases = page.locator('#uses .cases > div')
     assert.equal(await cases.count(), 4)
+    assert.equal(await cases.locator('a[href*="showcase/#"]').count(), 4)
     assert.equal(await cases.locator('svg + h3 + p').count(), 4)
     assert.deepEqual(
       await cases.locator('h3').allTextContents(),
       ja
         ? [
             'ドキュメントの全文検索',
-            '商品カタログの絞り込み',
-            'ダッシュボードの集計',
-            '地図で探す近くの店舗',
+            'カタログの絞り込み',
+            '乗車記録の集計',
+            '地図上の店舗表示',
           ]
         : [
             'Full-text search for documentation',
-            'Product catalog filters',
-            'Interactive dashboards',
-            'Nearby stores on a map',
+            'Catalog filters',
+            'Analyzing historical data',
+            'Store locations on a map',
           ],
     )
     assert.equal(

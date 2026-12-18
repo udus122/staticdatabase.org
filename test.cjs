@@ -194,6 +194,7 @@ async function test(browser, lang) {
       0,
     )
     assert.equal(await page.locator('#demo').count(), 0)
+    assert.equal(await page.locator('#uses > .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'showcase/')
     const cases = page.locator('#uses .cases > div')
     assert.equal(await cases.count(), 4)
     assert.equal(await cases.locator('a[href*="showcase/#"]').count(), 4)
@@ -246,6 +247,9 @@ async function test(browser, lang) {
       ),
     )
     assert.equal(await page.locator('#limits + #faq details').count(), 13)
+    const ask = page.locator('#faq > .catalog-link:last-child')
+    assert.equal(await ask.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/q-a')
+    assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions') + ' ↗')
     assert.equal(await page.locator('#faq summary').filter({ hasText: /SQLite/ }).count(), 1)
     assert.match(
       await page.locator('#faq summary').first().innerText(),

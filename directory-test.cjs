@@ -49,6 +49,17 @@ async function test(browser, lang) {
       const before = parquet.length
       await page.goto(base + route + '/')
       await waitCount(total)
+      const copy = require(`./directory.${lang}.json`)
+      const sharing = page.locator('.lead a[href*="/discussions/"]')
+      assert.equal(await sharing.count(), route === 'showcase' ? 1 : 0)
+      if (route === 'showcase') {
+        assert.equal(await sharing.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/show-and-tell')
+        assert.equal(await sharing.innerText(), copy.shareProject + ' ↗')
+      }
+      const contribution = page.locator('.lead a[href$="/CONTRIBUTING.md"]')
+      assert.equal(await contribution.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md')
+      assert.equal(await contribution.innerText(), copy.instructions[route] + ' ↗')
+      assert.ok((await page.locator('.lead').innerText()).includes(copy.invite[route]))
       if (route === 'ecosystem') {
         const labels = require('./directory.en.json')
         const groups = page.locator('#cards section')
@@ -168,7 +179,7 @@ async function test(browser, lang) {
       const repo = 'https://github.com/udus122/staticdatabase.org'
       const community = footer.getByRole('navigation', { name: 'Community' })
       assert.equal(await credits.locator('a').getAttribute('href'), 'https://github.com/udus122')
-      const guide = page.locator('a[href*="contribut" i]')
+      const guide = footer.locator('a[href*="contribut" i]')
       assert.equal(await guide.count(), 1)
       assert.equal(await guide.getAttribute('href'), repo + '/blob/main/CONTRIBUTING.md')
       assert(await guide.isVisible())
@@ -260,7 +271,7 @@ async function test(browser, lang) {
       assert.deepEqual(await page.locator('.principles:has(h2:target) h3').allTextContents(), items)
       await page.goto(base)
     }
-    const links = await page.locator('#uses a').evaluateAll(nodes => nodes.map(a => a.href))
+    const links = await page.locator('#uses .cases a').evaluateAll(nodes => nodes.map(a => a.href))
     for (const href of links) {
       await page.goto(href)
       const story = page.locator('#cards li.featured-story')

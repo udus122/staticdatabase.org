@@ -4,8 +4,10 @@
   "footerGuide": "ガイド",
   "footerResources": "リソース",
   "archNav": "アーキテクチャ",
+  "usesMore": "ショーケースで他の事例を見る",
   "benefitsMore": "仕組みと利点を詳しく見る",
   "limitsMore": "向かないケースと代替案を見る",
+  "askQuestion": "GitHub Discussions で質問する",
   "archMore": "アーキテクチャを詳しく見る",
   "archIntro": "このサイトでは、HTML と一緒に検索用のデータを公開しています。配信元はファイルを返し、読者のブラウザがその中からキーワードを含む記事を探します。",
   "archDetails": {

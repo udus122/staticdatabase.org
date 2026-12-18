@@ -3,6 +3,15 @@
   "showcase": "ショーケース",
   "ecosystemLead": "データの公開から検索・分析まで、静的データベースに使える技術と関連事例を探せます。",
   "showcaseLead": "どんなデータを、どこで検索するのか。実際の構成を記事やデモで紹介します。",
+  "invite": {
+    "ecosystem": "技術の追加は GitHub のプルリクエストで受け付けています。",
+    "showcase": "事例の追加は GitHub のプルリクエストで受け付けています。"
+  },
+  "instructions": {
+    "ecosystem": "技術の追加方法",
+    "showcase": "事例の追加方法"
+  },
+  "shareProject": "Discussions で事例を共有する",
   "findTool": "技術名や説明で検索",
   "findStory": "事例名・技術名・掲載元で検索",
   "category": "分類",

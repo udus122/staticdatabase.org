@@ -3,6 +3,15 @@
   "showcase": "Showcase",
   "ecosystemLead": "Explore tools for publishing and querying static databases, and see how people use them.",
   "showcaseLead": "See how projects publish data and run searches through articles and interactive demos.",
+  "invite": {
+    "ecosystem": "To suggest a technology, open a pull request on GitHub.",
+    "showcase": "To add a project to the showcase, open a pull request on GitHub."
+  },
+  "instructions": {
+    "ecosystem": "How to add a technology",
+    "showcase": "How to add an example"
+  },
+  "shareProject": "Share a project in Discussions",
   "findTool": "Search tools and descriptions",
   "findStory": "Search examples, technologies, and publishers",
   "category": "Category",

@@ -22,8 +22,9 @@ const searches = [
     <svg viewBox="0 0 72 60" aria-hidden="true">
       <path
         d="M15 44a13 13 0 0 1 1-26A20 20 0 0 1 54 17a14 14 0 1 1 2 27Z"
-        fill="#eee7ff"></path>
-      <rect x="21" y="25" width="30" height="31" rx="4" fill="white"></rect>
+        fill="var(--highlight)"></path>
+      <rect x="21" y="25" width="30" height="31" rx="4" fill="var(--surface)"
+      ></rect>
       <path d="M21 35h30M21 45h30M32 35v21"></path>
     </svg>
     <strong>{ja ? '配信元' : 'File host'}</strong>
@@ -88,11 +89,11 @@ const searches = [
     grid-template-columns: 24% 16% 1fr;
     align-items: center;
     margin: 20px 0 0;
-    background: linear-gradient(120deg, #faf9ff, #f0ecff);
-    border: 1px solid #ded5fc;
+    background: linear-gradient(120deg, var(--soft), var(--lavender));
+    border: 1px solid var(--border);
     border-radius: 18px;
     padding: 24px;
-    color: #281e40;
+    color: var(--ink);
     font-size: 15px;
   }
   svg {
@@ -115,24 +116,24 @@ const searches = [
   .host span,
   .step span {
     font-size: 13px;
-    color: #574e70;
+    color: var(--muted);
   }
   .host b {
     font-size: 13px;
-    color: #5930bd;
+    color: var(--purple);
   }
   .bridge {
     align-self: start;
     margin-top: 89px;
     position: relative;
-    color: #6033cb;
+    color: var(--purple);
     font-size: 13px;
     font-weight: 600;
     text-align: center;
   }
   .arrow {
     height: 2px;
-    background: #9270e7;
+    background: light-dark(#9270e7, #b397ff);
     position: relative;
     margin: 7px 4px;
   }
@@ -141,13 +142,13 @@ const searches = [
     position: absolute;
     right: -1px;
     top: -4px;
-    border-left: 7px solid #9270e7;
+    border-left: 7px solid light-dark(#9270e7, #b397ff);
     border-block: 5px solid transparent;
   }
   .browser {
-    background: white;
+    background: var(--surface);
     border-radius: 12px;
-    border: 1px solid #cfc1f9;
+    border: 1px solid var(--border);
     overflow: hidden;
     box-shadow: 0 5px 16px #3c207009;
   }
@@ -159,13 +160,13 @@ const searches = [
     font-weight: 700;
   }
   .bar-title {
-    background: #f6f3ff;
+    background: var(--tint);
     padding: 12px 18px;
-    color: #5524c4;
+    color: var(--purple);
   }
   .row {
     padding: 14px 18px;
-    border-top: 1px solid #e7e0f7;
+    border-top: 1px solid var(--line);
     display: grid;
     grid-template-columns: 38% 1fr;
     align-items: center;
@@ -183,10 +184,10 @@ const searches = [
     font-size: 14px;
   }
   .term {
-    background: #f5f2ff;
+    background: var(--tint);
     border-radius: 7px;
     padding: 8px;
-    color: #5326be;
+    color: var(--purple);
   }
   .term svg {
     width: 16px;
@@ -198,7 +199,7 @@ const searches = [
   }
   .matches span:last-child {
     line-height: 0.75;
-    color: #766990;
+    color: var(--subtle);
   }
   @media (max-width: 900px) {
     .row {

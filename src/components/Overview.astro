@@ -56,12 +56,12 @@ const { ui } = Astro.props
       width="180"
       height="52"
       rx="12"
-      fill="white"
-      stroke="#d6caf9"></rect>
+      fill="var(--surface)"
+      stroke="var(--border)"></rect>
   </defs>
   <g
     fill="none"
-    stroke="#966cf7"
+    stroke="light-dark(#966cf7, #a57aff)"
     stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"
@@ -77,18 +77,18 @@ const { ui } = Astro.props
     x="106"
     y="242"
     text-anchor="middle"
-    fill="#382269"
+    fill="var(--ink)"
     font-size="19"
     font-weight="700">Static Database</text
   >
-  <g class="endpoints" font-size="18" font-weight="700" fill="#30244e">
+  <g class="endpoints" font-size="18" font-weight="700" fill="var(--ink)">
     <g transform="translate(310 39)">
       <use href="#endpoint"></use>
       <path
         transform="translate(18 -11) scale(.92)"
         d="M2 7h24M6 4h1m3 0h1M5 1h18q3 0 3 3v16q0 3-3 3H5q-3 0-3-3V4q0-3 3-3Z"
         fill="none"
-        stroke="#6a39e9"
+        stroke="var(--purple)"
         stroke-width="2.3"
         stroke-linecap="round"
         stroke-linejoin="round"></path>
@@ -100,7 +100,7 @@ const { ui } = Astro.props
         transform="translate(18 -11) scale(.92)"
         d="M4 3l9 9-9 9M15 21h10"
         fill="none"
-        stroke="#6a39e9"
+        stroke="var(--purple)"
         stroke-width="2.3"
         stroke-linecap="round"
         stroke-linejoin="round"></path>
@@ -112,7 +112,7 @@ const { ui } = Astro.props
         transform="translate(18 -11) scale(.92)"
         d="M2 12h24M14 0a12 12 0 1 0 .01 0M14 0q-11 12 0 24 11-12 0-24Z"
         fill="none"
-        stroke="#6a39e9"
+        stroke="var(--purple)"
         stroke-width="2.3"
         stroke-linecap="round"
         stroke-linejoin="round"></path>
@@ -124,7 +124,7 @@ const { ui } = Astro.props
         transform="translate(18 -11) scale(.92)"
         d="M16 0 4 14h9l-1 10 12-14h-9Z"
         fill="none"
-        stroke="#6a39e9"
+        stroke="var(--purple)"
         stroke-width="2.3"
         stroke-linecap="round"
         stroke-linejoin="round"></path>

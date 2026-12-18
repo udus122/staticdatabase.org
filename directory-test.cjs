@@ -130,16 +130,13 @@ async function test(browser, lang) {
     assert.equal(definition, intro.split('\n')[0])
     assert.equal(await page.locator('main h1 + p + p + #architecture').count(), 1)
     await layout()
-    assert.deepEqual(await page.locator('.stage strong span').allTextContents(), ['Build','Store','Query'])
-    const categories = page.locator('.stage .stage-category')
-    assert.deepEqual(await categories.allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
-    assert(await categories.evaluateAll(links => links.every(link =>
-      document.getElementById(link.hash.slice(1))?.textContent === link.textContent
-    )))
+    assert.deepEqual(await page.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
+    assert.deepEqual(await page.locator('.stage > a').allTextContents(), ['Parquet', 'Amazon S3', 'DuckDB'])
     assert.equal(await page.locator('main p a').getAttribute('href'), 'https://queria.io/' + (lang === 'en' ? 'en/' : '') + 'datasets/queria/worldbank/ppp/countries?tab=preview')
     assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
+    assert.equal(await page.locator('#design').count(), 0)
     const routes = ['', 'architecture/', 'ecosystem/', 'showcase/', 'fdl/']
     for (const route of routes) {
       await page.goto(base + route)

@@ -1,0 +1,205 @@
+---
+const ja = Astro.props.lang === 'ja'
+const label = ja ? 'テーマ' : 'Theme'
+const choices = [
+  ['auto', ja ? '端末に合わせる' : 'System', 'M3 4h18v13H3zM12 17v3M8 20h8'],
+  [
+    'light',
+    ja ? 'ライト' : 'Light',
+    'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  ],
+  [
+    'dark',
+    ja ? 'ダーク' : 'Dark',
+    'M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z',
+  ],
+]
+---
+
+<div class="theme-picker">
+  <button
+    type="button"
+    id="theme-picker"
+    aria-label={label}
+    aria-expanded="false"
+    aria-controls="theme-options"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"></path>
+    </svg>
+    <span>{label}</span>
+    <span class="current"></span>
+  </button>
+  <div id="theme-options" role="group" aria-label={label} hidden>
+    {
+      choices.map(([value, text, path]) => (
+        <button type="button" value={value}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d={path} />
+          </svg>
+          {text}
+          <svg class="check" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m5 12 4 4 10-10" />
+          </svg>
+        </button>
+      ))
+    }
+  </div>
+</div>
+<script>
+  const picker = document.querySelector<HTMLElement>('.theme-picker')!
+  const trigger = picker.querySelector('button')!
+  const panel = picker.querySelector<HTMLElement>('#theme-options')!
+  const options = Array.from(panel.querySelectorAll('button'))
+  const root = document.documentElement
+
+  function sync() {
+    const theme = root.dataset.theme ?? 'auto'
+    for (const option of options) {
+      option.setAttribute('aria-pressed', String(option.value === theme))
+      if (option.value === theme)
+        trigger.querySelector('.current')!.textContent =
+          option.textContent.trim()
+    }
+  }
+  function toggle(open: boolean) {
+    panel.hidden = !open
+    trigger.setAttribute('aria-expanded', String(open))
+  }
+  sync()
+  trigger.addEventListener('click', () => toggle(panel.hidden))
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      const theme = option.value
+      if (theme === 'auto') delete root.dataset.theme
+      else root.dataset.theme = theme
+      try {
+        if (theme === 'auto') localStorage.removeItem('site-theme')
+        else localStorage.setItem('site-theme', theme)
+      } catch {
+        // Still allow switching on this page.
+      }
+      sync()
+      toggle(false)
+      trigger.focus()
+    })
+  }
+  picker.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.stopPropagation()
+      toggle(false)
+      trigger.focus()
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      toggle(true)
+      const index = options.findIndex((option) => option === event.target)
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      options[
+        index < 0
+          ? step > 0
+            ? 0
+            : options.length - 1
+          : (index + step + options.length) % options.length
+      ].focus()
+    }
+  })
+  for (const action of ['pointerdown', 'focusin']) {
+    document.addEventListener(action, (event) => {
+      if (!picker.contains(event.target as Node)) toggle(false)
+    })
+  }
+  matchMedia('(max-width: 1080px)').addEventListener('change', () =>
+    toggle(false),
+  )
+</script>
+<style>
+  .theme-picker {
+    position: relative;
+  }
+  button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 9px;
+    color: var(--muted);
+    font: inherit;
+    white-space: nowrap;
+  }
+  button:is(
+    :hover,
+    :focus-visible,
+    [aria-expanded='true'],
+    [aria-pressed='true']
+  ) {
+    background: var(--tint);
+    color: var(--purple);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: -2px;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .check,
+  .current {
+    margin-left: auto;
+    color: var(--purple);
+  }
+  [aria-pressed='false'] .check {
+    visibility: hidden;
+  }
+  #theme-options {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: max-content;
+    min-width: 164px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px #100c2726;
+    z-index: 3;
+  }
+  @media (min-width: 1081px) {
+    #theme-picker {
+      justify-content: center;
+      width: 36px;
+      min-height: 36px;
+      margin-inline: -8px;
+      padding: 0;
+    }
+    span {
+      display: none;
+    }
+  }
+  @media (max-width: 1080px) {
+    #theme-picker {
+      padding: 0 14px;
+      gap: 7px;
+      font-size: 13px;
+    }
+    button {
+      min-height: 44px;
+    }
+    #theme-options {
+      position: static;
+      width: 100%;
+      border: none;
+      box-shadow: none;
+      padding: 4px 0;
+    }
+  }
+</style>

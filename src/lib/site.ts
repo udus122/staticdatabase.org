@@ -121,6 +121,18 @@ export async function loadSite(lang: 'en' | 'ja') {
       stdio: ['pipe', 'pipe', 'inherit'],
     }),
   )
+  const aspects = [
+    'Source',
+    'Workload',
+    'Layout',
+    'Engine',
+    'Storage / Delivery',
+    'Runtime',
+  ]
+  const design = aspects.map((name, i) => {
+    const [question, answer] = ui.designQuestions[i]
+    return { name, question, answer }
+  })
   const searchData = {
     id,
     home,
@@ -147,7 +159,12 @@ export async function loadSite(lang: 'en' | 'ja') {
       ui.buildOverview,
       ...Object.entries(ui.stack).map(([name, role]) => `${role} — ${name}`),
       ui.stepsTitle,
-      ui.searchBody,
+      ui.designTitle,
+      ...design.flatMap(({ name, question, answer }) => [
+        name,
+        question,
+        answer,
+      ]),
     ].join(' '),
     loading: ui.loading,
     empty: ui.empty,
@@ -161,6 +178,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     home,
     ui,
     id,
+    design,
     searchData,
     guide,
     benefits,

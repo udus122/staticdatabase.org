@@ -1,4 +1,5 @@
 ---
+import ThemeInit from '../components/ThemeInit.astro'
 import '../styles/style.css'
 ---
 
@@ -6,6 +7,7 @@ import '../styles/style.css'
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <ThemeInit />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -43,7 +45,7 @@ import '../styles/style.css'
     margin: 12px 0;
   }
   div {
-    color: #59536c;
+    color: var(--muted);
     font-size: 18px;
   }
   main nav {

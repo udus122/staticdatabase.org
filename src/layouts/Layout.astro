@@ -1,4 +1,6 @@
 ---
+import ThemeInit from '../components/ThemeInit.astro'
+import ThemePicker from '../components/ThemePicker.astro'
 import type { Site } from '../lib/site'
 import en from '../../directory.en.json'
 import ja from '../../directory.ja.json'
@@ -49,6 +51,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <ThemeInit />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
@@ -106,6 +109,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
           </span>
           <span lang={ui.other}>{ui.language}</span>
         </a>
+        <ThemePicker {lang} />
       </nav>
       <div class="site-search" role="search">
         <svg aria-hidden="true" viewBox="0 0 24 24"

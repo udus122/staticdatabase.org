@@ -1,0 +1,83 @@
+---
+import type { Site } from '../lib/site'
+
+interface Props {
+  site: Site
+  detailed?: boolean
+}
+const { detailed = false } = Astro.props
+const { ui, guide, technologies } = Astro.props.site
+const stages = [
+  { label: 'Build', role: ui.archBuild, id: 'parquet' },
+  { label: 'Store', role: ui.archHost, id: 'amazon-s3' },
+  { label: 'Query', role: ui.archRead, id: 'duckdb' },
+]
+if (guide.groups.length !== stages.length)
+  throw Error('Expected three architecture stages')
+---
+
+<figure id="architecture" aria-labelledby="architecture-title">
+  {
+    detailed ? (
+      <h2 id="architecture-title">{ui.archFlow}</h2>
+    ) : (
+      <h3 id="architecture-title">{guide.heading}</h3>
+    )
+  }
+  <div class="pipeline">
+    {
+      stages.map(({ label, role, id }, i) => {
+        const product = technologies.find((t) => t.id === id)
+        if (!product?.logo) throw Error('Missing featured logo for ' + id)
+        const { title, description } = guide.groups[i]
+        return (
+          <Fragment>
+            {label === 'Store' && (
+              <div class="transfer">
+                <span>Publish</span>
+              </div>
+            )}
+            {label === 'Query' && (
+              <div class="transfer">
+                <span class="request">GET</span>
+                <span>{ui.archFiles}</span>
+              </div>
+            )}
+            <div class="stage">
+              <strong lang={detailed ? undefined : 'en'}>
+                {detailed ? (
+                  <>
+                    <span lang="en">{label}</span>
+                    {role}
+                  </>
+                ) : (
+                  title
+                )}
+              </strong>
+              {detailed ? (
+                <>
+                  <div>{ui.archSteps[i]}</div>
+                  <a
+                    class="stage-category"
+                    lang="en"
+                    href={'#' + title.toLowerCase().replaceAll(' ', '-')}
+                  >
+                    {title}
+                  </a>
+                </>
+              ) : (
+                <>
+                  <div>{description}</div>
+                  <a href={product.url}>
+                    <img src={product.logo} alt="" />
+                    {product.name}
+                  </a>
+                </>
+              )}
+            </div>
+          </Fragment>
+        )
+      })
+    }
+  </div>
+</figure>

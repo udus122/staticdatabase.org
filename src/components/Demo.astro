@@ -1,0 +1,105 @@
+---
+import SearchFlow from './SearchFlow.astro'
+import type { Site } from '../lib/site'
+
+interface Props {
+  site: Site
+  page?: 'fdl'
+}
+
+const { lang, ui, id } = Astro.props.site
+---
+
+<main class="detail">
+  <h1>{ui.query}</h1>
+  <p class="search-intro">{ui.pitch}</p>
+  <section class="stack">
+    <h2 id="stack-title">{ui.stackTitle}</h2>
+    <p>{ui.buildOverview}</p>
+    <table aria-labelledby="stack-title">
+      <thead
+        ><tr
+          ><th scope="col">{ui.technology}</th><th scope="col">{ui.usage}</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          Object.entries(ui.stack).map(([name, usage]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{usage}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <a href="https://github.com/udus122/staticdatabase.org"
+      ><img src="/logos/github.svg" width="16" height="16" alt="" />{
+        ui.sourceLink
+      }
+      <span aria-hidden="true">↗</span></a
+    >
+  </section>
+  <section class="search-steps">
+    <h2>{ui.stepsTitle}</h2>
+    <p>{ui.searchBody}</p>
+    <SearchFlow ja={lang === 'ja'} />
+  </section>
+  <section id="demo" data-id={id}>
+    <label for="demo-query">{ui.label}</label>
+    <input
+      id="demo-query"
+      type="search"
+      placeholder={ui.placeholder}
+      autocomplete="off"
+      aria-describedby="demo-status"
+    />
+    <p id="demo-status" role="status"></p>
+    <div class="hits"></div>
+  </section>
+</main>
+<style>
+  .search-intro {
+    white-space: pre-line;
+  }
+  .stack {
+    margin-top: 40px;
+  }
+  section p {
+    line-height: 1.85;
+    margin: 0 0 20px;
+  }
+  table {
+    font-size: 15px;
+    color: #544969;
+  }
+  th,
+  td {
+    padding: 12px 16px;
+    white-space: normal;
+  }
+  th {
+    font: inherit;
+    font-weight: 600;
+    color: #342363;
+  }
+  tbody th {
+    background: transparent;
+    width: 22%;
+    color: #211937;
+    font-weight: 600;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    color: var(--purple);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

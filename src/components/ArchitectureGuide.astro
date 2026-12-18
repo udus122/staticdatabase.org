@@ -1,0 +1,152 @@
+---
+import type { Site } from '../lib/site'
+import Architecture from './Architecture.astro'
+interface Props {
+  site: Site
+}
+const { site } = Astro.props
+const { guide, ui, home, technologies } = site
+const examples = [
+  ['parquet', 'iceberg', 'lance', 'ducklake'],
+  [
+    {
+      name: 'GitHub Pages',
+      url: 'https://pages.github.com/',
+      logo: '/logos/github.svg',
+    },
+    {
+      name: 'Workers Static Assets',
+      url: 'https://developers.cloudflare.com/workers/static-assets/',
+      logo: '/logos/cloudflare-workers-icon.svg',
+    },
+    'amazon-s3',
+    'cloudflare-r2',
+  ],
+  ['duckdb', 'datafusion', 'lancedb', 'rangefind'],
+]
+const preview =
+  'https://queria.io' +
+  (site.lang === 'en' ? '/en/' : '/') +
+  'datasets/queria/worldbank/ppp/countries?tab=preview'
+---
+
+<main class="detail">
+  <h1>{guide.heading}</h1>
+  <p>{guide.intro[0]}</p>
+  <p>{ui.archIntro}</p>
+  <Architecture site={site} detailed />
+  <p><a href={preview}>{ui.archPreview}</a>{ui.archPreviewText}</p>
+  <section>
+    <h2>{ui.archSelection}</h2>
+    <p>{ui.archCompatibility}</p>
+    <div class="architecture-tools">
+      {
+        guide.groups.map(({ title }, i) => (
+          <div>
+            <h3 lang="en" id={title.toLowerCase().replaceAll(' ', '-')}>
+              {title}
+            </h3>
+            <p>{ui.archChoices[i]}</p>
+            <ul>
+              {examples[i].map((id) => {
+                const tech =
+                  typeof id === 'string'
+                    ? technologies.find((t) => t.id === id)
+                    : id
+                if (!tech?.logo)
+                  throw Error('Missing architecture example: ' + id)
+                return (
+                  <li>
+                    <a href={tech.url}>
+                      <img src={tech.logo} alt="" />
+                      {tech.name} ↗
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
+  </section>
+</main>
+<style>
+  h1 {
+    text-wrap: balance;
+    letter-spacing: -0.045em;
+  }
+  h2,
+  #architecture :global(h2) {
+    margin: 36px 0 16px;
+    font-size: clamp(21px, 3vw, 26px);
+  }
+  p {
+    color: #59536c;
+    line-height: 1.85;
+    margin: 12px 0;
+  }
+  p a {
+    color: var(--purple);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .architecture-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+  }
+  .architecture-tools > div {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    border-top: 2px solid #bba6ff;
+    padding-top: 16px;
+  }
+  h3 {
+    scroll-margin-top: calc(var(--header-height, 72px) + 24px);
+    font-size: 17px;
+    color: var(--purple);
+    margin: 0;
+  }
+  .architecture-tools p {
+    font-size: 14px;
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 34px;
+    color: #332a47;
+  }
+  li a:hover {
+    color: var(--purple);
+    text-decoration: underline;
+  }
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+  @media (max-width: 800px) {
+    .architecture-tools {
+      grid-template-columns: 1fr;
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+    }
+  }
+</style>

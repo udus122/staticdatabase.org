@@ -1,11 +1,11 @@
+import { tables } from './database.js'
+
 const $ = (selector) => document.querySelector(selector)
-const { id, home, page } = $('main').dataset
+const { home, page } = $('main').dataset
 const labels = JSON.parse($('#labels').textContent)
 const lang = document.documentElement.lang
-const root = new URL('/data/' + lang + '/', location.origin).href
-const sqlPage = page === 'explore'
 const tools = page === 'ecosystem'
-const status = $(sqlPage ? '#sql-status' : '#count')
+const status = $('#count')
 function node(tag, text) {
   const el = document.createElement(tag)
   if (text != null) el.textContent = text
@@ -16,52 +16,25 @@ function link(text, url) {
   el.href = url
   return el
 }
-$('nav a[href="' + home + page + '/"]')?.setAttribute('aria-current', 'page')
-let worker,
-  timeout,
-  seq = 0
-function failed() {
-  clearTimeout(timeout)
-  worker?.terminate()
-  worker = null
-  $('#run').disabled = false
-  status.textContent = labels.loadError + ' '
-  const retry = node('button', labels.retry)
-  retry.onclick = run
-  status.append(retry)
-}
-function run() {
-  if (!worker) worker = new Worker('/worker.js')
-  clearTimeout(timeout)
+async function run() {
   status.textContent = labels.loading
-  $('#run').disabled = true
-  $('#sql-results').replaceChildren()
-  timeout = setTimeout(failed, 15000)
-  worker.onerror = failed
-  worker.onmessage = ({ data }) => {
-    if (data.seq !== seq) return
-    clearTimeout(timeout)
-    $('#run').disabled = false
-    if (data.error) {
-      if (!sqlPage) return failed()
-      status.textContent = labels[data.error] || labels.sqlError
-      return
-    }
-    if (sqlPage) renderSQL(data)
-    else directory(data.tables)
+  try {
+    directory(await tables('main.technologies', 'main.showcases', 'main.showcase_technologies'))
+  } catch {
+    status.textContent = labels.loadError + ' '
+    const retry = node('button', labels.retry)
+    retry.onclick = run
+    status.append(retry)
   }
-  worker.postMessage({
-    id,
-    root,
-    seq: ++seq,
-    mode: sqlPage ? 'explore' : 'catalog',
-    sql: $('textarea').value,
-  })
 }
 function count(n) {
   return lang === 'ja' ? n + ' 件' : n + (n === 1 ? ' result' : ' results')
 }
-function directory({ technologies, showcases, showcase_technologies: joins }) {
+function directory({
+  'main.technologies': technologies,
+  'main.showcases': showcases,
+  'main.showcase_technologies': joins,
+}) {
   const search = $('#filter'),
     category = $('#category'),
     technology = $('#technology')
@@ -85,6 +58,7 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
       technology.add(new Option(t.name, t.id))
   function restore() {
     const query = new URLSearchParams(location.search)
+    if (tools && query.get('category') === 'search') query.set('category', 'engine')
     search.value = query.get('q') || ''
     for (const [key, control] of [
       ['tech', technology],
@@ -97,8 +71,7 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
   }
   function card(r) {
     const item = node('li')
-    const top = node('div')
-    const heading = node('h2')
+    const heading = node(tools ? 'h3' : 'h2')
     const title = link((r.name || r.title) + ' ↗', r.url)
     if (tools) {
       const icon = node('span')
@@ -113,8 +86,11 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
       heading.append(icon)
     }
     heading.append(title)
-    top.append(node('span', names[group(r)]))
-    if (!tools) top.append(node('span', r.publisher))
+    if (!tools) {
+      const top = node('div')
+      top.append(node('span', names[group(r)]), node('span', r.publisher))
+      item.append(top)
+    }
     const links = node('div')
     links.className = 'related'
     if (tools) {
@@ -130,7 +106,7 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
     } else
       for (const t of cases.get(r.id))
         links.append(link(t.name, home + 'ecosystem/?tech=' + t.id))
-    item.append(top, heading, node('p', r.description))
+    item.append(heading, node('p', r.description))
     if (links.childElementCount) item.append(links)
     return item
   }
@@ -158,6 +134,7 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
         r.publisher,
         r.description,
         names[group(r)],
+        tools ? labels.categoryAliases?.[r.category] : '',
         ...associated.map((t) => t.name),
       ]
         .join(' ')
@@ -167,7 +144,27 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
     status.textContent = visible.length
       ? count(visible.length)
       : labels.noResults
-    $('#cards').replaceChildren(...visible.map(card))
+    const cards = $('#cards')
+    if (!tools) {
+      const list = node('ul')
+      list.append(...visible.map(card))
+      cards.replaceChildren(list)
+      return
+    }
+    const sections = []
+    for (const [key, label] of Object.entries(names)) {
+      const rows = visible.filter((r) => group(r) === key)
+      if (!rows.length) continue
+      const section = node('section')
+      const heading = node('h2', label)
+      heading.lang = 'en'
+      heading.append(node('span', rows.length))
+      const list = node('ul')
+      list.append(...rows.map(card))
+      section.append(heading, list)
+      sections.push(section)
+    }
+    cards.replaceChildren(...sections)
   }
   $('#reset').onclick = () => {
     search.value = category.value = technology.value = ''
@@ -176,78 +173,5 @@ function directory({ technologies, showcases, showcase_technologies: joins }) {
   }
   search.oninput = category.onchange = technology.onchange = render
   restore()
-}
-function renderSQL({ columns, values }) {
-  status.textContent = count(values.length)
-  const table = node('table')
-  for (const [index, record] of [columns, ...values].entries()) {
-    const tr = table.insertRow()
-    for (const v of record) tr.append(node(index ? 'td' : 'th', v ?? 'NULL'))
-  }
-  $('#sql-results').replaceChildren(table)
-}
-if (sqlPage) {
-  const examples = {
-    links: `SELECT t.name, s.title, s.publisher
-FROM technologies t
-JOIN showcase_technologies st ON st.technology_id = t.id
-JOIN showcases s ON s.id = st.showcase_id
-ORDER BY t.name, s.title`,
-    tools: `SELECT category, COUNT(*) AS total
-FROM technologies
-GROUP BY category
-ORDER BY total DESC`,
-    guide: `SELECT category, title
-FROM sections
-ORDER BY category, title`,
-  }
-  const buttons = document.querySelectorAll('[data-example]')
-  const sample = $('#duck-sql')
-  const copy = $('#copy-duck')
-  const attach = `ATTACH 'ducklake:${root}versions/${id}/metadata.db' AS static_site (
-  DATA_PATH '${root}tables/',
-  OVERRIDE_DATA_PATH true, READ_ONLY
-);`
-  $('#local-only').hidden = !['localhost', '127.0.0.1', '[::1]'].includes(
-    location.hostname,
-  )
-  let reset
-  function selectExample(button) {
-    for (const b of buttons)
-      b.setAttribute('aria-pressed', String(b === button))
-    const example = examples[button.dataset.example]
-    $('textarea').value = example
-    $('#duck-sample').textContent = button.textContent
-    // Only adapt the built-in samples. Never copy arbitrary editor SQL into a local session.
-    const query = example.replace(
-      /(FROM|JOIN) (\w+)/g,
-      '$1 static_site.main.$2',
-    )
-    sample.textContent = attach + '\n\n' + query + ';\n\nDETACH static_site;'
-    copy.textContent = labels.copySQL
-  }
-  copy.onclick = async () => {
-    clearTimeout(reset)
-    try {
-      await navigator.clipboard.writeText(sample.textContent)
-      copy.textContent = labels.copiedSQL
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(sample)
-      window.getSelection().removeAllRanges()
-      window.getSelection().addRange(range)
-      copy.textContent = labels.manualCopy
-    }
-    reset = setTimeout(() => {
-      copy.textContent = labels.copySQL
-    }, 2500)
-  }
-  for (const b of buttons)
-    b.onclick = () => {
-      selectExample(b)
-      run()
-    }
-  selectExample(buttons[0])
-  $('#run').onclick = run
 }
 run()

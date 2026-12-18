@@ -4,9 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { promisify } from 'node:util'
 import { execFile } from 'node:child_process'
 import assert from 'node:assert/strict'
-import http from 'node:http'
-import serve from 'serve-handler'
-import { once } from 'node:events'
+import { preview } from 'astro'
 
 for (const name of ['cli', 'edge'])
   await build({
@@ -16,11 +14,7 @@ for (const name of ['cli', 'edge'])
     outfile: `dist/${name}.mjs`,
     platform: name === 'cli' ? 'node' : 'browser',
   })
-const server = http.createServer((req, res) =>
-  serve(req, res, { public: 'dist', directoryListing: false }),
-)
-server.listen(0, '127.0.0.1')
-await once(server, 'listening')
+const server = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' })
 try {
   for (const lang of ['en', 'ja']) {
     const html = readFileSync(
@@ -28,7 +22,7 @@ try {
       'utf8',
     )
     const id = html.match(/id="demo" data-id="([^"]+)"/)[1]
-    const root = `http://127.0.0.1:${server.address().port}/data/${lang}/`
+    const root = `http://127.0.0.1:${server.port}/data/${lang}/`
     const cli = JSON.parse(
       (await promisify(execFile)(process.execPath, ['dist/cli.mjs', root, id]))
         .stdout,
@@ -67,5 +61,5 @@ try {
     }
   }
 } finally {
-  server.close()
+  await server.stop()
 }

@@ -1,2 +1,2 @@
-fdl-cli==0.49.1
+fdl-cli @ git+https://github.com/queria-io/fdl.git@7652af797fec0208ab5db05d9c396485f1172eef
 duckdb==1.5.3

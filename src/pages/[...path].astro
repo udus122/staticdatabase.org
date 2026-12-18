@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro'
+import ArchitectureGuide from '../components/ArchitectureGuide.astro'
+import Home from '../components/Home.astro'
+import Demo from '../components/Demo.astro'
+import Directory from '../components/Directory.astro'
+import { loadSite } from '../lib/site'
+
+export async function getStaticPaths() {
+  const routes = []
+  for (const lang of ['en', 'ja'] as const) {
+    const site = await loadSite(lang)
+    for (const page of [
+      'home',
+      'architecture',
+      'ecosystem',
+      'showcase',
+      'fdl',
+    ] as const) {
+      const path = [lang === 'ja' && lang, page !== 'home' && page]
+        .filter(Boolean)
+        .join('/')
+      routes.push({
+        params: { path: path || undefined },
+        props: { site, page },
+      })
+    }
+  }
+  return routes
+}
+const { site, page } = Astro.props
+---
+
+<Layout site={site} page={page}>
+  {
+    page === 'home' ? (
+      <Home site={site} />
+    ) : page === 'architecture' ? (
+      <ArchitectureGuide site={site} />
+    ) : page === 'fdl' ? (
+      <Demo site={site} />
+    ) : (
+      <Directory site={site} page={page} />
+    )
+  }
+</Layout>

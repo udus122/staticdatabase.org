@@ -8,3 +8,9 @@ public/ja/
 
 .venv/
 dist/
+
+.astro/
+.cache/
+static/data/
+
+.wrangler/

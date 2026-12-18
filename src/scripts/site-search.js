@@ -1,3 +1,5 @@
+import { config, tables } from './database.js'
+
 const header = document.querySelector('body > header')
 function updateHeader() {
   header.classList.toggle('compact', window.scrollY > 16)
@@ -13,19 +15,46 @@ new ResizeObserver(() => {
 
 const box = document.querySelector('.site-search')
 const input = box.querySelector('input')
-const config = JSON.parse(box.querySelector('#site-data').textContent)
 const headings = new Map(config.headings)
 const lang = document.documentElement.lang
-const root = new URL('/data/' + lang + '/', location.origin).href
+
+async function searchSite(term) {
+  const rows = await tables('main.sections', 'main.technologies', 'main.showcases')
+  const key = term.toLowerCase()
+  const includes = (...fields) => fields.join('\n').toLowerCase().includes(key)
+  const pages = [
+    config.architecture,
+    { title: config.definition, body: config.intro, url: '#what' },
+    { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
+  ]
+  return [
+    ...pages.filter((p) => (p.title + ' ' + p.body).toLowerCase().includes(key)),
+    ...rows['main.sections'].filter((r) => includes(r.title, r.body)),
+    ...rows['main.technologies']
+      .filter((t) => includes(t.name, t.description))
+      .map((t) => ({
+        title: t.name,
+        body: t.description,
+        source: 'ecosystem',
+        url: 'ecosystem/?tech=' + t.id,
+      })),
+    ...rows['main.showcases']
+      .filter((s) => includes(s.title, s.publisher, s.description))
+      .map((s) => ({
+        title: s.title,
+        body: s.description,
+        source: 'showcase',
+        url: 'showcase/?q=' + encodeURIComponent(s.title),
+      })),
+  ]
+}
+
 function mountSearch(container, inline) {
   const input = container.querySelector('input')
   const panel = inline ? container : container.querySelector('#site-results')
   const status = panel.querySelector('[role=status]')
   const hits = panel.querySelector('.hits')
-  const hint = status.textContent
-  let bytes = 0
-  let worker,
-    timer,
+  let timer,
     seq = 0
 
   function close() {
@@ -33,60 +62,23 @@ function mountSearch(container, inline) {
     seq++
     if (inline) {
       hits.replaceChildren()
-      status.textContent = hint
+      status.textContent = ''
     } else panel.hidden = true
   }
-  function fail() {
-    worker?.terminate()
-    bytes = 0
-    worker = null
-    status.textContent = config.failed
-  }
-  function show(matches, term, stats) {
+  function show(results, term) {
     const key = term.toLowerCase()
-    const pages = [
-      { title: config.definition, body: config.intro, url: '#what' },
-      {
-        title: config.demoTitle,
-        body: config.demoText,
-        url: 'fdl/',
-      },
-    ]
-    const results = [
-      ...pages.filter((p) =>
-        (p.title + ' ' + p.body).toLowerCase().includes(key),
-      ),
-      ...matches,
-    ]
     status.textContent = results.length
       ? lang === 'ja'
         ? results.length + ' 件'
         : results.length + (results.length === 1 ? ' result' : ' results')
       : config.empty
-    if (inline) {
-      const total = stats.metadata + stats.parquet
-      const amount = (total - bytes).toLocaleString() + ' B'
-      const reused = bytes === total
-      bytes = total
-      const detail =
-        lang === 'ja'
-          ? reused
-            ? '読み込んだデータを再利用しました（追加取得 0 B）。'
-            : '検索用データを ' + amount + ' 読み込みました。'
-          : reused
-            ? 'Reused the data in your browser (0 B downloaded).'
-            : 'Loaded ' + amount + ' of search data.'
-      status.textContent += ' · ' + detail
-    }
     for (const row of results) {
       const link = document.createElement('a')
-      link.href =
-        config.home +
-        (row.url ?? row.path?.slice(3) ?? '#' + headings.get(row.title))
+      link.href = config.home + (row.url ?? '#' + headings.get(row.title))
       const title = document.createElement('strong')
       title.textContent = row.title
       const source = document.createElement('span')
-      source.textContent = row.source || row.category || 'Static Database'
+      source.textContent = config.sources[row.source] || row.category || 'Static Database'
       const snippet = document.createElement('div')
       const index = row.body.toLowerCase().indexOf(key)
       const start = Math.max(0, index - (lang === 'ja' ? 16 : 32))
@@ -114,15 +106,14 @@ function mountSearch(container, inline) {
     hits.replaceChildren()
     status.textContent = config.loading
     panel.hidden = false
-    timer = setTimeout(() => {
-      worker ??= new Worker('/worker.js')
-      worker.onerror = fail
-      worker.onmessage = ({ data }) => {
-        if (data.seq !== seq) return
-        if (data.error) return fail()
-        show(data.matches, term, data.stats)
+    const request = seq
+    timer = setTimeout(async () => {
+      try {
+        const matches = await searchSite(term)
+        if (request === seq) show(matches, term)
+      } catch {
+        if (request === seq) status.textContent = config.failed
       }
-      worker.postMessage({ id: config.id, root, mode: 'search', term, seq })
     }, 100)
   }
   input.addEventListener('input', search)

@@ -1,21 +1,21 @@
 A static database is an architecture for publishing data and optional search indexes as static files that embedded query engines read directly.\
-You can query the same files in a browser, at the command line, on the edge, or on a server.
+Separating data delivery from query execution simplifies database operations and gives users more freedom to choose how they query the data.
 
-### The three components of a static database
+### Static database architecture
 
-- **Open Data Formats** Write tables to files.
-- **Object Storage** Store and serve files over HTTP.
-- **Embedded Engines & Readers** Read and query files in the app.
+- **Open Data Formats** Store data in an open format.
+- **Static File Hosting** Serve files over HTTP.
+- **Embedded Query Engines** Run queries inside the app.
 
 ## Why Static Databases?
 
 ### Reliability
 
-Clients read static files directly from the CDN and run queries locally. They can still search and aggregate published data if the source database goes offline.
+Readers can keep querying published files during maintenance on the source database, as long as the files remain available.
 
 ### Scalability
 
-A CDN serves the files while each device runs its own SQL. For server-side search, you can spread requests across more servers that read the same version of the files.
+Each visitor’s browser runs its own searches. A CDN can cache the same files for many visitors, reducing traffic to the origin during a spike.
 
 ### Maintainability
 
@@ -23,7 +23,7 @@ Readers can answer new questions with Python or SQL. If the columns they need ar
 
 ### Cost efficiency
 
-A report read once a month doesn’t need a dedicated database server running all month. You still pay to build, store, and deliver the files.
+When the browser runs the search, you pay no server compute costs per query. Delivery costs depend mainly on how often files are fetched and how much data is transferred.
 
 ### Flexibility
 
@@ -31,25 +31,25 @@ Choose where each task runs. A browser can search a public catalog, while a serv
 
 ### Interoperability
 
-Use hyparquet to display data in a browser and DuckDB to aggregate it at the command line. Both tools read the same Parquet file without conversion.
+Preview a Parquet file in your browser, then use DuckDB to aggregate the same data locally. No file conversion is needed.
 
 ## Use cases
 
-### Database publishing and distribution
+### Full-text search for documentation
 
-Publish a database that others can search and analyze without giving them access to your production database.
+Publish a search index alongside the pages. Readers can find articles from anywhere on the site by searching for words in the text.
 
-### Data versioning and reproducibility
+### Product catalog filters
 
-Keep each version of the data and search indexes so you can rerun analyses and compare search quality on the same historical data.
+Load the catalog in the browser once. As shoppers change the price range or category, the browser filters the products it already has.
 
-### Search without a dedicated server
+### Interactive dashboards
 
-Distribute prebuilt indexes with your data to run full-text, vector, or hybrid search directly in a browser or app.
+Chart monthly sales from a published dataset. When a reader selects a region, the browser recalculates the totals for that region.
 
-### Serverless search and analytics APIs
+### Nearby stores on a map
 
-Query a static database directly from Cloudflare Workers or AWS Lambda to build search and analytics APIs that scale horizontally as traffic grows.
+As visitors pan the map, the app finds stores in view and places pins on the map. It can also sort stores by distance from the visitor.
 
 ## FAQ
 
@@ -59,7 +59,7 @@ The host serves static files. An embedded query engine in the application reads 
 
 ### What do I need to build a static database?
 
-One way to start is to export a table as a single Parquet file, put it in object storage such as Amazon S3, and query it in the browser with DuckDB-Wasm. No specific product is required.
+One way to start is to export a table as a single Parquet file, host it alongside your HTML, and query it in the browser with DuckDB-Wasm. No specific product is required.
 
 ### How is this different from sharing files?
 
@@ -100,6 +100,10 @@ For browser-based search, the main delivery costs depend on file requests and by
 ### Can I reproduce a result after the data changes?
 
 Keep each published snapshot and record the version and query used for the calculation. You can then rerun the query against the same data. If the query spans multiple tables, record the version of each one.
+
+### Can I distribute a SQLite database file as is?
+
+Yes. You can distribute the public tables and indexes in a single SQLite file and query it directly with SQLite embedded in your app.
 
 ## When a static database is a poor fit
 

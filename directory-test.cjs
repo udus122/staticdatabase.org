@@ -13,15 +13,19 @@ async function test(browser, lang) {
   const page = await browser.newPage()
   page.setDefaultTimeout(6000)
   const parquet = []
+  const reads = []
   page.on('response', (response) => {
-    if (new URL(response.url()).pathname.endsWith('.parquet'))
+    const path = new URL(response.url()).pathname
+    if (path.endsWith('.parquet')) {
       parquet.push(response.status())
+      reads.push(path)
+    }
   })
-  const cards = page.locator('#cards > li')
+  const cards = page.locator('#cards li')
   const waitCount = (n) =>
     page.waitForFunction(
       (expected) =>
-        document.querySelectorAll('#cards > li').length === expected,
+        document.querySelectorAll('#cards li').length === expected,
       n,
     )
   async function layout() {
@@ -46,6 +50,26 @@ async function test(browser, lang) {
       await page.goto(base + route + '/')
       await waitCount(total)
       if (route === 'ecosystem') {
+        const labels = require('./directory.en.json')
+        const groups = page.locator('#cards section')
+        const titles = await groups.locator('h2').evaluateAll(nodes =>
+          nodes.map(node => node.firstChild.textContent))
+        assert.deepEqual(titles, Object.values(labels.categories))
+        assert.deepEqual(await page.locator('#category option').allTextContents().then(items => items.slice(1)), titles)
+        if (lang === 'ja') {
+          await page.fill('#filter', 'オープンデータ形式')
+          assert.equal(await groups.count(), 1)
+          assert.match(await groups.innerText(), /Open Data Formats/)
+          await page.fill('#filter', '')
+        }
+        await page.selectOption('#category', 'engine')
+        for (const name of ['DuckDB', 'DataFusion', 'LanceDB', 'Rangefind', 'Pagefind', 'SQLite'])
+          assert.equal(await cards.filter({ hasText: name }).count(), 1)
+        await page.fill('#filter', lang === 'ja' ? 'ベクトル検索' : 'vector')
+        for (const name of ['LanceDB', 'Rangefind'])
+          assert.equal(await cards.filter({ hasText: name }).count(), 1)
+        await page.click('#reset')
+        await waitCount(total)
         const icons = page.locator('#cards .mark img')
         await icons.evaluateAll((images) =>
           Promise.all(images.map((img) => img.decode())),
@@ -57,17 +81,37 @@ async function test(browser, lang) {
       assert(loaded > before && parquet.slice(before).includes(206), page.url())
       await page.fill('#filter', 'zzzznotfound')
       await waitCount(0)
+      assert.equal(await page.locator('#cards section').count(), 0)
       await page.fill('#filter', '')
       await waitCount(total)
       await page.selectOption('#category', { index: 1 })
       await page.waitForFunction((n) => {
-        const size = document.querySelectorAll('#cards > li').length
+        const size = document.querySelectorAll('#cards li').length
         return size > 0 && size < n
       }, total)
+      if (route === 'ecosystem') {
+        assert.equal(await page.locator('#cards section').count(), 1)
+        assert.match(await page.locator('#cards').innerText(), /Parquet/)
+      }
       await page.selectOption('#category', { index: 0 })
       await waitCount(total)
       assert.equal(parquet.length, loaded)
+      // The directory already read technologies and showcases. Only the guide is missing.
+      await page.fill('#site-query', 'FDL')
+      await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
+      const added = reads.slice(loaded)
+      assert(added.length && added.every(path => path.includes('/sections/')), added.join(', '))
+      await page.keyboard.press('Escape')
     }
+    // A failed initial read must not poison the next attempt.
+    const versionFile = '**/versions/*/version.json'
+    await page.route(versionFile, route => route.abort())
+    await page.reload()
+    const retry = page.locator('#count button')
+    await retry.waitFor()
+    await page.unroute(versionFile)
+    await retry.click()
+    await waitCount(technologies)
     await page.fill('#filter', 'LanceDB')
     const product = cards.filter({ hasText: 'LanceDB' }).first()
     await product.locator('a[href*="showcase/?tech=lancedb"]').first().click()
@@ -80,103 +124,70 @@ async function test(browser, lang) {
     await waitCount(1)
     assert.match(await cards.innerText(), /LanceDB/)
 
-    await page.goto(base + 'explore/')
-    await page.locator('#sql-results table td').first().waitFor()
+    await page.goto(base + 'architecture/')
+    const definition = await page.locator('main h1 + p').innerText()
+    const intro = await page.locator('#site-data').evaluate(el => JSON.parse(el.textContent).intro)
+    assert.equal(definition, intro.split('\n')[0])
+    assert.equal(await page.locator('main h1 + p + p + #architecture').count(), 1)
     await layout()
-    const version = await page.locator('main').getAttribute('data-id')
-    for (const key of ['links', 'tools', 'guide']) {
-      await page.click('[data-example="' + key + '"]')
-      const sample = await page.locator('#duck-sql').textContent()
-      assert(sample.includes('/versions/' + version + '/metadata.db'))
-      assert(
-        sample.includes(
-          'FROM static_site.main.' +
-            (key === 'guide' ? 'sections' : 'technologies'),
-        ),
-      )
-      assert.equal(
-        sample.includes('JOIN static_site.main.showcases'),
-        key === 'links',
-      )
-      assert(sample.endsWith('DETACH static_site;'))
-      if (process.env.TEST_DUCKDB === '1') {
-        const browserSQL = await page.locator('textarea').inputValue()
-        const result = require('node:child_process').execFileSync(
-          '.venv/bin/python',
-          [
-            '-c',
-            `
-import duckdb, sqlite3, sys, json
-from collections import Counter
-sample, sql, lang = json.load(sys.stdin)
-con = duckdb.connect()
-commands = con.extract_statements(sample)
-assert len(commands) == 3
-con.execute(commands[0])
-actual = con.execute(commands[1]).fetchall()
-con.execute(commands[2])
-source = sqlite3.connect('file:dist/data/'+lang+'/export/catalog.sqlite?mode=ro',uri=True)
-assert Counter(actual) == Counter(source.execute(sql).fetchall())
-print(len(actual))
-`,
-          ],
-          {
-            input: JSON.stringify([sample, browserSQL, lang]),
-            encoding: 'utf8',
-          },
-        )
-        console.log(lang, key, 'DuckDB rows', result.trim())
-      }
-    }
-    await page.evaluate(() =>
-      Object.defineProperty(navigator, 'clipboard', {
-        value: {
-          writeText: async (text) => {
-            window.copiedSql = text
-          },
-        },
-      }),
-    )
-    await page.click('#copy-duck')
-    await page.waitForFunction(
-      () =>
-        window.copiedSql === document.querySelector('#duck-sql').textContent,
-    )
-    await page.fill('textarea', 'SELECT count(*) FROM technologies')
-    await page.click('#run')
-    await page.waitForFunction((n) => {
-      const cells = document.querySelectorAll('#sql-results td')
-      return cells.length === 1 && cells[0].textContent === String(n)
-    }, technologies)
-    await page.fill('textarea', 'DELETE FROM technologies')
-    await page.click('#run')
-    await page.waitForFunction(() =>
-      /SELECT/i.test(document.querySelector('#sql-status').textContent),
-    )
-    for (const route of ['', 'ecosystem/', 'showcase/', 'explore/', 'fdl/']) {
+    assert.deepEqual(await page.locator('.stage strong span').allTextContents(), ['Build','Store','Query'])
+    const categories = page.locator('.stage .stage-category')
+    assert.deepEqual(await categories.allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
+    assert(await categories.evaluateAll(links => links.every(link =>
+      document.getElementById(link.hash.slice(1))?.textContent === link.textContent
+    )))
+    assert.equal(await page.locator('main p a').getAttribute('href'), 'https://queria.io/' + (lang === 'en' ? 'en/' : '') + 'datasets/queria/worldbank/ppp/countries?tab=preview')
+    assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
+    assert.equal(await page.locator('.architecture-tools li a').count(), 12)
+    assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
+    const routes = ['', 'architecture/', 'ecosystem/', 'showcase/', 'fdl/']
+    for (const route of routes) {
       await page.goto(base + route)
+      const nav = page.locator('header nav')
+      const labels = lang === 'ja' ? ['エコシステム', 'ショーケース'] : ['Ecosystem', 'Showcase']
+      for (const [i, path] of ['ecosystem/', 'showcase/'].entries()) {
+        assert.deepEqual(await page.locator('nav a:not(.language)[href$="/' + path + '"]').evaluateAll(links => links.map(link => link.textContent.trim())), [labels[i], labels[i]])
+        if (route === path) assert.equal(await page.locator('h1').innerText(), labels[i])
+      }
+      assert.deepEqual(
+        await nav.locator('a:not(.language)').evaluateAll(links => links.map(link => link.href)),
+        routes.slice(1).map(path => base + path),
+      )
+      assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
+      assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
+      assert.equal(await nav.locator('.language').evaluate(link => link.href), origin + (lang === 'ja' ? '/' : '/ja/') + route)
+      const canonical = 'https://staticdatabase.udus.dev' + new URL(base).pathname + route
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
+      assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical)
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.udus.dev/og.png')
+      assert.ok(await page.locator('meta[name=description]').getAttribute('content'))
       const footer = page.locator('body > footer')
-      assert.equal(await footer.locator('nav a').count(), 7)
+      assert.equal(await footer.locator('.footer-demo').count(), route === 'fdl/' ? 0 : 1)
+      assert.equal(await footer.locator('nav a').count(), 11)
       assert.doesNotMatch(await footer.innerText(), /undefined|{{|FLOPS|Queria/i)
       assert.equal(await page.locator('a[download][href*="CONTRIBUTING"]').count(), 0)
       const credits = footer.locator('.footer-credits')
       assert.equal(await credits.locator(':scope > span').innerText(), 'Maintained by @udus122')
       const repo = 'https://github.com/udus122/staticdatabase.org'
+      const community = footer.getByRole('navigation', { name: 'Community' })
+      assert.equal(await credits.locator('a').getAttribute('href'), 'https://github.com/udus122')
       const guide = page.locator('a[href*="contribut" i]')
       assert.equal(await guide.count(), 1)
       assert.equal(await guide.getAttribute('href'), repo + '/blob/main/CONTRIBUTING.md')
       assert(await guide.isVisible())
       for (const [name, href] of [
-        ['@udus122', 'https://github.com/udus122'],
+        ['#StaticDatabase', 'https://x.com/hashtag/StaticDatabase'],
         ['GitHub', repo],
+        ['Discussions', repo + '/discussions'],
+        ['Contribute', repo + '/blob/main/CONTRIBUTING.md'],
       ]) {
-        const link = credits.getByRole('link', { name, exact: true })
+        const link = community.getByRole('link', { name, exact: true })
         assert.equal(await link.getAttribute('href'), href)
         assert(await link.isVisible())
       }
-      const icon = credits.getByRole('link', { name: 'GitHub' }).locator('img')
+      const icon = community.getByRole('link', { name: 'GitHub' }).locator('img')
       assert(await icon.evaluate((img) => img.alt === '' && img.naturalWidth === 16))
-      assert.equal(await page.locator('header a:not(.language)[href$="/explore/"]').count(), 0)
+      assert.equal(await page.locator('a[href$="/explore/"]').count(), 0)
       const search = page.locator('#site-query')
       await page.setViewportSize({ width: 474, height: 676 })
       const toggle = page.locator('[aria-controls="search-box"]')
@@ -184,6 +195,22 @@ print(len(actual))
       assert(await search.evaluate((el) => el === document.activeElement))
       await page.click('[aria-controls="site-menu"]')
       assert(await search.isHidden())
+      assert(await nav.locator('.language-label').isVisible())
+      for (const width of [474, 320, 800, 1080, 474]) {
+        if (width !== page.viewportSize().width) {
+          await page.keyboard.press('Escape')
+          await page.setViewportSize({ width, height: 676 })
+          await page.click('[aria-controls="site-menu"]')
+        }
+        await nav.waitFor()
+        assert(await nav.evaluate(menu => {
+          const right = menu.getBoundingClientRect().right - 12
+          return [...menu.querySelectorAll('a')].every(link => {
+            const rect = link.getBoundingClientRect()
+            return rect.height >= 44 && link.contains(document.elementFromPoint(right, rect.top + rect.height / 2))
+          })
+        }), route + ' menu at ' + width)
+      }
       await toggle.click()
       assert(await page.locator('header nav').isHidden())
       await search.press('Escape')
@@ -224,7 +251,7 @@ print(len(actual))
         lang === 'ja' ? 'コスト効率' : 'Cost efficiency',
       )
     }
-    console.log(lang, { technologies, showcases, searchPages: 5 })
+    console.log(lang, { technologies, showcases, searchPages: routes.length })
   } catch (error) {
     console.error(page.url(), parquet.slice(-5))
     throw error
@@ -234,6 +261,24 @@ print(len(actual))
 }
 
 ;(async () => {
+  for (const path of [
+    '/explore/',
+    '/ja/explore/',
+    '/sql-wasm.js',
+    '/sql-wasm.wasm',
+    '/LICENSE-sql.txt',
+  ]) {
+    const response = await fetch(origin + path, { method: 'HEAD' })
+    assert.equal(response.status, 404, path)
+  }
+  const missing = await fetch(origin + '/ja/missing-page/')
+  assert.equal(missing.status, 404)
+  const html = await missing.text()
+  assert.match(html, /Page not found/)
+  assert.match(html, /ページが見つかりません/)
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
+  assert.equal(sitemap.split('<loc>https://staticdatabase.udus.dev/').length - 1, 10)
+  assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   })

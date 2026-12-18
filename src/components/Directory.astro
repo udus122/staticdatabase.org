@@ -1,0 +1,60 @@
+---
+import type { Site } from '../lib/site'
+import en from '../../directory.en.json'
+import ja from '../../directory.ja.json'
+import '../styles/directory.css'
+
+interface Props {
+  site: Site
+  page: 'ecosystem' | 'showcase'
+}
+
+const { site, page } = Astro.props
+const { lang, ui, home } = site
+const labels = {
+  ...(lang === 'ja' ? ja : en),
+  categories: en.categories,
+  loading: ui.loading,
+  retry: ui.retry,
+}
+const placeholder = page === 'ecosystem' ? labels.findTool : labels.findStory
+---
+
+<main class="directory" data-page={page} data-home={home}>
+  <h1>{labels[page]}</h1>
+  <p class="lead">
+    {page === 'ecosystem' ? labels.ecosystemLead : labels.showcaseLead}
+  </p>
+  <section>
+    <div class="tools flex flex-wrap items-center gap-[12px]">
+      <input
+        id="filter"
+        type="search"
+        placeholder={placeholder}
+        aria-label={placeholder}
+      />
+      <select id="category" aria-label={labels.category}></select>
+      <select id="technology" aria-label={labels.technology} hidden></select>
+    </div>
+    <div class="summary flex flex-wrap items-center gap-[12px]">
+      <span role="status" id="count">{ui.loading}</span>
+      <button id="reset" hidden>{labels.reset}</button>
+    </div>
+    <p class="powered">{labels.powered}</p>
+    <div id="cards"></div>
+  </section>
+  <noscript
+    >{labels.noJS}
+    <a href={'/data/' + lang + '/export/catalog.sqlite'} download>SQLite ↓</a
+    ></noscript
+  >
+</main>
+<script
+  is:inline
+  id="labels"
+  type="application/json"
+  set:html={JSON.stringify(labels).replaceAll('<', '\\u003c')}
+/>
+<script>
+  import '../scripts/directory.js'
+</script>

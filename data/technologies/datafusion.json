@@ -1,0 +1,11 @@
+{
+  "id": "datafusion",
+  "name": "DataFusion",
+  "category": "engine",
+  "url": "https://datafusion.apache.org/",
+  "description": {
+    "ja": "Rust アプリに組み込み、Apache Arrow のデータや Parquet ファイルを SQL で処理できます。",
+    "en": "An embeddable Rust engine for SQL queries over Arrow data and Parquet files."
+  },
+  "logo": "/logos/datafusion.svg"
+}

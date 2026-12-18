@@ -1,0 +1,11 @@
+{
+  "id": "fdl",
+  "name": "FDL",
+  "category": "publishing",
+  "url": "https://github.com/queria-io/fdl",
+  "logo": "/logos/fdl.svg",
+  "description": {
+    "ja": "DuckLake のカタログを版ごとに公開し、アプリから同じ版の表を参照できます。",
+    "en": "A CLI for publishing versioned DuckLake catalogs so applications can read the same snapshot."
+  }
+}

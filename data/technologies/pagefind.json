@@ -1,0 +1,11 @@
+{
+  "id": "pagefind",
+  "name": "Pagefind",
+  "category": "search",
+  "url": "https://pagefind.app/",
+  "logo": "/logos/pagefind.png",
+  "description": {
+    "ja": "ビルド済みの HTML から索引を作り、ブラウザでサイト内を全文検索できます。",
+    "en": "Builds a search index from generated HTML for full-text search in the browser."
+  }
+}

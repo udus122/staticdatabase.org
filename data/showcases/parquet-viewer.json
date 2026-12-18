@@ -1,0 +1,18 @@
+{
+  "id": "parquet-viewer",
+  "kind": "demo",
+  "publisher": "Hyperparam",
+  "url": "https://hyparam.github.io/demos/hyparquet/",
+  "technologies": [
+    "hyparquet",
+    "parquet"
+  ],
+  "title": {
+    "ja": "ブラウザで Parquet ファイルを開く",
+    "en": "Preview Parquet files in the browser"
+  },
+  "description": {
+    "ja": "hyparquet を使って、Parquet ファイルの内容をブラウザ内で確認できるデモです。",
+    "en": "Inspect the contents of a Parquet file directly in your browser with hyparquet."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "godot-search",
+  "kind": "demo",
+  "publisher": "Pagefind",
+  "url": "https://godot.pagefind.app/",
+  "technologies": [
+    "pagefind"
+  ],
+  "title": {
+    "ja": "Godot のドキュメントを全文検索する",
+    "en": "Full-text search across the Godot documentation"
+  },
+  "description": {
+    "ja": "Pagefind が公開するデモで、ブラウザが分割された索引を読み込み、Godot のドキュメントから該当ページを探します。",
+    "en": "This Pagefind demo loads chunks of a static index to find matching pages in the Godot documentation."
+  }
+}

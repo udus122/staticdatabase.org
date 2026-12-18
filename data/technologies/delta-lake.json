@@ -1,0 +1,11 @@
+{
+  "id": "delta-lake",
+  "name": "Delta Lake",
+  "category": "format",
+  "url": "https://delta.io/",
+  "description": {
+    "ja": "トランザクションログを使い、指定した版の表を構成する Parquet ファイルを特定します。",
+    "en": "A transaction log identifies the Parquet files that make up each table version."
+  },
+  "logo": "/logos/delta.svg"
+}

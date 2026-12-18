@@ -1,0 +1,17 @@
+{
+  "id": "rangefind-site-search",
+  "kind": "demo",
+  "publisher": "Rangefind",
+  "url": "https://rangefind.dev/",
+  "technologies": [
+    "rangefind"
+  ],
+  "title": {
+    "ja": "キーワードと意味を組み合わせたサイト内検索",
+    "en": "Hybrid search on the Rangefind website"
+  },
+  "description": {
+    "ja": "サイトの検索欄に入力すると、ブラウザ内のモデルが検索語をベクトル化し、キーワード検索の結果と合わせて順位を付けます。",
+    "en": "The search box uses an in-browser model to embed your query and combines semantic and keyword matches in one ranking."
+  }
+}

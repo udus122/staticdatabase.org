@@ -1,0 +1,11 @@
+{
+  "id": "ducklake",
+  "name": "DuckLake",
+  "category": "format",
+  "url": "https://ducklake.select/",
+  "description": {
+    "ja": "SQL データベースのカタログで、Parquet ファイルと表の変更履歴を管理します。",
+    "en": "A table format that tracks Parquet files and table history in a SQL catalog."
+  },
+  "logo": "/logos/ducklake.svg"
+}

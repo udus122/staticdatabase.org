@@ -1,0 +1,11 @@
+{
+  "id": "iceberg",
+  "name": "Iceberg",
+  "category": "format",
+  "url": "https://iceberg.apache.org/",
+  "description": {
+    "ja": "表の各スナップショットに含まれるデータファイルをメタデータで管理します。",
+    "en": "A table format that tracks which data files belong to each snapshot."
+  },
+  "logo": "/logos/iceberg.png"
+}

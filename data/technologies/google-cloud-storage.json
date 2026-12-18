@@ -1,0 +1,11 @@
+{
+  "id": "google-cloud-storage",
+  "name": "Google Cloud Storage",
+  "category": "storage",
+  "url": "https://cloud.google.com/storage",
+  "description": {
+    "ja": "バケット内のデータを、オブジェクト名と世代番号で指定して取得できます。",
+    "en": "Read a specific version of a stored object by its name and generation number."
+  },
+  "logo": "/logos/gcs.svg"
+}

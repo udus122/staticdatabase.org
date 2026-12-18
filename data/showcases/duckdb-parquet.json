@@ -1,0 +1,18 @@
+{
+  "id": "duckdb-parquet",
+  "kind": "article",
+  "publisher": "DuckDB",
+  "url": "https://duckdb.org/2021/06/25/querying-parquet",
+  "technologies": [
+    "duckdb",
+    "parquet"
+  ],
+  "title": {
+    "ja": "タクシーの乗車記録から必要なデータだけを読む",
+    "en": "Reading selected taxi trip data from Parquet"
+  },
+  "description": {
+    "ja": "ニューヨークのタクシーの乗車記録を例に、SQL の列指定や条件で DuckDB が読み込むデータ量を減らす方法を紹介します。",
+    "en": "Using New York City taxi trips, DuckDB shows how column selection and filters reduce the amount of data read from Parquet."
+  }
+}

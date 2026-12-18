@@ -1,0 +1,17 @@
+{
+  "id": "sqlite-httpvfs",
+  "kind": "project",
+  "publisher": "phiresky",
+  "url": "https://github.com/phiresky/sql.js-httpvfs",
+  "technologies": [
+    "sqlite"
+  ],
+  "title": {
+    "ja": "静的サイトで SQLite ファイルを直接検索する",
+    "en": "Query SQLite databases on static hosts"
+  },
+  "description": {
+    "ja": "sql.js-httpvfs はブラウザで SQL を実行し、SQLite ファイルの必要な範囲だけを HTTP で取得します。",
+    "en": "sql.js-httpvfs runs SQL in the browser and fetches only the required byte ranges of a hosted SQLite file."
+  }
+}

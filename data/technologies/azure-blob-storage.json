@@ -1,0 +1,11 @@
+{
+  "id": "azure-blob-storage",
+  "name": "Azure Blob Storage",
+  "category": "storage",
+  "url": "https://azure.microsoft.com/en-us/products/storage/blobs/",
+  "description": {
+    "ja": "コンテナー内のファイルを HTTP 経由で配信し、範囲を指定して読み込めます。",
+    "en": "Serve files over HTTP from a container and read selected byte ranges."
+  },
+  "logo": "/logos/azure-blob.svg"
+}

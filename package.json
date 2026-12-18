@@ -2,9 +2,9 @@
   "name": "staticdatabase.org",
   "private": true,
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node verify.mjs",
     "start": "npm run build && node preview.mjs",
-    "test": "node test.cjs"
+    "test": "node test.cjs && node directory-test.cjs"
   },
   "dependencies": {
     "@queria-io/fdl": "0.31.0",
@@ -14,6 +14,7 @@
     "sql.js": "^1.17.0"
   },
   "devDependencies": {
+    "miniflare": "4.20260730.0",
     "playwright-core": "1.66.0",
     "prettier": "3.10.3"
   }

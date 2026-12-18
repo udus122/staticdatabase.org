@@ -1,0 +1,11 @@
+{
+  "id": "parquet",
+  "name": "Parquet",
+  "category": "format",
+  "url": "https://parquet.apache.org/",
+  "description": {
+    "ja": "列ごとにデータを保存し、集計に必要な列だけを読み込めるファイル形式です。",
+    "en": "A columnar file format that lets readers fetch just the columns a query needs."
+  },
+  "logo": "/logos/parquet.png"
+}

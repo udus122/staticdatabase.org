@@ -1,0 +1,20 @@
+{
+  "id": "metagenomi-vector-search",
+  "kind": "article",
+  "publisher": "AWS Architecture Blog",
+  "url": "https://aws.amazon.com/blogs/architecture/a-scalable-elastic-database-and-search-solution-for-1b-vectors-built-on-lancedb-and-amazon-s3/",
+  "technologies": [
+    "lancedb",
+    "lance",
+    "amazon-s3",
+    "aws-lambda"
+  ],
+  "title": {
+    "ja": "10億件を超えるタンパク質ベクトルの類似検索",
+    "en": "Searching more than a billion protein vectors"
+  },
+  "description": {
+    "ja": "Metagenomi が S3 に分割保存したベクトルを複数の Lambda 関数から LanceDB で検索し、結果を統合する構成を紹介します。",
+    "en": "Metagenomi partitions vectors on S3, searches the partitions in parallel with LanceDB on Lambda, and merges the results."
+  }
+}

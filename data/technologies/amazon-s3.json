@@ -1,0 +1,11 @@
+{
+  "id": "amazon-s3",
+  "name": "Amazon S3",
+  "category": "storage",
+  "url": "https://aws.amazon.com/s3/",
+  "description": {
+    "ja": "バケットにファイルを保存し、バイト範囲を指定して必要な部分を取得できます。",
+    "en": "Store files in buckets and request specific byte ranges from each object."
+  },
+  "logo": "/logos/s3.svg"
+}

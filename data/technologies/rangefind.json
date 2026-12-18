@@ -1,0 +1,11 @@
+{
+  "id": "rangefind",
+  "name": "Rangefind",
+  "category": "search",
+  "url": "https://github.com/xjodoin/rangefind",
+  "logo": "/logos/rangefind.svg",
+  "description": {
+    "ja": "静的な検索索引の必要な部分を HTTP で取得し、キーワードやベクトルで検索できます。",
+    "en": "Fetches byte ranges from static indexes for keyword and vector search."
+  }
+}

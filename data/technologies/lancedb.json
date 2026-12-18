@@ -1,0 +1,11 @@
+{
+  "id": "lancedb",
+  "name": "LanceDB",
+  "category": "search",
+  "url": "https://github.com/lancedb/lancedb",
+  "logo": "/logos/lancedb.png",
+  "description": {
+    "ja": "組み込み版では、ローカルやオブジェクトストレージにある Lance 形式の表をベクトルや全文で検索できます。",
+    "en": "The embedded engine runs vector and full-text searches on Lance tables stored locally or in object storage."
+  }
+}

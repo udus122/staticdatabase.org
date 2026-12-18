@@ -4,66 +4,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" hreflang="en" href="/">
 <link rel="alternate" hreflang="ja" href="/ja/">
-<title>Static Database | Build databases like static websites.</title>
+<title>Static Database | No database server. Query anywhere.</title>
 <link rel="stylesheet" href="/style.css">
-<header><a href="#" class="brand"><i></i>Static Database</a><nav><a href="#demo">{{demo}}</a><a href="#guide">{{principles}}</a><a href="#uses">{{uses}}</a><a class="language" lang="{{other}}" hreflang="{{other}}" href="{{path}}">{{language}}</a></nav></header>
+<header><a href="#" class="brand"><i></i>Static Database</a><nav><a href="#what">{{what}}</a><a href="#uses">{{uses}}</a><a href="#guide">{{whyNav}}</a><a href="#faq">FAQ</a><a href="{{home}}ecosystem/">Ecosystem</a><a href="{{home}}showcase/">Showcase</a><a class="language" lang="{{other}}" hreflang="{{other}}" href="{{path}}">{{language}}</a></nav>{{siteSearch}}</header>
 <main>
 <section class="hero">
 <div>
-<h1 lang="en">Build databases<br><em>like static websites.</em></h1>
-<p>{{intro}}</p>
-<a class="cta" href="#demo">{{try}} &nbsp;↓</a><a class="more" href="#guide">{{how}} &nbsp;→</a></div>
-<figure class="flow" aria-label="{{diagram}}">
-<svg class="routes" viewBox="0 0 500 356" aria-hidden="true">
+<h1 lang="en">No database server.<br><em>Query anywhere.</em></h1>
+<p>{{tagline}}</p>
+<a class="more" href="#what">{{definition}} &nbsp;↓</a></div>
+<svg class="overview" viewBox="0 0 560 280" role="img" aria-label="{{overview}}">
 <defs>
-<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#c8b5f7"/></pattern>
 <linearGradient id="face" x2="1" y2=".5"><stop stop-color="#e4dcff"/><stop offset="1" stop-color="#8650fa"/></linearGradient>
 <linearGradient id="side"><stop stop-color="#995fff"/><stop offset=".5" stop-color="#7240f7"/><stop offset=".51" stop-color="#4215b2"/><stop offset="1" stop-color="#8752fa"/></linearGradient>
 <g id="layer"><path d="M-144 0v14q0 5 10 10L-14 84q14 7 28 0l120-60q10-5 10-10V0" fill="url(#side)"/>
 <path d="M-134 -9 -14 -69Q0 -76 14 -69L134 -9Q154 0 134 9L14 69Q0 76 -14 69L-134 9Q-154 0 -134 -9Z" fill="url(#face)" stroke="white" stroke-width="2"/>
 <path d="M-115 25l14 7m6 3 5 2.5" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
-<path id="lines" d="M135 178H280 M180 178Q212 178 212 146V97Q212 65 244 65H280 M180 178Q212 178 212 210V259Q212 291 244 291H280"/>
-</defs>
-<rect width="500" height="356" fill="url(#dots)" opacity=".65"/>
-<g fill="none"><use href="#lines" stroke="#c7b0ff" stroke-width="2"/><use class="pulse" href="#lines" stroke="#7a40f6" stroke-linecap="round" stroke-width="4" stroke-dasharray="2 56"/></g>
-<g transform="translate(94 140) scale(.55)" style="filter:drop-shadow(0 14px 14px #683ddb33)"><use href="#layer" y="118"/><use href="#layer" y="59"/><use href="#layer"/>
+<g id="db-stack"><g transform="translate(200 66) scale(.91)" style="filter:drop-shadow(0 14px 14px #683ddb33)"><use href="#layer" y="118"/><use href="#layer" y="59"/><use href="#layer"/>
 <g transform="matrix(.96 .48 -1 .5 0 0)" fill="none" stroke="white" stroke-width="6"><rect x="-43" y="-36" width="86" height="72" rx="6"/><path d="M-43 -11H43M-43 12H43M-14 -36V36M15 -36V36"/></g></g>
+</g>
+<rect id="endpoint" y="-26" width="128" height="52" rx="12" fill="white" stroke="#d6caf9"/>
+<path id="branches" d="M134 39H151Q167 39 167 55V225Q167 241 151 241H134M134 106H151Q167 106 167 122M134 174H151Q167 174 167 158M167 140H199"/>
+</defs>
+<g fill="none" stroke="#966cf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<use href="#branches"/>
+<use href="#branches" transform="translate(560 0) scale(-1 1)"/>
+<path d="M192 134l7 6-7 6M419 33l7 6-7 6m0 55 7 6-7 6m0 56 7 6-7 6m0 55 7 6-7 6"/>
+<g fill="#7041ec" stroke="white"><circle cx="167" cy="140" r="5"/><circle cx="393" cy="140" r="5"/></g>
+</g>
+<use href="#db-stack" transform="translate(178 68) scale(.51)"/>
+<text x="280" y="238" text-anchor="middle" fill="#382269" font-size="19" font-weight="700">Static Database</text>
+<g class="endpoints" font-size="16" font-weight="700" fill="#30244e">
+<g transform="translate(6 39)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M3 5a11 4 0 1 0 22 0 11 4 0 1 0-22 0v14a11 4 0 0 0 22 0V5M3 12a11 4 0 0 0 22 0" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">DB</text>
+</g>
+<g transform="translate(6 106)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M2 2h24v20H2ZM2 9h24M2 16h24M10 9v13" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">CSV</text>
+</g>
+<g transform="translate(6 174)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M10 1Q6 1 6 5v3q0 4-4 4 4 0 4 4v3q0 4 4 4M18 1q4 0 4 4v3q0 4 4 4-4 0-4 4v3q0 4-4 4" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">JSON</text>
+</g>
+<g transform="translate(6 241)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M8 5l-7 7 7 7M20 5l7 7-7 7M17 1l-6 22" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">API</text>
+</g>
+<g transform="translate(426 39)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M2 7h24M6 4h1m3 0h1M5 1h18q3 0 3 3v16q0 3-3 3H5q-3 0-3-3V4q0-3 3-3Z" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">Browser</text>
+</g>
+<g transform="translate(426 106)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M4 3l9 9-9 9M15 21h10" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">CLI</text>
+</g>
+<g transform="translate(426 174)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M2 12h24M14 0a12 12 0 1 0 .01 0M14 0q-11 12 0 24 11-12 0-24Z" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">Edge</text>
+</g>
+<g transform="translate(426 241)">
+<use href="#endpoint"/>
+<path transform="translate(10 -9) scale(.75)" d="M16 0 4 14h9l-1 10 12-14h-9Z" fill="none" stroke="#6a39e9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="6">Serverless</text>
+</g>
+</g>
 </svg>
-<div class="source">main.sections<br><span id="sourceVersion"></span></div>
-<div class="destinations">
-<a href="#demo" data-view="search"><strong><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{{webSearch}}</strong>
-<span class="mockSearch">SQL <b>↵</b></span></a>
-<a href="#demo" data-view="sql"><strong><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>{{analysis}}</strong>
-<span class="bars" id="chart"></span></a>
-<div><strong><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 3ZM19 1v7m-3.5-3.5h7"/></svg>{{agent}} <small>{{example}}</small></strong>
-<span class="reply">{{answer}}</span></div>
+</section>
+<section id="what">
+<h2>{{definition}}</h2>
+{{intro}}
+<a class="catalog-link" href="{{home}}ecosystem/">{{allTools}} →</a>
+<figure id="architecture" aria-labelledby="architecture-title">
+<h3 id="architecture-title">{{archTitle}}</h3>
+<div class="pipeline">
+<div class="stage">
+<strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>{{archBuild}}</strong>
+<div class="layer"><b>{{archInput}}</b>DB · CSV · API</div>
+<div class="layer"><b>{{archExport}}</b>{{archBuildNote}}</div>
+</div>
+<div class="transfer"><span>PUT</span></div>
+<div class="stage storage">
+<strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>{{archHost}}</strong>
+<div class="layer"><b>{{archMeta}}</b>Apache Iceberg / DuckLake</div>
+<div class="indexes"><b>{{archIndexes}}</b>{{indexTypes}}</div>
+<div class="layer"><b>{{archFiles}}</b><div class="file-stack">Parquet</div></div>
+</div>
+<div class="transfer"><span class="request">GET<br>Range: bytes=…</span><span>206<br>Partial Content</span></div>
+<div class="stage">
+<strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20M6 6h1m3 0h1"/></svg>{{archRead}}</strong>
+<div class="layer"><b>{{archRuntime}}</b>Browser · CLI · Edge<br>Server · Serverless</div>
+<div class="layer query"><b>{{archEngine}}</b><code><span>SELECT</span> title<br><span>FROM</span> sections</code></div>
+</div>
 </div>
 </figure>
 </section>
-<section id="demo">
-<div class="bar"><h2>{{query}}</h2><label>{{version}} <select id="version"><option data-id="HASH-1.1">1.1</option><option data-id="HASH-1.0">1.0</option></select></label></div>
-<div class="panes"><div class="editor">
-<div class="tabs">
-<button data-mode="filter" aria-pressed="true">{{filter}}</button>
-<button data-mode="sql" aria-pressed="false">SQL</button>
-<button data-mode="search" aria-pressed="false">{{search}}</button>
-</div>
-<div id="filters"><label>{{category}} <select id="category"><option>{{principles}}</option><option>{{uses}}</option><option>{{limits}}</option></select></label>
-<pre>readTable(store, version, 'main.sections', {
-  columns: ['title', 'category'],
-  filter: { category: '<span id="value"></span>' }
-})</pre></div>
-<textarea hidden aria-label="SQL" spellcheck="false" rows="3">SELECT title, category
-FROM sections
-WHERE category = '{{principles}}';</textarea>
-<input hidden aria-label="{{label}}" value="SQL" placeholder="{{placeholder}}">
-<button hidden id="run">▶ &nbsp;{{run}}</button>
-</div><div class="results"><div class="status"><strong>{{results}}</strong><span id="size"></span><output></output></div><div id="rows"></div></div></div>
-<footer><span id="hint"></span><a id="file" target="_blank" rel="noopener"></a></footer>
-<details><summary>{{details}}</summary><p>{{explain}}</p><div id="metrics"></div><a id="record" target="_blank" rel="noopener"></a></details>
-</section>
-<article id="guide"><!--guide--></article>
+<article><!--guide-->
+<!--limits-->
+<!--faq--></article>
 </main>
-<script type="application/json" id="messages">{{messages}}</script>
+{{siteFooter}}
 <script src="/app.js"></script>
 </html>

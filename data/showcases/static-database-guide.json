@@ -1,0 +1,21 @@
+{
+  "id": "static-database-guide",
+  "kind": "demo",
+  "publisher": "Static Database",
+  "url": "/fdl/",
+  "technologies": [
+    "fdl",
+    "ducklake",
+    "parquet",
+    "sqlite",
+    "cloudflare-workers"
+  ],
+  "title": {
+    "ja": "このガイドをブラウザで検索・集計する",
+    "en": "Search and query this guide in your browser"
+  },
+  "description": {
+    "ja": "FDL で公開したガイドをブラウザで検索し、同じ版を CLI とローカルの Worker で検索した結果と比較できます。",
+    "en": "Search the guide published with FDL and compare your results with searches run on the same snapshot in a CLI and a local Worker."
+  }
+}

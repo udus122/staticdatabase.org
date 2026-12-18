@@ -19,42 +19,90 @@ async function measuredFetch(url, init) {
 }
 
 const cache = memoryFooterCache()
-const table = 'main.sections'
-const columns = ['title', 'category']
-function list(matches) {
-  return { columns, values: matches.map((row) => [row.title, row.category]) }
+const directory = {
+  technologies: [
+    'id',
+    'name',
+    'category',
+    'url',
+    'logo',
+    'wasm',
+    'description',
+  ],
+  showcases: ['id', 'title', 'description', 'url', 'publisher', 'kind'],
+  showcase_technologies: ['showcase_id', 'technology_id'],
 }
-async function query({ mode, category, sql, term }) {
-  if (mode === 'filter') {
-    const matches = await readTable(store, version, table, {
-      columns,
-      filter: { category },
-      cache,
-    })
-    return list(matches)
+const tables = {}
+async function getRows(name) {
+  tables[name] ??= await readTable(store, version, 'main.' + name, { cache })
+  return tables[name]
+}
+async function query({ mode, sql, term }) {
+  if (mode === 'catalog') {
+    await Promise.all(Object.keys(directory).map(getRows))
+    return { tables }
   }
-  rows ??= await readTable(store, version, table, { cache })
+  rows ??= await getRows('sections')
   if (mode === 'search') {
     const key = term.trim().toLowerCase()
-    return list(
-      rows.filter((row) =>
-        (row.title + '\n' + row.body).toLowerCase().includes(key),
-      ),
-    )
+    const [tools, stories] = await Promise.all([
+      getRows('technologies'),
+      getRows('showcases'),
+    ])
+    const includes = (...fields) =>
+      key && fields.join('\n').toLowerCase().includes(key)
+    const guide = rows.filter((row) => includes(row.title, row.body))
+    return {
+      guideCount: guide.length,
+      matches: [
+        ...guide,
+        ...tools
+          .filter((t) => includes(t.name, t.description))
+          .map((t) => ({
+            title: t.name,
+            body: t.description,
+            source: 'Ecosystem',
+            path: '../ecosystem/?tech=' + t.id,
+          })),
+        ...stories
+          .filter((s) => includes(s.title, s.publisher, s.description))
+          .map((s) => ({
+            title: s.title,
+            body: s.description,
+            source: 'Showcase',
+            path: '../showcase/?q=' + encodeURIComponent(s.title),
+          })),
+      ],
+    }
   }
   if (!/^\s*(select|with)\b/i.test(sql)) throw Error('select')
   if (!db) {
     importScripts('/sql-wasm.js')
     const SQL = await self.initSqlJs()
-    db = new SQL.Database()
-    db.run('CREATE TABLE sections(title TEXT, category TEXT, body TEXT)')
-    for (const row of rows)
-      db.run('INSERT INTO sections VALUES (?,?,?)', [
-        row.title,
-        row.category,
-        row.body,
-      ])
-    db.run('PRAGMA query_only=ON')
+    const schema = { sections: ['title', 'category', 'body'] }
+    Object.assign(schema, directory)
+    const local = new SQL.Database()
+    for (const [name, columns] of Object.entries(schema)) {
+      const records = await getRows(name)
+      local.run(
+        'CREATE TABLE ' +
+          name +
+          '(' +
+          columns.map((c) => c + ' TEXT').join(',') +
+          ')',
+      )
+      const insert = local.prepare(
+        'INSERT INTO ' +
+          name +
+          ' VALUES (' +
+          columns.map(() => '?').join(',') +
+          ')',
+      )
+      for (const row of records) insert.run(columns.map((c) => row[c]))
+      insert.free()
+    }
+    local.run('PRAGMA query_only=ON')
+    db = local
   }
   const stmt = db.prepare(sql)
   try {

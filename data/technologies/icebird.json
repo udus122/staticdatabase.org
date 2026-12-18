@@ -1,0 +1,11 @@
+{
+  "id": "icebird",
+  "name": "Icebird",
+  "category": "reader",
+  "url": "https://github.com/hyparam/icebird",
+  "description": {
+    "ja": "Iceberg のメタデータをたどり、対象の表を JavaScript から読み込めます。",
+    "en": "A JavaScript client that follows Iceberg metadata to read the files in a table."
+  },
+  "logo": "/logos/icebird.jpg"
+}

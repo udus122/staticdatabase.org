@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{lang}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="en" href="/fdl/">
+<link rel="alternate" hreflang="ja" href="/ja/fdl/">
+<title>FDL × FDL.js | Static Database</title>
+<link rel="stylesheet" href="/style.css">
+<header><a class="brand" href="{{home}}"><i></i>Static Database</a><nav><a class="language" lang="{{other}}" hreflang="{{other}}" href="{{path}}fdl/">{{language}}</a></nav>{{siteSearch}}</header>
+<main class="detail">
+<a href="{{home}}">← Static Database</a>
+<h1>FDL × FDL.js</h1>
+<section id="demo" data-id="HASH">
+<div class="play">
+<h2>{{query}}</h2>
+<p>{{pitch}}</p>
+</div>
+<div id="lab">
+<div class="bar"><h2>{{label}}</h2><div class="tabs">
+<button data-mode="search" aria-pressed="true">{{search}}</button>
+<button data-mode="sql" aria-pressed="false">SQL</button>
+</div></div>
+<div class="panes"><div class="editor">
+<div id="lookup">
+<input type="search" aria-label="{{label}}" value="CDN" placeholder="{{placeholder}}">
+<div class="choices">{{find}} <button aria-pressed="true">CDN</button><button>Python</button><button>SQL</button></div>
+
+
+</div>
+<textarea hidden aria-label="SQL" spellcheck="false" rows="3">SELECT category, COUNT(*) AS total
+FROM sections GROUP BY category
+ORDER BY total DESC;</textarea>
+<button hidden id="run">▶ &nbsp;{{run}}</button>
+<p id="hint"></p>
+</div><div class="results"><div class="status"><strong>{{results}}</strong><output aria-live="polite"></output></div><div id="rows"></div></div></div>
+<footer><span>{{local}}</span><span id="size" aria-live="polite"></span></footer>
+</div>
+<div class="play">
+<div id="comparison"><h3>{{comparison}}</h3>
+<div class="runs" aria-live="polite">
+<div><strong><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h2"/></svg>{{browser}}</strong><b id="live">…</b><small>{{now}}</small></div>
+<div><strong><svg viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10-1h8"/></svg>Node.js CLI</strong><b id="cli">…</b><small>{{built}}</small></div>
+<div><strong><svg viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1 0-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8Z"/></svg>Cloudflare Workers</strong><b id="edge">…</b><small>{{workerd}}</small></div>
+</div>
+</div>
+<div class="scale">
+<div><label for="audience">{{audience}} <b id="people"></b></label><input id="audience" type="range" min="0" max="5" value="3" step="1"></div>
+<div><b id="jobs"></b>{{device}}</div><div><b>0</b>{{origin}}</div>
+</div>
+<small>{{model}}</small>
+</div>
+<details><summary>{{details}}</summary><p>{{explain}}</p><div id="metrics"></div><a id="file" target="_blank" rel="noopener"></a> · <a id="record" target="_blank" rel="noopener"></a><p>{{reproduce}}</p><a href="/cli.mjs" download>cli.mjs ↓</a> · <a href="/edge.mjs" download>edge.mjs ↓</a><code id="command"></code></details>
+
+</section>
+<section id="samples"><h2>{{code}}</h2><!--samples--></section>
+</main>
+{{siteFooter}}
+<script type="application/json" id="messages">{{messages}}</script>
+<script src="/demo.js"></script>
+</html>

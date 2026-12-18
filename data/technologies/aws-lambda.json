@@ -1,0 +1,11 @@
+{
+  "id": "aws-lambda",
+  "name": "AWS Lambda",
+  "category": "runtime",
+  "url": "https://aws.amazon.com/lambda/",
+  "logo": "/logos/aws-lambda.svg",
+  "description": {
+    "ja": "リクエストに応じて関数を起動し、S3 のデータを読み込んで検索や集計ができます。",
+    "en": "Run a function on demand to search or aggregate data stored in Amazon S3."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "lance",
+  "name": "Lance",
+  "category": "format",
+  "url": "https://lance.org/",
+  "logo": "/logos/lance.png",
+  "description": {
+    "ja": "ベクトルを含む表と検索索引を保管し、表の版を管理できる形式です。",
+    "en": "A versioned table format that stores vectors and search indexes alongside other data."
+  }
+}

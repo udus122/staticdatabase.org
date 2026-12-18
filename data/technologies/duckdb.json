@@ -1,0 +1,12 @@
+{
+  "id": "duckdb",
+  "name": "DuckDB",
+  "category": "engine",
+  "url": "https://duckdb.org/",
+  "description": {
+    "ja": "Parquet を直接 SQL で集計できる組み込み型データベースで、ブラウザ向けの Wasm 版もあります。",
+    "en": "An embedded SQL database that queries Parquet directly, with a Wasm build for browsers."
+  },
+  "wasm": "https://github.com/duckdb/duckdb-wasm",
+  "logo": "/logos/duckdb.png"
+}

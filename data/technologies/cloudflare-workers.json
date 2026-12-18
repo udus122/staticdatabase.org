@@ -1,0 +1,11 @@
+{
+  "id": "cloudflare-workers",
+  "name": "Cloudflare Workers",
+  "category": "runtime",
+  "url": "https://developers.cloudflare.com/workers/",
+  "logo": "/logos/cloudflare-workers-icon.svg",
+  "description": {
+    "ja": "HTTP リクエストを受けてコードを実行し、配信中のファイルから検索結果を返せます。",
+    "en": "Run code in response to HTTP requests to search hosted files and return matching records."
+  }
+}

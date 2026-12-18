@@ -1,0 +1,11 @@
+{
+  "id": "hyparquet",
+  "name": "hyparquet",
+  "category": "reader",
+  "url": "https://github.com/hyparam/hyparquet",
+  "description": {
+    "ja": "ブラウザや Node.js で Parquet ファイルを読み取る JavaScript ライブラリです。",
+    "en": "A JavaScript library for reading Parquet files in browsers and Node.js."
+  },
+  "logo": "/logos/hyparquet.jpg"
+}

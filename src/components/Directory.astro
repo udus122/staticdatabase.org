@@ -24,6 +24,25 @@ const placeholder = page === 'ecosystem' ? labels.findTool : labels.findStory
   <h1>{labels[page]}</h1>
   <p class="lead">
     {page === 'ecosystem' ? labels.ecosystemLead : labels.showcaseLead}
+    <span class="block text-sm mt-2">
+      {labels.invite[page]}{' '}
+      <a
+        class="inline-block mr-3"
+        href="https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md"
+      >
+        {labels.instructions[page]} ↗
+      </a>
+      {
+        page === 'showcase' && (
+          <a
+            class="inline-block"
+            href="https://github.com/udus122/staticdatabase.org/discussions/categories/show-and-tell"
+          >
+            {labels.shareProject} ↗
+          </a>
+        )
+      }
+    </span>
   </p>
   <section>
     <div class="tools flex flex-wrap items-center gap-[12px]">

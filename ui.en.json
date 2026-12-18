@@ -4,8 +4,10 @@
   "footerGuide": "Guide",
   "footerResources": "Resources",
   "archNav": "Architecture",
+  "usesMore": "Explore more examples in the showcase",
   "benefitsMore": "Explore the benefits of this architecture",
   "limitsMore": "Explore limitations and alternatives",
+  "askQuestion": "Ask a question on GitHub Discussions",
   "archMore": "Explore the architecture",
   "archIntro": "We publish the search data alongside the HTML for this site. The host serves the files and the reader’s browser runs the search.",
   "archDetails": {

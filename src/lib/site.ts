@@ -103,11 +103,11 @@ export async function loadSite(lang: 'en' | 'ja') {
   const limits = withDetails(ui.limits)
   const catalog = await loadCatalog(lang)
   const links = new Set(
-    catalog.showcases.map((s) => `${home}showcase/#${s.id}`),
+    catalog.showcases.map((s) => `${home}resources/#${s.id}`),
   )
   for (const section of guide.sections) {
     if (section.category === ui.uses && !links.has(section.story?.url ?? ''))
-      throw Error(`Missing showcase for ${section.title}`)
+      throw Error(`Missing resource for ${section.title}`)
   }
   const sections = guide.sections.map(({ title, category, body }) => ({
     title,

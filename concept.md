@@ -39,25 +39,25 @@ Preview a Parquet file in your browser, then use DuckDB to aggregate the same da
 
 Build the search index when you publish the docs. Readers can search the full text in their browsers, so you can run the site without a search server.
 
-[Search the Godot documentation](/showcase/#godot-search)
+[Search the Godot documentation](/resources/#godot-search)
 
 ### Catalog filters
 
 People often try several filters on the same list of products or tools. Once the browser has the catalog, changing a filter takes no extra round trip to the server.
 
-[How this site filters its technology directory](/showcase/#static-database-guide)
+[How this site filters its technology directory](/resources/#static-database-guide)
 
 ### Analyzing historical data
 
 Publish each month’s completed trips as Parquet files. Analysts can count trips by hour while reading only the months and columns they need.
 
-[Analyze taxi trips with DuckDB](/showcase/#duckdb-parquet)
+[Analyze taxi trips with DuckDB](/resources/#duckdb-parquet)
 
 ### Store locations on a map
 
 Group store locations into map tiles. The browser can fetch just the tiles in view without downloading every store in the country.
 
-[Display a map with PMTiles and MapLibre](/showcase/#pmtiles-map)
+[Display a map with PMTiles and MapLibre](/resources/#pmtiles-map)
 
 ## FAQ
 

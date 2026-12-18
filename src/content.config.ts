@@ -62,7 +62,7 @@ const showcases = defineCollection({
     description: translated,
     url: z.union([z.literal('/fdl/'), https]),
     publisher: text,
-    kind: z.enum(['article', 'demo', 'project']),
+    kind: z.enum(['article', 'demo', 'project', 'paper', 'slides', 'video']),
     technologies: z
       .array(id)
       .min(1)

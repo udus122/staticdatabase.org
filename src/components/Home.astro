@@ -1,0 +1,108 @@
+---
+import type { Site } from '../lib/site'
+import Overview from './Overview.astro'
+import Architecture from './Architecture.astro'
+import BenefitIcon from './BenefitIcon.astro'
+import UseIcon from './UseIcon.astro'
+
+interface Props {
+  site: Site
+}
+const { site } = Astro.props
+const { ui, home, guide } = site
+const sections = (category: string) =>
+  guide.sections.filter((s) => s.category === category)
+---
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 lang="en">No database server.<br /><em>Query anywhere.</em></h1>
+      <p>
+        {
+          ui.tagline.split('<br>').map((line, i) => (
+            <Fragment>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))
+        }
+      </p>
+      <a class="more" href="#what">{ui.definition} &nbsp;↓</a>
+    </div>
+    <Overview ui={ui} />
+  </section>
+  <section id="what">
+    <h2>{ui.definition}</h2>
+    <p>
+      {
+        guide.intro.map((line, i) => (
+          <Fragment>
+            {i > 0 && <br />}
+            {line}
+          </Fragment>
+        ))
+      }
+    </p>
+    <Architecture {site} />
+    <a class="catalog-link" href={home + 'architecture/'}>{ui.archMore} →</a>
+  </section>
+  <article>
+    <section id="uses">
+      <h2>{ui.uses}</h2>
+      <div class="cases">
+        {
+          sections(ui.uses).map(({ anchor, title, body }, index) => (
+            <div>
+              <UseIcon index={index} />
+              <h3 id={anchor}>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section id="guide">
+      <h2>{ui.why}</h2>
+      <div class="benefits">
+        {
+          sections(ui.principles).map(({ anchor, title, body }, index) => (
+            <div class="benefit">
+              <BenefitIcon index={index} />
+              <h3 id={anchor}>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section id="limits">
+      <h2>{ui.limits}</h2>
+      <p>{guide.limitsIntro}</p>
+      {
+        sections(ui.limits).map(({ anchor, title, body }) => (
+          <div>
+            <h3 id={anchor}>{title}</h3>
+            <p>{body}</p>
+          </div>
+        ))
+      }
+    </section>
+    <section id="faq">
+      <h2>{ui.faq}</h2>
+      {
+        sections(ui.faq).map(({ anchor, title, body }) => (
+          <details>
+            <summary>
+              <h3 id={anchor}>{title}</h3>
+            </summary>
+            <p>{body}</p>
+          </details>
+        ))
+      }
+    </section>
+  </article>
+</main>
+<script>
+  import '../scripts/app.js'
+</script>

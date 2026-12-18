@@ -1,0 +1,134 @@
+---
+import type { Site } from '../lib/site'
+
+interface Props {
+  ui: Site['ui']
+}
+const { ui } = Astro.props
+---
+
+<svg class="overview" viewBox="0 0 500 280" role="img" aria-label={ui.overview}>
+  <defs>
+    <linearGradient id="face" x2="1" y2=".5"
+      ><stop stop-color="#e4dcff"></stop><stop offset="1" stop-color="#8650fa"
+      ></stop></linearGradient
+    >
+    <linearGradient id="side"
+      ><stop stop-color="#995fff"></stop><stop offset=".5" stop-color="#7240f7"
+      ></stop><stop offset=".51" stop-color="#4215b2"></stop><stop
+        offset="1"
+        stop-color="#8752fa"></stop></linearGradient
+    >
+    <g id="layer"
+      ><path
+        d="M-144 0v14q0 5 10 10L-14 84q14 7 28 0l120-60q10-5 10-10V0"
+        fill="url(#side)"></path>
+      <path
+        d="M-134 -9 -14 -69Q0 -76 14 -69L134 -9Q154 0 134 9L14 69Q0 76 -14 69L-134 9Q-154 0 -134 -9Z"
+        fill="url(#face)"
+        stroke="white"
+        stroke-width="2"></path>
+      <path
+        d="M-115 25l14 7m6 3 5 2.5"
+        stroke="white"
+        stroke-width="3"
+        stroke-linecap="round"></path></g
+    >
+    <g id="db-stack"
+      ><g
+        transform="translate(200 66) scale(.91)"
+        style="filter:drop-shadow(0 14px 14px #683ddb33)"
+        ><use href="#layer" y="118"></use><use href="#layer" y="59"></use><use
+          href="#layer"></use>
+        <g
+          transform="matrix(.96 .48 -1 .5 0 0)"
+          fill="none"
+          stroke="white"
+          stroke-width="6"
+          ><rect x="-43" y="-36" width="86" height="72" rx="6"></rect><path
+            d="M-43 -11H43M-43 12H43M-14 -36V36M15 -36V36"></path></g
+        ></g
+      >
+    </g>
+    <rect
+      id="endpoint"
+      y="-26"
+      width="180"
+      height="52"
+      rx="12"
+      fill="white"
+      stroke="#d6caf9"></rect>
+  </defs>
+  <g
+    fill="none"
+    stroke="#966cf7"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M198 140H240M240 140V55Q240 39 256 39H300M240 140V225Q240 241 256 241H300M240 122Q240 106 256 106H300M240 158Q240 174 256 174H300"
+    ></path>
+    <path d="M293 33l7 6-7 6m0 55 7 6-7 6m0 56 7 6-7 6m0 55 7 6-7 6"></path>
+    <circle cx="240" cy="140" r="5" fill="#7041ec" stroke="white"></circle>
+  </g>
+  <use href="#db-stack" transform="translate(-14 54) scale(.6)"></use>
+  <text
+    x="106"
+    y="242"
+    text-anchor="middle"
+    fill="#382269"
+    font-size="19"
+    font-weight="700">Static Database</text
+  >
+  <g class="endpoints" font-size="18" font-weight="700" fill="#30244e">
+    <g transform="translate(310 39)">
+      <use href="#endpoint"></use>
+      <path
+        transform="translate(18 -11) scale(.92)"
+        d="M2 7h24M6 4h1m3 0h1M5 1h18q3 0 3 3v16q0 3-3 3H5q-3 0-3-3V4q0-3 3-3Z"
+        fill="none"
+        stroke="#6a39e9"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <text x="61" y="6">Browser</text>
+    </g>
+    <g transform="translate(310 106)">
+      <use href="#endpoint"></use>
+      <path
+        transform="translate(18 -11) scale(.92)"
+        d="M4 3l9 9-9 9M15 21h10"
+        fill="none"
+        stroke="#6a39e9"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <text x="61" y="6">CLI</text>
+    </g>
+    <g transform="translate(310 174)">
+      <use href="#endpoint"></use>
+      <path
+        transform="translate(18 -11) scale(.92)"
+        d="M2 12h24M14 0a12 12 0 1 0 .01 0M14 0q-11 12 0 24 11-12 0-24Z"
+        fill="none"
+        stroke="#6a39e9"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <text x="61" y="6">Edge</text>
+    </g>
+    <g transform="translate(310 241)">
+      <use href="#endpoint"></use>
+      <path
+        transform="translate(18 -11) scale(.92)"
+        d="M16 0 4 14h9l-1 10 12-14h-9Z"
+        fill="none"
+        stroke="#6a39e9"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <text x="61" y="6">Serverless</text>
+    </g>
+  </g>
+</svg>

@@ -4,35 +4,40 @@ The English guide lives in [concept.md](concept.md). [concept.ja.md](concept.ja.
 
 ## Run locally
 
-Use Node.js 24, Python 3.12 and uv. On the first build DuckDB may download its DuckLake and SQLite extensions.
+Use Node.js 24, pnpm 10.17.1, Python 3.12, uv and Git. This preview pins development commits of FDL and FDL.js while the new APIs are unreleased. On the first build DuckDB may download its DuckLake and SQLite extensions.
 
 ```sh
 uv venv --python 3.12
 uv pip install -r requirements.txt
-npm ci
-npm start
+pnpm install --frozen-lockfile
+pnpm start
 ```
 
-Open [English](http://127.0.0.1:8788/) or [Japanese](http://127.0.0.1:8788/ja/). Run `npm run build` after editing and refresh the browser. Set PORT to change the preview port. The server only serves dist/ over loopback and supports byte ranges.
+Open [English](http://127.0.0.1:8788/) or [Japanese](http://127.0.0.1:8788/ja/). Use `pnpm dev` for live editing at http://localhost:4321/. Use `pnpm build` and `pnpm preview` for the static output. Set PORT to change the preview port. The preview serves dist/ over loopback and supports byte ranges.
 
-The standalone demo is available at /fdl/ and /ja/fdl/. Its guide search snippet comes from examples/guide.md and examples/guide.ja.md. The guide and its search index exclude these drafts.
+The pages at /fdl/ and /ja/fdl/ explain how the site builds pages and a static database from the same sources and uses the data for listings and search.
 
 ## Data flow
 
-1. build.mjs renders Markdown and extracts one row per third-level heading. The demo queries all sections in the current guide.
-2. build_data.py writes the rows into DuckLake with inlining disabled. The pinned FDL CLI commits and pushes to a local folder under dist/data for each language. No remote is configured. Identical inputs reuse their stored version IDs. A clean build creates fresh IDs.
-3. The HTML pins the FDL ID for its language. Each search box reads sections, technologies and showcases once via FDL.js. Search matches substrings in titles and body text. SQL lazily loads sql.js and copies the same rows into a read-only SQLite database. It accepts a single SELECT or WITH query and displays up to 500 rows.
-4. The demo reports the change in data and metadata response bytes between completed searches, including cached responses. They exclude HTTP headers, scripts, and WASM. A host that ignores Range may send the whole file multiple times.
+1. Astro Content Collections load the Markdown guides and validate the JSON catalog. `src/lib/site.ts` builds the page content and the FDL rows from the same entries. Each third-level heading under a guide section becomes a searchable row. Keep headings unique within a language.
+2. `build_data.py` calls `fdl.build.write_tables` once per language for all four tables. The writer accepts nonempty tables with text values and reuses the current version when the data is unchanged. The local folder is `static/data/{lang}`. SQLite and standalone Parquet exports remain available. Astro copies the files to `dist/data`.
+3. HTML pins one version per language. On first use, `src/scripts/database.js` opens it with `openDatabase`. The directory, header and inline search share table reads within that page. Searching after opening a directory only adds the guide sections. Search uses case-insensitive substring matching on this small dataset. It does not build a separate search index.
 
 This local preview includes the history of local builds. Use public content only. There is no production deployment, Queria registration or remote data upload in these commands.
 
+## Development
+
+Astro generates five routes in English and Japanese. Shared markup lives in `src/layouts` and `src/components`. Vite bundles the shared FDL reader and browser scripts from `src/scripts`. Tailwind CSS utilities complement the existing styles in `src/styles` without a global reset.
+
+Run `pnpm check` for Astro, TypeScript, Biome and formatting checks. Use `pnpm format` to format Astro and TypeScript files.
+
 ## Browser checks
 
-With the preview running, run `npx playwright-core install chromium` once and then `npm test`. Alternatively set CHROMIUM to an installed Chromium executable. Tests cover both languages, 206 responses, offline text search, SQL execution, lazy WASM loading, and viewport widths from 320 to 1440 pixels.
+With the preview running, run `pnpm exec playwright-core install chromium` once and then `pnpm test`. Alternatively set CHROMIUM to an installed Chromium executable. Tests cover both languages, 206 responses, offline text search, the removal of the SQL editor and its assets, and viewport widths from 320 to 1440 pixels.
 
 ## Comparing runtimes
 
-During npm run build, verify.mjs serves dist temporarily on loopback. It runs the Node CLI and a local Cloudflare Worker (Miniflare/workerd) against the same FDL snapshot for each language. The local Worker routes file requests through a loopback-only fetch adapter. The build checks the counts and saves them in data/{lang}/verified.json. No Worker is deployed.
+During `pnpm build`, verify.mjs serves dist temporarily on loopback. It runs the Node CLI and a local Cloudflare Worker (Miniflare/workerd) against the same FDL snapshot for each language. The local Worker routes file requests through a loopback-only fetch adapter. The build checks the counts and saves them in data/{lang}/verified.json. No Worker is deployed.
 
 The CLI bundle accepts a data root URL ending in a slash and a snapshot ID. The Worker bundle expects DATA_ROOT and SNAPSHOT bindings.
 
@@ -40,6 +45,23 @@ The CLI bundle accepts a data root URL ending in a slash and a snapshot ID. The 
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a technology or example. The build reads data/technologies and data/showcases, then writes technologies, showcases and showcase_technologies alongside sections in each language's FDL snapshot.
 
-The directories at /ecosystem/ and /showcase/ read those three tables through FDL.js and filter in the browser. The SQL editor at /explore/ loads all four tables into SQLite in a worker. Downloads under /data/{lang}/export/ contain the current build's catalog.sqlite and one Parquet file per table. These export URLs follow the latest build. Save the files and the displayed FDL version together to reproduce a query.
+The directories at /ecosystem/ and /showcase/ read those three tables through FDL.js and filter in the browser. A SQLite download remains available for visitors without JavaScript.
 
-The DuckDB examples on /explore/ attach the site's versioned DuckLake metadata read-only. The examples use the preview origin when running locally. Run `TEST_DUCKDB=1 node directory-test.cjs` with the preview running to compare each DuckDB result against the corresponding SQLite query. DuckDB may download the httpfs and DuckLake extensions on first use.
+## Hosting
+
+GitHub Actions runs the Site workflow for pull requests and pushes to main.
+It builds a fresh FDL snapshot for each language, tests the site in Chromium
+and checks the Cloudflare Workers Static Assets configuration with a dry run.
+A merge alone does not publish the site.
+
+Before the first release, activate the staticdatabase.org zone on Cloudflare
+and check that the apex is available for a Worker custom domain. Configure
+the GitHub production environment with CLOUDFLARE_ACCOUNT_ID and
+CLOUDFLARE_API_TOKEN secrets. Limit the token to the target account and
+zone with permission to deploy Workers and configure the custom domain.
+Use the same domain in astro.config.ts and wrangler.jsonc.
+
+After approval, run Site manually on main and select the publish checkbox.
+The production job uploads the tested dist artifact to staticdatabase-org.
+Only the apex domain is configured. Check /ja/, /sitemap.xml and /og.png,
+then run a site search in each language after deployment.

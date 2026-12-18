@@ -1,11 +1,11 @@
 A static database is an architecture for publishing data and optional search indexes as static files that embedded query engines read directly.\
-You can query the same files in a browser, at the command line, on the edge, or on a server.
+Separating data delivery from query execution simplifies database operations and gives users more freedom to choose how they query the data.
 
-### The three components of a static database
+### Static database architecture
 
-- **Open Data Formats** Write tables to files.
-- **Object Storage** Store and serve files over HTTP.
-- **Embedded Engines & Readers** Read and query files in the app.
+- **Open Data Formats** Store data in an open format.
+- **Object Storage** Serve files over HTTP.
+- **Embedded Query Engines** Run queries inside the app.
 
 ## Why Static Databases?
 
@@ -31,7 +31,7 @@ Choose where each task runs. A browser can search a public catalog, while a serv
 
 ### Interoperability
 
-Use hyparquet to display data in a browser and DuckDB to aggregate it at the command line. Both tools read the same Parquet file without conversion.
+Preview a Parquet file in your browser, then use DuckDB to aggregate the same data locally. No file conversion is needed.
 
 ## Use cases
 
@@ -100,6 +100,10 @@ For browser-based search, the main delivery costs depend on file requests and by
 ### Can I reproduce a result after the data changes?
 
 Keep each published snapshot and record the version and query used for the calculation. You can then rerun the query against the same data. If the query spans multiple tables, record the version of each one.
+
+### Can I distribute a SQLite database file as is?
+
+Yes. You can distribute the public tables and indexes in a single SQLite file and query it directly with SQLite embedded in your app.
 
 ## When a static database is a poor fit
 

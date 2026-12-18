@@ -16,6 +16,13 @@ async function test(browser, lang) {
     'http://127.0.0.1:' + (process.env.PORT || 8788) + (ja ? '/ja/' : '/')
   await page.goto(url)
   try {
+    const config = JSON.parse(await page.locator('#site-data').textContent())
+    assert.equal(config.headings.length, await page.locator('article h3').count())
+    assert.deepEqual(
+      await page.evaluate((headings) => headings.map(([, id]) =>
+        document.getElementById(id)?.textContent.trim()), config.headings),
+      config.headings.map(([title]) => title),
+    )
     const query = page.locator('#demo-query')
     const results = page.locator('#demo .hits a')
     assert.equal(
@@ -35,23 +42,17 @@ async function test(browser, lang) {
       ja ? '静的データベースとは？' : 'What is a static database?',
     )
     assert.deepEqual(
-      await page.locator('.components > ul > li > strong').allTextContents(),
-      ['Open Data Formats', 'Object Storage', 'Embedded Engines & Readers'],
+      await page.locator('#architecture .stage > a').allTextContents(),
+      ['Parquet', 'Amazon S3', 'DuckDB'],
     )
-    const engines = page.locator('.components > ul > li:last-child > ul > li')
-    assert.deepEqual(
-      await page
-        .locator('.components > ul > li > ul')
-        .evaluateAll((lists) => lists.map((list) => list.children.length)),
-      [4, 4, 4],
+    assert.match(
+      await page.locator('#architecture .stage:first-child > div').textContent(),
+      ja ? /共通の形式でデータを保存する/ : /Store data in an open format/,
     )
-    assert.deepEqual(await engines.first().locator('a').allTextContents(), [
-      ' DuckDB',
-      '(Wasm)',
-    ])
+    assert.equal(await page.locator('#architecture + .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'architecture/')
     assert.equal(await page.locator('#what > p').count(), 1)
-    const marks = page.locator('#what li a[href^="https://"] img')
-    assert.equal(await marks.count(), 12)
+    const marks = page.locator('#architecture .stage a[href^="https://"] img')
+    assert.equal(await marks.count(), 3)
     assert(
       await marks.evaluateAll((images) =>
         images.every((img) => img.complete && img.naturalWidth > 0),
@@ -70,8 +71,9 @@ async function test(browser, lang) {
         : /data and optional search indexes as static files that embedded query engines read directly/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
-    assert.equal(await page.locator('.hero .overview').count(), 1)
-    assert.equal(await page.locator('#what > #architecture:last-child').count(), 1)
+    assert.deepEqual(await page.locator('.hero .overview text').allTextContents(),
+      ['Static Database', 'Browser', 'CLI', 'Edge', 'Serverless'])
+    assert.equal(await page.locator('#what > #architecture + .catalog-link:last-child').count(), 1)
     for (const width of [320, 390, 474, 1033, 1295]) {
       await page.setViewportSize({ width, height: 900 })
       const header = page.locator('body > header')
@@ -83,14 +85,16 @@ async function test(browser, lang) {
       if (width <= 1080) {
         assert.equal(initial.height, 68)
         await page.click('[aria-controls="site-menu"]')
+        await page.locator('header nav').waitFor()
+        await page.keyboard.press('Escape')
       }
-      await page.locator('header a[href="#uses"]').click()
+      await page.locator('main .hero a[href="#what"]').click()
       await page.waitForFunction((height) =>
         document.querySelector('header').offsetHeight === height - 16,
         Math.round(initial.height))
       const compact = await header.boundingBox()
       assert.equal(compact.y, 0)
-      assert((await page.locator('#uses h2').boundingBox()).y >= compact.height)
+      assert((await page.locator('#what h2').boundingBox()).y >= compact.height)
       await page.locator('header .brand').click()
       await page.waitForFunction((height) =>
         scrollY === 0 && document.querySelector('header').offsetHeight === height,
@@ -117,43 +121,31 @@ async function test(browser, lang) {
         2,
         lang + ' hero ' + width,
       )
-      const components = page.locator('.components')
-      assert(await components.evaluate((el) => el.scrollWidth <= el.clientWidth))
+      const diagram = page.locator('#what > #architecture')
+      assert(await diagram.evaluate((el) => el.scrollWidth <= el.clientWidth))
       if (width > 800) {
-        const examples = await components.locator('li ul > li:first-child')
+        const descriptions = await diagram.locator('.stage > div')
           .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top))
-        assert.equal(new Set(examples).size, 1)
+        assert.equal(new Set(descriptions).size, 1)
       }
-      const diagram = page.locator('#what > .components + .catalog-link + #architecture')
+      assert.equal(await diagram.locator('ul').count(), 0)
+      assert.deepEqual(await diagram.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Object Storage', 'Embedded Query Engines'])
       assert.equal(await diagram.locator('.stage').count(), 3)
       assert.deepEqual(
-        await diagram.locator('.query').evaluate((box) => [
-          getComputedStyle(box).backgroundColor,
-          getComputedStyle(box.querySelector('code')).color,
-        ]),
-        ['rgb(33, 25, 55)', 'rgb(255, 255, 255)'],
-      )
-      assert.match(
-        await diagram.locator('.pipeline').innerText(),
-        /PUT[\s\S]*GET[\s\S]*Range: bytes=[\s\S]*206[\s\S]*SELECT title/,
-      )
-
-      assert.match(
-        await diagram.locator('.storage').innerText(),
-        /Iceberg.*DuckLake[\s\S]*Parquet/,
+        await diagram.locator('.transfer span').allTextContents(),
+        ['PUT', 'GET', ja ? 'ファイル' : 'Files'],
       )
       assert(
         await diagram.evaluate(
           (el) =>
             el.scrollWidth <= el.clientWidth &&
             Array.from(
-              el.querySelectorAll('.stage, .layer, .file-stack'),
+              el.querySelectorAll('.stage, .transfer, .stage a'),
             ).every((node) => node.scrollWidth <= node.clientWidth),
         ),
         lang + ' architecture ' + width,
       )
     }
-    assert.match(await page.locator('.storage .indexes').innerText(), ja ? /全文・ベクトル・地理空間/ : /Full-text · Vector · Spatial/)
     assert.equal(
       await page
         .locator('#implementations, a[href="#implementations"]')
@@ -181,15 +173,17 @@ async function test(browser, lang) {
           ],
     )
     assert.equal(
-      await page.locator('nav a[href="#uses"] + a[href="#guide"]').count(),
+      await page.locator('footer nav a[href$="#uses"] + a[href$="#guide"]').count(),
       1,
     )
     assert(!requests.some(([p]) => p.endsWith('.parquet')))
     await page.goto(url + 'fdl/')
     await page.waitForURL('**/fdl/')
-    assert.equal(await page.locator('#samples details').count(), 1)
-    const code = await page.locator('#samples code').first().textContent()
-    assert(code.includes(await page.locator('#demo').getAttribute('data-id')))
+    assert.equal(await page.locator('main pre').count(), 0)
+    assert.deepEqual(await page.locator('.stack tbody th[scope="row"]').allTextContents(),
+      ['Astro', 'FDL', 'Parquet', 'FDL.js'])
+    assert.equal(await page.locator('.stack a').getAttribute('href'),
+      'https://github.com/udus122/staticdatabase.org')
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
     await query.fill('CDN')
@@ -199,7 +193,7 @@ async function test(browser, lang) {
     await first.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), expected[0])
-    assert.equal(await page.locator('article h3').count(), 27)
+    assert.equal(await page.locator('article h3').count(), 28)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
     assert(
@@ -209,7 +203,8 @@ async function test(browser, lang) {
           : 'Dynamic, fine-grained access control',
       ),
     )
-    assert.equal(await page.locator('#limits + #faq details').count(), 12)
+    assert.equal(await page.locator('#limits + #faq details').count(), 13)
+    assert.equal(await page.locator('#faq summary').filter({ hasText: /SQLite/ }).count(), 1)
     assert.match(
       await page.locator('#faq summary').first().innerText(),
       ja ? /どんな構成なら/ : /What makes a database static/,
@@ -225,15 +220,20 @@ async function test(browser, lang) {
       !requests.some(([p]) => p.includes('sql-wasm') || p.includes('guide-')),
     )
     await page.goto(url + 'fdl/')
+    assert.equal(await page.locator('.search-steps figure').count(), 1)
+    const status = page.locator('#demo-status')
+    assert.equal(await status.textContent(), '')
     await query.fill('Parquet')
     await results.first().waitFor()
-    const status = page.locator('#demo-status')
-    assert.match(await status.innerText(), /[1-9][0-9,]+ B/)
+    assert.match(await status.innerText(), ja ? /^\d+ 件$/ : /^\d+ results?$/)
     const requestsBefore = requests.length
     await page.context().setOffline(true)
+    await page.fill('#site-query', 'FDL')
+    await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
+    await page.keyboard.press('Escape')
     await query.fill('Python')
     await page.locator('#demo .hits mark').first().waitFor()
-    assert.match(await status.innerText(), /0 B/)
+    assert.match(await status.innerText(), ja ? /^\d+ 件$/ : /^\d+ results?$/)
     await query.fill('SQL')
     await results.first().waitFor()
     assert.equal(requests.length, requestsBefore)

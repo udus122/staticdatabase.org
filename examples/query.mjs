@@ -1,9 +1,8 @@
-import { httpStore, open, readTable } from '@queria-io/fdl'
+import { httpStore, openDatabase } from '@queria-io/fdl'
 
 export async function query(root, id) {
-  const store = httpStore(root)
-  const snapshot = await open(store, id)
-  const rows = await readTable(store, snapshot, 'main.sections')
+  const db = await openDatabase(httpStore(root), id)
+  const rows = await db.table('main.sections')
   return Object.fromEntries(
     ['CDN', 'Python', 'SQL'].map((term) => [
       term,

@@ -1,0 +1,256 @@
+---
+interface Props {
+  ja: boolean
+}
+const { ja } = Astro.props
+const searches = [
+  {
+    label: ja ? '初回の検索' : 'First search',
+    term: 'Parquet',
+    matches: ['Parquet', 'DuckDB'],
+  },
+  {
+    label: ja ? '2回目以降' : 'Later searches',
+    term: 'SQL',
+    matches: ['DuckDB', 'SQLite'],
+  },
+]
+---
+
+<figure>
+  <div class="host">
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <path
+        d="M15 44a13 13 0 0 1 1-26A20 20 0 0 1 54 17a14 14 0 1 1 2 27Z"
+        fill="#eee7ff"></path>
+      <rect x="21" y="25" width="30" height="31" rx="4" fill="white"></rect>
+      <path d="M21 35h30M21 45h30M32 35v21"></path>
+    </svg>
+    <strong>{ja ? '配信元' : 'File host'}</strong>
+    <span>{ja ? 'ガイド・技術・事例' : 'Guide, tools & examples'}</span>
+    <b>Parquet</b>
+  </div>
+  <div class="bridge">
+    <span>{ja ? '初回だけ取得' : 'Fetch once'}</span>
+    <div class="arrow"></div>
+  </div>
+  <div class="browser">
+    <div class="bar-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><rect x="2" y="3" width="20" height="18" rx="3"></rect><path
+          d="M2 9h20M6 6h1m3 0h1"></path></svg
+      >
+      {ja ? 'ブラウザ' : 'Browser'}
+    </div>
+    {
+      searches.map(({ label, term, matches }, i) => (
+        <div class="row">
+          <div class="step">
+            <>
+              <strong>{label}</strong>
+              <span>
+                {i
+                  ? ja
+                    ? '同じデータを再利用'
+                    : 'Reuse data in memory'
+                  : ja
+                    ? 'データをメモリに保存'
+                    : 'Keep data in memory'}
+              </span>
+            </>
+          </div>
+          <div class="example">
+            <div class="term">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <>
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" />
+                </>
+              </svg>
+              {term}
+            </div>
+            <div class="arrow" />
+            <div class="matches">
+              {matches.map((name) => (
+                <span>{name}</span>
+              ))}
+              <span>…</span>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+<style>
+  figure {
+    display: grid;
+    grid-template-columns: 24% 16% 1fr;
+    align-items: center;
+    margin: 20px 0 0;
+    background: linear-gradient(120deg, #faf9ff, #f0ecff);
+    border: 1px solid #ded5fc;
+    border-radius: 18px;
+    padding: 24px;
+    color: #281e40;
+    font-size: 15px;
+  }
+  svg {
+    width: 20px;
+    fill: none;
+    stroke: var(--purple);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .host {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .host svg {
+    width: 72px;
+  }
+  .host span,
+  .step span {
+    font-size: 13px;
+    color: #574e70;
+  }
+  .host b {
+    font-size: 13px;
+    color: #5930bd;
+  }
+  .bridge {
+    align-self: start;
+    margin-top: 89px;
+    position: relative;
+    color: #6033cb;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .arrow {
+    height: 2px;
+    background: #9270e7;
+    position: relative;
+    margin: 7px 4px;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border-left: 7px solid #9270e7;
+    border-block: 5px solid transparent;
+  }
+  .browser {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #cfc1f9;
+    overflow: hidden;
+    box-shadow: 0 5px 16px #3c207009;
+  }
+  .bar-title,
+  .term {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .bar-title {
+    background: #f6f3ff;
+    padding: 12px 18px;
+    color: #5524c4;
+  }
+  .row {
+    padding: 14px 18px;
+    border-top: 1px solid #e7e0f7;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .step {
+    display: grid;
+    gap: 4px;
+  }
+  .example {
+    display: grid;
+    grid-template-columns: minmax(98px, 1fr) minmax(26px, 0.45fr) 1fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .term {
+    background: #f5f2ff;
+    border-radius: 7px;
+    padding: 8px;
+    color: #5326be;
+  }
+  .term svg {
+    width: 16px;
+  }
+  .matches {
+    display: grid;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .matches span:last-child {
+    line-height: 0.75;
+    color: #766990;
+  }
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .step {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: baseline;
+    }
+    .bridge {
+      margin-top: 109px;
+    }
+  }
+  @media (max-width: 680px) {
+    figure {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .host {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .host svg {
+      width: 38px;
+    }
+    .bridge {
+      margin: 0;
+      height: 54px;
+      display: grid;
+      align-items: center;
+    }
+    .bridge span {
+      position: absolute;
+      left: calc(50% + 12px);
+    }
+    .bridge .arrow {
+      width: 40px;
+      justify-self: center;
+      transform: rotate(90deg);
+    }
+    .row,
+    .bar-title {
+      padding: 12px;
+    }
+    .example {
+      gap: 4px;
+      font-size: 13px;
+      grid-template-columns: 90px 1fr 68px;
+    }
+  }
+</style>

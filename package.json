@@ -2,20 +2,43 @@
   "name": "staticdatabase.org",
   "private": true,
   "scripts": {
-    "build": "node build.mjs && node verify.mjs",
-    "start": "npm run build && node preview.mjs",
-    "test": "node test.cjs && node directory-test.cjs"
+    "dev": "astro dev",
+    "deploy": "pnpm dlx wrangler@4.176.0 deploy",
+    "build": "astro build && node verify.mjs",
+    "start": "pnpm build && pnpm preview",
+    "check": "astro check && biome check src/lib src/content.config.ts src/pages/*.ts astro.config.ts && prettier --check \"src/**/*.astro\"",
+    "test": "node test.cjs && node directory-test.cjs",
+    "preview": "astro preview --host 127.0.0.1 --port ${PORT:-8788}",
+    "format": "biome check --write src/lib src/content.config.ts src/pages/*.ts astro.config.ts && prettier --write \"src/**/*.astro\""
   },
   "dependencies": {
-    "@queria-io/fdl": "0.31.0",
-    "esbuild": "0.28.2",
-    "marked": "^18.4.2",
-    "serve-handler": "6.1.8",
-    "sql.js": "^1.17.0"
+    "@queria-io/fdl": "git+https://github.com/queria-io/fdl-js.git#9eee2a756bafbc97d91ad8c0b41fe259ad777d22"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@biomejs/biome": "2.3.8",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24",
+    "astro": "^7.1.1",
+    "esbuild": "0.28.2",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-string": "^4.0.0",
     "miniflare": "4.20260730.0",
     "playwright-core": "1.66.0",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": "24"
+  },
+  "type": "module",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "pagefind",
   "name": "Pagefind",
-  "category": "search",
+  "category": "engine",
   "url": "https://pagefind.app/",
   "logo": "/logos/pagefind.png",
   "description": {

@@ -1,0 +1,204 @@
+---
+import type { Site } from '../lib/site'
+import en from '../../directory.en.json'
+import ja from '../../directory.ja.json'
+import '../styles/style.css'
+
+interface Props {
+  site: Site
+  page: 'home' | 'architecture' | 'ecosystem' | 'showcase' | 'fdl'
+}
+
+const { site, page } = Astro.props
+const { lang, ui, home, searchData } = site
+const directory = lang === 'ja' ? ja : en
+const path = page === 'home' ? '' : page + '/'
+const title =
+  page === 'home'
+    ? lang === 'ja'
+      ? '静的データベースとは？ | Static Database'
+      : 'Static Database | No database server. Query anywhere.'
+    : (page === 'fdl'
+        ? ui.query
+        : page === 'architecture'
+          ? site.guide.heading
+          : directory[page]) + ' | Static Database'
+const description = {
+  home: site.guide.intro[0],
+  architecture: ui.archIntro,
+  ecosystem: directory.ecosystemLead,
+  showcase: directory.showcaseLead,
+  fdl:
+    lang === 'ja'
+      ? 'Astro と FDL で同じ原稿からページと静的データベースを作り、ブラウザで技術や事例を検索する仕組みを紹介します。'
+      : 'See how this site uses Astro and FDL to build HTML and a static database from the same sources and search them in the browser.',
+}[page]
+const canonical = new URL(home + path, Astro.site).href
+const english = new URL('/' + path, Astro.site).href
+const japanese = new URL('/ja/' + path, Astro.site).href
+const links = [
+  ['architecture', ui.archNav],
+  ['ecosystem', directory.ecosystem],
+  ['showcase', directory.showcase],
+  ['fdl', ui.searchNav],
+] as const
+const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="ja" href={japanese} />
+    <link rel="alternate" hreflang="x-default" href={english} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Static Database" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Static Database" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <a
+        class="brand"
+        aria-current={page === 'home' ? 'page' : undefined}
+        href={page === 'home' ? '#' : home}><i></i>Static Database</a
+      >
+      <nav>
+        {
+          links.map(([key, label]) => (
+            <a
+              href={home + key + '/'}
+              aria-current={page === key ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))
+        }
+        <a class="language" href={ui.path + path} hreflang={ui.other}>
+          <span class="language-label">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <ellipse cx="12" cy="12" rx="4" ry="10"></ellipse>
+              <path d="M2 12h20"></path>
+            </svg>
+            {lang === 'ja' ? '言語' : 'Language'}
+          </span>
+          <span lang={ui.other}>{ui.language}</span>
+        </a>
+      </nav>
+      <div class="site-search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+          ><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"
+          ></path></svg
+        >
+        <input
+          id="site-query"
+          type="search"
+          autocomplete="off"
+          aria-label={searchLabel}
+          placeholder={searchLabel}
+          aria-controls="site-results"
+        />
+        <div id="site-results" hidden>
+          <div role="status"></div><div class="hits"></div>
+        </div>
+        <script
+          is:inline
+          type="application/json"
+          id="site-data"
+          set:html={JSON.stringify({
+            ...searchData,
+            sources: {
+              ecosystem: directory.ecosystem,
+              showcase: directory.showcase,
+            },
+          }).replaceAll('<', '\\u003c')}
+        />
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <div class="footer-intro">
+            <a class="brand" href={home}><i></i>Static Database</a>
+            {
+              page !== 'fdl' && (
+                <>
+                  <p>{ui.footerIntro}</p>
+                  <a class="footer-demo" href={home + 'fdl/'}>
+                    {ui.footerDemo} →
+                  </a>
+                </>
+              )
+            }
+          </div>
+          <nav aria-label={ui.footerGuide}>
+            <strong>{ui.footerGuide}</strong>
+            <a href={home + '#what'}>{ui.definition}</a>
+            <a href={home + 'architecture/'}>{ui.archNav}</a>
+            <a href={home + '#uses'}>{ui.uses}</a>
+            <a href={home + '#guide'}>{ui.why}</a>
+            <a href={home + '#faq'}>{ui.faq}</a>
+          </nav>
+          <nav aria-label={ui.footerResources}>
+            <strong>{ui.footerResources}</strong>
+            <a href={home + 'ecosystem/'}>{directory.ecosystem}</a>
+            <a href={home + 'showcase/'}>{directory.showcase}</a>
+          </nav>
+          <nav class="community" lang="en" aria-label="Community">
+            <strong>Community</strong>
+            <a href="https://github.com/udus122/staticdatabase.org"
+              ><img
+                src="/logos/github.svg"
+                width="16"
+                height="16"
+                alt=""
+              />GitHub <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/udus122/staticdatabase.org/discussions"
+              >Discussions <span aria-hidden="true">↗</span></a
+            >
+            <a
+              href="https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md"
+              >Contribute <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://x.com/hashtag/StaticDatabase"
+              >#StaticDatabase <span aria-hidden="true">↗</span></a
+            >
+          </nav>
+        </div>
+        <div class="footer-credits">
+          <span
+            >Maintained by <a href="https://github.com/udus122">@udus122</a
+            ></span
+          >
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site-search.js'
+    </script>
+  </body>
+</html>

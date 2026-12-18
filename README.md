@@ -54,11 +54,23 @@ During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudf
 
 ## Deployment
 
-The canonical site is [staticdatabase.org](https://staticdatabase.org/). The [Site workflow](.github/workflows/site.yml) checks pull requests and pushes to `main`, including a Cloudflare Workers Static Assets dry run. Merging alone does not publish the site.
+[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) publishes [staticdatabase.org](https://staticdatabase.org/) from `main` in this repository. Every push to `main`, including a pull request merge, triggers a production build of `staticdatabase-org`. Preview builds are disabled. Get release approval before merging.
 
-Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Limit access to the target account and both zones for deploying Workers and configuring the custom domain.
+The [Site workflow](.github/workflows/site.yml) runs independently. It checks pull requests and pushes to `main`, runs browser tests in both languages and performs a Wrangler dry run. A green GitHub Actions check alone does not confirm a deployment.
 
-After release approval, run [Site](https://github.com/udus122/staticdatabase.org/actions/workflows/site.yml) manually on `main` with publishing enabled. The job checks that the tested commit is still current and deploys the tested `dist/` artifact.
+### Workers Builds settings
+
+Use the repository root, Node.js 24 and Python 3.12. Cloudflare installs the JavaScript dependencies from the pnpm lockfile. The build command prepares the Python environment used by the search data generator.
+
+```sh
+python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt && pnpm check && pnpm build
+```
+
+The deploy command is `pnpm run deploy`. Workers Builds manages its own deploy token. The optional manual GitHub Actions publish job uses separate `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets in the GitHub `production` environment. Use that job only for an approved manual release when automatic deployment is unavailable.
+
+### Verify a release
+
+In Workers Builds, check that a Git push triggered the build for the expected commit. Compare the version ID in the deploy log with the active Worker version serving production traffic.
 
 After deployment, check [English](https://staticdatabase.org/), [Japanese](https://staticdatabase.org/ja/), [robots.txt](https://staticdatabase.org/robots.txt), [the sitemap](https://staticdatabase.org/sitemap.xml) and [the social preview](https://staticdatabase.org/og.png). Try a search in both languages and confirm a missing URL returns HTTP 404 with the bilingual error page. Submit the sitemap to the matching property in [Google Search Console](https://search.google.com/search-console/).
 

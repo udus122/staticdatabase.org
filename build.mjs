@@ -12,9 +12,8 @@ import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
 import { marked } from 'marked'
 mkdirSync('dist', { recursive: true })
-copyFileSync('CONTRIBUTING.md', 'dist/CONTRIBUTING.md')
 cpSync('public/logos', 'dist/logos', { recursive: true })
-for (const file of ['app.js', 'site-search.js', 'demo.js', 'style.css', 'directory.js', 'directory.css'])
+for (const file of ['app.js', 'site-search.js', 'style.css', 'directory.js', 'directory.css'])
   copyFileSync('public/' + file, 'dist/' + file)
 await build({
   entryPoints: ['public/worker.js'],
@@ -73,10 +72,6 @@ for (const lang of ['en', 'ja']) {
     intro,
     lang,
     home: lang === 'ja' ? '/ja/' : '/',
-    messages: JSON.stringify({
-      ...ui,
-      headings: sections.map((s, i) => [s.title, 'section-' + (i + 1)]),
-    }).replaceAll('<', '\\u003c'),
   }
   vars.siteFooter = read('footer.html').replaceAll(/{{(\w+)}}/g, (_, key) => vars[key])
   let headingIndex = 0
@@ -168,7 +163,7 @@ for (const lang of ['en', 'ja']) {
   )
   const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
   const searchData = JSON.stringify({
-    id, home: vars.home, loading: ui.loading, empty: ui.empty, failed: ui.failed,
+    id, home: vars.home, demoTitle: ui.query, demoText: ui.implementation, loading: ui.loading, empty: ui.empty, failed: ui.failed,
     headings: sections.map((s, i) => [s.title, 'section-' + (i + 1)]),
     definition: ui.definition, intro: guide.split('###')[0].replaceAll('\\', '').trim(),
   }).replaceAll('<', '\\u003c')
@@ -187,7 +182,7 @@ for (const lang of ['en', 'ja']) {
     detailTemplate
       .replaceAll(/{{(\w+)}}/g, (_, key) => vars[key])
       .replace('<!--samples-->', () =>
-        samples.join('').replace('SNAPSHOT_ID', id),
+        samples[0].replace('SNAPSHOT_ID', id),
       )
       .replace('data-id="HASH"', `data-id="${id}"`),
   )

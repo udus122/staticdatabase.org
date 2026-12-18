@@ -15,19 +15,9 @@ async function test(browser, lang) {
   const url =
     'http://127.0.0.1:' + (process.env.PORT || 8788) + (ja ? '/ja/' : '/')
   await page.goto(url)
-  const rows = async (count) => {
-    await page.waitForFunction(
-      (n) => document.querySelectorAll('#rows tr').length === n + 1,
-      count,
-    )
-    return page.locator('#rows td:first-child').allTextContents()
-  }
   try {
-    const matches = async (n) =>
-      page.waitForFunction(
-        (count) => document.querySelectorAll('#rows .match:not([data-source])').length === count,
-        n,
-      )
+    const query = page.locator('#demo-query')
+    const results = page.locator('#demo .hits a')
     assert.equal(
       await page.locator('.hero h1').innerText(),
       'No database server.\nQuery anywhere.',
@@ -82,7 +72,7 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
     assert.equal(await page.locator('.hero .overview').count(), 1)
     assert.equal(await page.locator('#what > #architecture:last-child').count(), 1)
-    for (const width of [390, 1033, 1295]) {
+    for (const width of [320, 390, 474, 1033, 1295]) {
       await page.setViewportSize({ width, height: 900 })
       const header = page.locator('body > header')
       await header.evaluate((el) => {
@@ -90,6 +80,10 @@ async function test(browser, lang) {
         return Promise.all(el.getAnimations().map((animation) => animation.finished))
       })
       const initial = await header.boundingBox()
+      if (width <= 1080) {
+        assert.equal(initial.height, 68)
+        await page.click('[aria-controls="site-menu"]')
+      }
       await page.locator('header a[href="#uses"]').click()
       await page.waitForFunction((height) =>
         document.querySelector('header').offsetHeight === height - 16,
@@ -193,23 +187,15 @@ async function test(browser, lang) {
     assert(!requests.some(([p]) => p.endsWith('.parquet')))
     await page.goto(url + 'fdl/')
     await page.waitForURL('**/fdl/')
-    assert.equal(await page.locator('#samples details').count(), 3)
+    assert.equal(await page.locator('#samples details').count(), 1)
     const code = await page.locator('#samples code').first().textContent()
     assert(code.includes(await page.locator('#demo').getAttribute('data-id')))
-    await matches(2)
-    await page.waitForFunction(() =>
-      ['live', 'cli', 'edge'].every((id) =>
-        document.getElementById(id).textContent.startsWith('2 '),
-      ),
-    )
-    await page.locator('#audience').press('End')
-    assert.equal(
-      (await page.locator('#jobs').textContent()).replace(/[^0-9]/g, ''),
-      '500000',
-    )
-    assert(await page.locator('#lookup input[type=search]').isVisible())
-    const expected = await page.locator('.match a').allTextContents()
-    const first = page.locator('#rows a').first()
+    assert(await query.isVisible())
+    assert.equal(await results.count(), 0)
+    await query.fill('CDN')
+    const first = results.locator('strong').first()
+    await first.waitFor()
+    const expected = await results.locator('strong').allTextContents()
     await first.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), expected[0])
@@ -239,61 +225,29 @@ async function test(browser, lang) {
       !requests.some(([p]) => p.includes('sql-wasm') || p.includes('guide-')),
     )
     await page.goto(url + 'fdl/')
-    await matches(2)
-    assert(await page.locator('#lookup input[type=search]').isVisible())
-    console.log(lang, expected, await page.locator('#metrics').textContent())
+    await query.fill('Parquet')
+    await results.first().waitFor()
+    const status = page.locator('#demo-status')
+    assert.match(await status.innerText(), /[1-9][0-9,]+ B/)
+    const requestsBefore = requests.length
     await page.context().setOffline(true)
-    await page.click('.choices button:text-is("Python")')
-    await matches(1)
-    for (const id of ['live', 'cli', 'edge'])
-      assert.match(await page.locator('#' + id).textContent(), /^1 /)
-    assert.equal(await page.locator('.match mark').textContent(), 'Python')
-    assert.match(await page.locator('#size').textContent(), / 0 B$/)
-    await page.click('.choices button:text-is("SQL")')
-    await matches(2)
-    for (const id of ['live', 'cli', 'edge'])
-      assert.equal(
-        await page.locator('#' + id).textContent(),
-        ja ? '2 件' : '2 matches',
-      )
+    await query.fill('Python')
+    await page.locator('#demo .hits mark').first().waitFor()
+    assert.match(await status.innerText(), /0 B/)
+    await query.fill('SQL')
+    await results.first().waitFor()
+    assert.equal(requests.length, requestsBefore)
     await page.context().setOffline(false)
-    await page.fill('#lookup input[type=search]', ja ? 'コスト効率' : 'Cost efficiency')
-    await matches(1)
-    assert(await page.locator('#comparison').isHidden())
-    await page.fill('#lookup input[type=search]', 'FDL')
-    await page.locator('#rows a[href="../ecosystem/?tech=fdl"]').waitFor()
-    await page.locator('[data-source="Showcase"]').first().waitFor()
-    await page.fill('#lookup input[type=search]', 'zzzzzz')
-    await page.locator('#rows').getByText(ja ? '該当する項目がありません' : 'No matches').waitFor()
-    await matches(0)
-    await page.fill('#lookup input[type=search]', '')
-    await page.waitForFunction(() =>
-      document
-        .querySelector('#rows')
-        .textContent.includes(
-          document.documentElement.lang === 'ja' ? '入力' : 'Enter',
-        ),
-    )
+    await query.fill('FDL')
+    await page.locator('#demo a[href*="ecosystem/?tech=fdl"]').waitFor()
+    await page.locator('#demo a[href*="showcase/?q="]').first().waitFor()
+    await query.fill('zzzzzz')
+    await status.getByText(ja ? '該当する項目がありません' : 'No matches').waitFor()
+    await query.fill('')
+    assert.equal(await results.count(), 0)
     assert(!requests.some(([p]) => p.includes('sql-wasm')))
-    await page.click('[data-mode=sql]')
-    await rows(4)
-    assert.deepEqual(
-      await page.locator('#rows td:last-child').allTextContents(),
-      ['12', '6', '5', '4'],
-    )
-    assert(requests.some(([p]) => p.endsWith('.wasm')))
-    await page.fill('textarea', 'SELECT count(*) FROM sections')
-    await page.click('#run')
-    assert.deepEqual(await rows(1), ['27'])
-    assert.match(await page.locator('#size').textContent(), / 0 B$/)
-    await page.fill('textarea', 'DELETE FROM sections')
-    await page.click('#run')
-    await page.waitForFunction(() =>
-      document.querySelector('output').textContent.includes('SELECT'),
-    )
-    await page.click('[data-mode="search"]')
-    await page.fill('#lookup input[type=search]', 'SQL')
-    await page.waitForFunction(() => document.querySelector('#rows a'))
+    await query.fill('SQL')
+    await results.first().waitFor()
     for (const width of [320, 390, 768, 1013, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       assert(
@@ -304,7 +258,7 @@ async function test(browser, lang) {
       )
     }
     await page.click('.language')
-    await matches(2)
+    await query.waitFor()
     assert.equal(
       await page.locator('html').getAttribute('lang'),
       ja ? 'en' : 'ja',

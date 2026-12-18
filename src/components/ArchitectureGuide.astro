@@ -8,7 +8,20 @@ const { site } = Astro.props
 const { guide, ui, home, technologies } = site
 const examples = [
   ['parquet', 'iceberg', 'lance', 'ducklake'],
-  ['amazon-s3', 'cloudflare-r2', 'google-cloud-storage', 'azure-blob-storage'],
+  [
+    {
+      name: 'GitHub Pages',
+      url: 'https://pages.github.com/',
+      logo: '/logos/github.svg',
+    },
+    {
+      name: 'Workers Static Assets',
+      url: 'https://developers.cloudflare.com/workers/static-assets/',
+      logo: '/logos/cloudflare-workers-icon.svg',
+    },
+    'amazon-s3',
+    'cloudflare-r2',
+  ],
   ['duckdb', 'datafusion', 'lancedb', 'rangefind'],
 ]
 const preview =
@@ -36,7 +49,10 @@ const preview =
             <p>{ui.archChoices[i]}</p>
             <ul>
               {examples[i].map((id) => {
-                const tech = technologies.find((t) => t.id === id)
+                const tech =
+                  typeof id === 'string'
+                    ? technologies.find((t) => t.id === id)
+                    : id
                 if (!tech?.logo)
                   throw Error('Missing architecture example: ' + id)
                 return (

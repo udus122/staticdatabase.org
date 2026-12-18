@@ -1,0 +1,59 @@
+---
+import '../styles/style.css'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 · Page not found | Static Database</title>
+  </head>
+  <body>
+    <header><a href="/" class="brand"><i></i>Static Database</a></header>
+    <main>
+      <p>404</p>
+      <h1>Page not found</h1>
+      <div lang="ja">ページが見つかりません</div>
+      <nav aria-label="Home">
+        <a class="more" href="/" hreflang="en">English home →</a>
+        <a class="more" href="/ja/" lang="ja" hreflang="ja">日本語トップへ →</a>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    padding: clamp(56px, 14vh, 160px) 0;
+    text-align: center;
+  }
+  p {
+    color: var(--purple);
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 12px 0;
+  }
+  div {
+    color: #59536c;
+    font-size: 18px;
+  }
+  main nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .more {
+    margin: 0;
+  }
+</style>

@@ -1,10 +1,12 @@
 # Static Database
 
-The English guide lives in [concept.md](concept.md). [concept.ja.md](concept.ja.md) is its Japanese translation. The matching UI strings live in ui.en.json and ui.ja.json.
+A static database lets an app query files served over HTTP. This bilingual guide is a working example. Astro builds the pages, and the browser searches the guide and filters the technology and project directories using data published alongside the HTML.
+
+[English guide](concept.md) · [日本語ガイド](concept.ja.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/udus122/staticdatabase.org/discussions)
 
 ## Run locally
 
-Use Node.js 24, pnpm 10.17.1, Python 3.12, uv and Git. This preview pins development commits of FDL and FDL.js while the new APIs are unreleased. On the first build DuckDB may download its DuckLake and SQLite extensions.
+Use Node.js 24, pnpm 10.17.1, Python 3.12, uv and Git. The project pins development commits of FDL and FDL.js. On the first build DuckDB may download its DuckLake and SQLite extensions.
 
 ```sh
 uv venv --python 3.12
@@ -13,55 +15,51 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open [English](http://127.0.0.1:8788/) or [Japanese](http://127.0.0.1:8788/ja/). Use `pnpm dev` for live editing at http://localhost:4321/. Use `pnpm build` and `pnpm preview` for the static output. Set PORT to change the preview port. The preview serves dist/ over loopback and supports byte ranges.
+Open [English](http://127.0.0.1:8788/) or [Japanese](http://127.0.0.1:8788/ja/). Try searching for `Parquet`, then open [How this site works](http://127.0.0.1:8788/fdl/) to see what the browser loads.
 
-The pages at /fdl/ and /ja/fdl/ explain how the site builds pages and a static database from the same sources and uses the data for listings and search.
+Use `pnpm dev` for live editing at [localhost:4321](http://localhost:4321/). To rebuild and preview the static output, run `pnpm start` again. Set `PORT` to change the preview port.
 
-## Data flow
+## Contribute
 
-1. Astro Content Collections load the Markdown guides and validate the JSON catalog. `src/lib/site.ts` builds the page content and the FDL rows from the same entries. Each third-level heading under a guide section becomes a searchable row. Keep headings unique within a language.
-2. `build_data.py` calls `fdl.build.write_tables` once per language for all four tables. The writer accepts nonempty tables with text values and reuses the current version when the data is unchanged. The local folder is `static/data/{lang}`. SQLite and standalone Parquet exports remain available. Astro copies the files to `dist/data`.
-3. HTML pins one version per language. On first use, `src/scripts/database.js` opens it with `openDatabase`. The directory, header and inline search share table reads within that page. Searching after opening a directory only adds the guide sections. Search uses case-insensitive substring matching on this small dataset. It does not build a separate search index.
+| Change | Files |
+| --- | --- |
+| Edit the guide | [concept.md](concept.md) and [concept.ja.md](concept.ja.md) |
+| Update labels and page copy | [ui.en.json](ui.en.json), [ui.ja.json](ui.ja.json), [directory.en.json](directory.en.json) and [directory.ja.json](directory.ja.json) |
+| Add a technology | [data/technologies](data/technologies) |
+| Share a project or article | [data/showcases](data/showcases) |
 
-This local preview includes the history of local builds. Use public content only. There is no production deployment, Queria registration or remote data upload in these commands.
+Keep guide headings unique within each language. For a catalog entry, follow [the contribution guide](CONTRIBUTING.md) and link the original source in your pull request.
 
-## Development
+## How the site works
 
-Astro generates five routes in English and Japanese. Shared markup lives in `src/layouts` and `src/components`. Vite bundles the shared FDL reader and browser scripts from `src/scripts`. Tailwind CSS utilities complement the existing styles in `src/styles` without a global reset.
+1. [Astro Content Collections](src/content.config.ts) load the guides and validate the catalog. [The site builder](src/lib/site.ts) uses the same entries for pages and searchable rows.
+2. [The data builder](build_data.py) writes four tables in one FDL snapshot per language — `sections`, `technologies`, `showcases` and `showcase_technologies`. It also exports SQLite and individual Parquet files. Astro copies the data into `dist/data/`.
+3. Each page references a specific snapshot. [The browser reader](src/scripts/database.js) opens it on demand with FDL.js. The directories and search share table reads on that page. Searching from a directory only adds the guide sections. For this small dataset, case-insensitive substring matching is enough.
 
-Run `pnpm check` for Astro, TypeScript, Biome and formatting checks. Use `pnpm format` to format Astro and TypeScript files.
+Local builds retain earlier snapshots in `static/data/`. Use public content only. Build releases from a clean checkout to avoid publishing local history.
 
-## Browser checks
+## Verify changes
 
-With the preview running, run `pnpm exec playwright-core install chromium` once and then `pnpm test`. Alternatively set CHROMIUM to an installed Chromium executable. Tests cover both languages, 206 responses, offline text search, the removal of the SQL editor and its assets, and viewport widths from 320 to 1440 pixels.
+Keep the preview running and use a second terminal.
 
-## Comparing runtimes
+```sh
+pnpm check
+pnpm exec playwright-core install chromium
+pnpm test
+```
 
-During `pnpm build`, verify.mjs serves dist temporarily on loopback. It runs the Node CLI and a local Cloudflare Worker (Miniflare/workerd) against the same FDL snapshot for each language. The local Worker routes file requests through a loopback-only fetch adapter. The build checks the counts and saves them in data/{lang}/verified.json. No Worker is deployed.
+You can set `CHROMIUM` to an installed Chromium executable instead of installing one. Browser tests cover both languages, byte-range responses, offline search and viewport widths from 320 to 1440 pixels.
 
-The CLI bundle accepts a data root URL ending in a slash and a snapshot ID. The Worker bundle expects DATA_ROOT and SNAPSHOT bindings.
+During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. This check runs entirely locally.
 
-## Ecosystem and Showcase
+## Deployment
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add a technology or example. The build reads data/technologies and data/showcases, then writes technologies, showcases and showcase_technologies alongside sections in each language's FDL snapshot.
+The planned temporary host is [staticdatabase.udus.dev](https://staticdatabase.udus.dev/). The [Site workflow](.github/workflows/site.yml) checks pull requests and pushes to `main`, including a Cloudflare Workers Static Assets dry run. Merging alone does not publish the site.
 
-The directories at /ecosystem/ and /showcase/ read those three tables through FDL.js and filter in the browser. A SQLite download remains available for visitors without JavaScript.
+Before the first release, confirm the subdomain is available in the Cloudflare zone for `udus.dev`. Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Limit access to the target account and zone for deploying Workers and configuring the custom domain.
 
-## Hosting
+After release approval, run [Site](https://github.com/udus122/staticdatabase.org/actions/workflows/site.yml) manually on `main` with publishing enabled. The job checks that the tested commit is still current and deploys the tested `dist/` artifact.
 
-GitHub Actions runs the Site workflow for pull requests and pushes to main.
-It builds a fresh FDL snapshot for each language, tests the site in Chromium
-and checks the Cloudflare Workers Static Assets configuration with a dry run.
-A merge alone does not publish the site.
+After deployment, check [English](https://staticdatabase.udus.dev/), [Japanese](https://staticdatabase.udus.dev/ja/), [robots.txt](https://staticdatabase.udus.dev/robots.txt), [the sitemap](https://staticdatabase.udus.dev/sitemap.xml) and [the social preview](https://staticdatabase.udus.dev/og.png). Try a search in both languages and confirm a missing URL returns HTTP 404 with the bilingual error page. Submit the sitemap to the matching property in [Google Search Console](https://search.google.com/search-console/).
 
-Before the first release, activate the staticdatabase.org zone on Cloudflare
-and check that the apex is available for a Worker custom domain. Configure
-the GitHub production environment with CLOUDFLARE_ACCOUNT_ID and
-CLOUDFLARE_API_TOKEN secrets. Limit the token to the target account and
-zone with permission to deploy Workers and configure the custom domain.
-Use the same domain in astro.config.ts and wrangler.jsonc.
-
-After approval, run Site manually on main and select the publish checkbox.
-The production job uploads the tested dist artifact to staticdatabase-org.
-Only the apex domain is configured. Check /ja/, /sitemap.xml and /og.png,
-then run a site search in each language after deployment.
+When moving domains, update the site URL in [astro.config.ts](astro.config.ts), the custom domain in [wrangler.jsonc](wrangler.jsonc), the [browser checks](directory-test.cjs), the workflow label and these links together.

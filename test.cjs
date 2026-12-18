@@ -129,11 +129,11 @@ async function test(browser, lang) {
         assert.equal(new Set(descriptions).size, 1)
       }
       assert.equal(await diagram.locator('ul').count(), 0)
-      assert.deepEqual(await diagram.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Object Storage', 'Embedded Query Engines'])
+      assert.deepEqual(await diagram.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
       assert.equal(await diagram.locator('.stage').count(), 3)
       assert.deepEqual(
         await diagram.locator('.transfer span').allTextContents(),
-        ['PUT', 'GET', ja ? 'ファイル' : 'Files'],
+        ['Publish', 'GET', ja ? 'ファイル' : 'Files'],
       )
       assert(
         await diagram.evaluate(
@@ -160,16 +160,16 @@ async function test(browser, lang) {
       await cases.locator('h3').allTextContents(),
       ja
         ? [
-            'データベースの公開・配布',
-            'データのバージョン管理・再現性',
-            '検索サーバー不要の検索機能',
-            'サーバーレスな検索・分析 API',
+            'ドキュメントの全文検索',
+            '商品カタログの絞り込み',
+            'ダッシュボードの集計',
+            '地図で探す近くの店舗',
           ]
         : [
-            'Database publishing and distribution',
-            'Data versioning and reproducibility',
-            'Search without a dedicated server',
-            'Serverless search and analytics APIs',
+            'Full-text search for documentation',
+            'Product catalog filters',
+            'Interactive dashboards',
+            'Nearby stores on a map',
           ],
     )
     assert.equal(
@@ -187,12 +187,11 @@ async function test(browser, lang) {
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
     await query.fill('CDN')
-    const first = results.locator('strong').first()
-    await first.waitFor()
-    const expected = await results.locator('strong').allTextContents()
-    await first.click()
+    await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
+    const section = results.filter({ hasText: ja ? '拡張性' : 'Scalability' }).first()
+    await section.click()
     await page.waitForURL('**/#section-*')
-    assert.equal(await page.locator('h3:target').textContent(), expected[0])
+    assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')
     assert.equal(await page.locator('article h3').count(), 28)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
@@ -211,7 +210,7 @@ async function test(browser, lang) {
     )
     assert.match(
       await page.locator('#faq details').nth(1).textContent(),
-      /Parquet.*Amazon S3.*DuckDB-Wasm/,
+      /Parquet.*HTML.*DuckDB-Wasm/,
     )
     assert.equal(await page.locator('.benefits h3').count(), 6)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)

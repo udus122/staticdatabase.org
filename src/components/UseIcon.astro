@@ -8,34 +8,30 @@ const { index } = Astro.props
 <svg aria-hidden="true" viewBox="0 0 24 24">
   {
     index === 0 && (
-      <Fragment>
-        <path d="M12 15V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
-      </Fragment>
+      <>
+        <rect x="2" y="3" width="20" height="18" rx="2" />
+        <path d="M2 8h20M6 5.5h.1M9 5.5h.1M14 16l3 3" />
+        <circle cx="12" cy="14" r="3" />
+      </>
     )
   }
   {
     index === 1 && (
-      <Fragment>
-        <path d="M3 4v5h5M3 9a9 9 0 1 1 .5 7M12 7v5l3 2" />
-      </Fragment>
+      <>
+        <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10" />
+        <circle cx="9" cy="6" r="2" />
+        <circle cx="15" cy="12" r="2" />
+        <circle cx="9" cy="18" r="2" />
+      </>
     )
   }
-  {
-    index === 2 && (
-      <Fragment>
-        <>
-          <rect x="2" y="4" width="20" height="16" rx="2" />
-          <path d="M2 9h20M6 6.5h.1M9 6.5h.1M14 16l3 3" />
-          <circle cx="12" cy="14" r="3" />
-        </>
-      </Fragment>
-    )
-  }
+  {index === 2 && <path d="M3 3v18h19M8 17v-5h3v5zM15 17V6h3v11z" />}
   {
     index === 3 && (
-      <Fragment>
-        <path d="M7 18H6a5 5 0 0 1-1-9.9A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1-.5 9h-2M13 9l-4 6h5l-4 7" />
-      </Fragment>
+      <>
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </>
     )
   }
 </svg>

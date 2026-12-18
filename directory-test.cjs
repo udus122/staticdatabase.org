@@ -132,7 +132,7 @@ async function test(browser, lang) {
     await layout()
     assert.deepEqual(await page.locator('.stage strong span').allTextContents(), ['Build','Store','Query'])
     const categories = page.locator('.stage .stage-category')
-    assert.deepEqual(await categories.allTextContents(), ['Open Data Formats', 'Object Storage', 'Embedded Query Engines'])
+    assert.deepEqual(await categories.allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
     assert(await categories.evaluateAll(links => links.every(link =>
       document.getElementById(link.hash.slice(1))?.textContent === link.textContent
     )))
@@ -156,10 +156,10 @@ async function test(browser, lang) {
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
       assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
       assert.equal(await nav.locator('.language').evaluate(link => link.href), origin + (lang === 'ja' ? '/' : '/ja/') + route)
-      const canonical = 'https://staticdatabase.org' + new URL(base).pathname + route
+      const canonical = 'https://staticdatabase.udus.dev' + new URL(base).pathname + route
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
       assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical)
-      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.org/og.png')
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://staticdatabase.udus.dev/og.png')
       assert.ok(await page.locator('meta[name=description]').getAttribute('content'))
       const footer = page.locator('body > footer')
       assert.equal(await footer.locator('.footer-demo').count(), route === 'fdl/' ? 0 : 1)
@@ -271,6 +271,14 @@ async function test(browser, lang) {
     const response = await fetch(origin + path, { method: 'HEAD' })
     assert.equal(response.status, 404, path)
   }
+  const missing = await fetch(origin + '/ja/missing-page/')
+  assert.equal(missing.status, 404)
+  const html = await missing.text()
+  assert.match(html, /Page not found/)
+  assert.match(html, /ページが見つかりません/)
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
+  assert.equal(sitemap.split('<loc>https://staticdatabase.udus.dev/').length - 1, 10)
+  assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   })

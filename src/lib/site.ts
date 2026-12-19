@@ -12,6 +12,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
     category: string
     body: string
     anchor: string
+    topic?: string
     story?: { label: string; url: string }
   }[] = []
   const groups: { title: string; description: string }[] = []
@@ -19,19 +20,35 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
   let heading = '',
     category = '',
     limitsIntro = ''
+  // Preserve existing numbered links to use cases and limitations.
+  let sectionNumber = 0
+  let questionNumber = 0
+  let topic = ''
+  const topics: string[] = []
   let current: (typeof sections)[number] | undefined
   for (const node of fromMarkdown(markdown).children) {
     if (node.type === 'heading') {
       const title = nodeText(node)
       if (node.depth === 2) {
         category = title === ui.why ? ui.principles : title
+        if (category === ui.uses) sectionNumber = 6
+        // The original 20 questions occupied section-13 through section-32.
+        if (category === ui.limits) sectionNumber = 32
         current = undefined
-      } else if (node.depth === 3 && category) {
+      } else if (category === ui.faq && node.depth === 3) {
+        topic = title
+        topics.push(topic)
+        current = undefined
+      } else if (category && node.depth === (category === ui.faq ? 4 : 3)) {
         current = {
           title,
           category,
           body: '',
-          anchor: `section-${sections.length + 1}`,
+          topic: category === ui.faq ? topic : undefined,
+          anchor:
+            category === ui.faq
+              ? `question-${++questionNumber}`
+              : `section-${++sectionNumber}`,
         }
         sections.push(current)
       } else if (node.depth === 3) heading = title
@@ -77,6 +94,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
     groups,
     sections,
     limitsIntro,
+    topics,
   }
 }
 
@@ -140,14 +158,22 @@ export async function loadSite(lang: 'en' | 'ja') {
       title: guide.heading,
       body: [
         guide.intro[0],
-        ui.archIntro,
+        ui.comparison.title,
+        ui.comparison.client,
+        ...ui.comparison.runtimes,
+        ...ui.comparison.rows.flat(),
+        ...ui.limitHeaders,
         ...ui.archSteps,
         ui.archFlow,
-        ui.archPreview + ui.archPreviewText,
+        ui.archSelection,
+        ui.why,
+        ui.archLimits,
         ...guide.groups.map((g) => g.title),
-        ...ui.archChoices,
-        ...[...benefits, ...limits].map(
-          ({ title, detail }) => `${title} ${detail.body}`,
+        ...ui.archChoices.flat(),
+        ...[...benefits, ...limits].map(({ title, detail }) =>
+          [title, 'reason' in detail ? detail.reason : '', detail.body].join(
+            ' ',
+          ),
         ),
       ].join(' '),
       url: 'architecture/',
@@ -169,7 +195,10 @@ export async function loadSite(lang: 'en' | 'ja') {
     loading: ui.loading,
     empty: ui.empty,
     failed: ui.failed,
-    headings: guide.sections.map((s) => [s.title, s.anchor]),
+    headings: guide.sections.map((s) => [
+      s.title,
+      s.category === ui.faq ? `faq/#${s.anchor}` : `#${s.anchor}`,
+    ]),
     definition: ui.definition,
     intro: guide.intro.join('\n'),
   }

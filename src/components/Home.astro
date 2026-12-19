@@ -1,5 +1,6 @@
 ---
 import type { Site } from '../lib/site'
+import Questions from './Questions.astro'
 import Overview from './Overview.astro'
 import Architecture from './Architecture.astro'
 import BenefitIcon from './BenefitIcon.astro'
@@ -36,12 +37,14 @@ const sections = (category: string) =>
     <h2>{ui.definition}</h2>
     <p>
       {
-        guide.intro.map((line, i) => (
-          <Fragment>
-            {i > 0 && <br />}
-            {line}
-          </Fragment>
-        ))
+        guide.intro
+          .flatMap((text) => text.split(/(?<=。)/))
+          .map((line, i) => (
+            <Fragment>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))
       }
     </p>
     <Architecture {site} />
@@ -98,21 +101,8 @@ const sections = (category: string) =>
     </section>
     <section id="faq">
       <h2>{ui.faq}</h2>
-      {
-        sections(ui.faq).map(({ anchor, title, body }) => (
-          <details>
-            <summary>
-              <h3 id={anchor}>{title}</h3>
-            </summary>
-            <p>{body}</p>
-          </details>
-        ))
-      }
-      <a
-        class="catalog-link"
-        href="https://github.com/udus122/staticdatabase.org/discussions/categories/q-a"
-        >{ui.askQuestion}</a
-      >
+      <Questions site={site} topic={guide.topics[0]} />
+      <a class="catalog-link" href={home + 'faq/'}>{ui.faqMore} →</a>
     </section>
   </article>
 </main>

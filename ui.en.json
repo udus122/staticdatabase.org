@@ -1,72 +1,105 @@
 {
-  "footerIntro": "A static database lets apps search and analyze published files directly, without a database server.",
+  "footerIntro": "Share data as files and query it anywhere.",
   "footerGuide": "Guide",
   "footerResources": "Explore",
   "archNav": "Architecture",
   "usesMore": "Explore all resources",
-  "benefitsMore": "Explore the benefits of this architecture",
+  "benefitsMore": "Compare the two architectures",
   "limitsMore": "Explore limitations and alternatives",
   "askQuestion": "Ask a question on GitHub Discussions",
   "archMore": "Explore the architecture",
-  "archIntro": "We publish the search data alongside the HTML for this site. The host serves the files and the reader’s browser runs the search.",
+  "archIntro": "See how static databases separate file delivery from query execution and compare them with a traditional API and database.",
+  "comparison": {
+    "title": "Where queries run",
+    "client": "App",
+    "runtimes": [
+      "Browser",
+      "Edge",
+      "Server"
+    ],
+    "execute": "Run",
+    "rows": [
+      [
+        "Traditional setup",
+        "Request",
+        "Results",
+        "API server + DB"
+      ],
+      [
+        "Static database",
+        "File request",
+        "File",
+        "File host"
+      ]
+    ]
+  },
+  "limitHeaders": ["Task", "Why it’s a poor fit", "Alternative"],
+  "archLimits": "Limitations",
   "archDetails": {
-    "Reliability": {
+    "Availability": {
       "id": "reliability",
-      "body": "Upload all files and indexes for a new version before switching the app to it. If the build fails, readers can still use the previous version. They can keep searching during a source database outage, though changes must wait for the next release."
+      "body": "Once you have the data you need, queries can continue even if the file host goes offline."
     },
     "Scalability": {
       "id": "scalability",
-      "body": "Readers can search for different words and still request the same index files. Give each version of an index a stable URL so a CDN can serve cached copies. Each browser does the work of matching its own query."
+      "body": "Multiple instances of the query engine can share the workload using the same data."
     },
     "Maintainability": {
       "id": "maintainability",
-      "body": "If the published table includes pickup times, switching from daily to hourly counts takes one query change. Renaming a column or changing its type can break existing queries, so keep the previous version available when the schema changes."
+      "body": "Embedding the query engine in the application removes the need to maintain a dedicated database server."
     },
     "Cost efficiency": {
       "id": "cost-efficiency",
-      "body": "This guide keeps the tables it loads for the first search in browser memory. Further searches on the same page reuse those tables without another download. If the first download is expensive, split the files by language or purpose so each visitor fetches less."
-    },
-    "Flexibility": {
-      "id": "flexibility",
-      "body": "Keep product names and descriptions in a public file and member prices in a separate, restricted file. The browser searches the public catalog. When a shopper asks for a price, a server checks their membership and returns only the applicable price."
-    },
-    "Interoperability": {
-      "id": "interoperability",
-      "body": "Preview a versioned Parquet file in the browser and pass the same URL to DuckDB for analysis. For timestamps and monetary amounts, check that both tools interpret time zones and decimal precision consistently."
+      "body": "When queries run on users’ devices, the publisher avoids server compute costs per query."
     },
     "Transactions": {
       "id": "transactions",
-      "body": "Two shoppers can both see the last item in stock. Serve the catalog from static files. At checkout, have the server decrement stock only if an item remains and record the order in the same transaction."
+      "body": "Reserve stock and record the order in one database transaction.",
+      "reason": "Two shoppers could order the last item at once."
     },
     "Real-time updates": {
       "id": "real-time-updates",
-      "body": "A timetable can ship with each schedule change, but a delay notice cannot wait for the next release. Keep the timetable on the device and fetch delays and cancellations from a live API. Match updates to trains by ID."
+      "body": "Fetch current delays from a live API.",
+      "reason": "A timetable can’t show delays that occur after publication."
     },
     "Dynamic, fine-grained access control": {
       "id": "access-control",
-      "body": "If sales reps can only see their own accounts, sending the full customer list gives each device a copy of other reps’ records. Check assignments on the server for each request and return only the rows the rep can currently access."
+      "body": "Check permissions on the server and return only authorized rows.",
+      "reason": "Users can read hidden rows in the downloaded file."
     },
     "Repeated full scans": {
       "id": "full-scans",
-      "body": "If every dashboard visit downloads the entire log history to count daily visits, every device repeats the same work. Publish daily totals at build time and load a single day’s logs only when someone investigates a spike."
+      "body": "Compute daily totals in advance and publish them.",
+      "reason": "Reading every log entry just to count daily visits is slow."
     },
     "Compute-intensive analysis": {
       "id": "compute-intensive-analysis",
-      "body": "Joining orders with line items can require more working memory than a phone has available. For a fixed report, join and aggregate the tables before publishing. For ad hoc analysis, run the query on a server that reads the same files and send only the results to the device."
+      "body": "Join the tables on an analytics server and return only the results.",
+      "reason": "Joining large tables can exhaust device memory."
     }
   },
-  "archFlow": "From publishing data to running queries",
-  "archSteps": ["Write the data to files in an open format that multiple tools can read.", "Serve the files over HTTP from a web server or object storage.", "An embedded query engine reads the files and runs searches or aggregations inside the application."],
-  "archPreview": "Queria’s table preview",
-  "archPreviewText": " shows how this works in a browser. The browser reads the first rows from a file saved when the table was published.",
-  "archSelection": "Choosing the three components",
-  "archChoices": ["Consider Parquet for tabular analysis or Lance for vector search. Iceberg and DuckLake organize multiple files into tables.", "The HTTP server that serves your HTML can also serve the data files. You can also store the files in object storage and deliver them through a CDN.", "DuckDB and DataFusion support SQL analytics. Consider LanceDB for vector search or Rangefind for combined keyword and semantic search."],
-  "archCompatibility": "Check that the engine can read your files and search indexes in the environment where the app will run.",
+  "archFlow": "Overview",
+  "archSteps": ["Share data across compatible tools.", "Serve files over HTTP.", "Execute queries."],
+  "archSelection": "Components",
+  "archChoices": [
+    [
+      "Tabular analytics",
+      "Vector search",
+      "Table formats"
+    ],
+    [
+      "Static site hosting",
+      "Object storage"
+    ],
+    [
+      "SQL analytics",
+      "Vector search",
+      "Hybrid search"
+    ]
+  ],
   "designTitle": "Site search design",
   "designQuestions": [["What data do we use?", "We use guide text, descriptions of tools and resources, and page headings."], ["How do we expect readers to search?", "We designed for readers who refine their search as they scan the results."], ["How do we organize the data?", "We store guides, tools and resources in separate Parquet tables for each language."], ["What runs the search?", "FDL.js reads the tables. JavaScript finds entries that contain the search term."], ["How do we deliver the files?", "The browser fetches the tables it needs over HTTP from the same host that serves the HTML."], ["Where does the search run?", "Search runs in the reader’s browser. Further searches on the same page reuse the tables in memory."]],
   "archFiles": "Files",
-  "language": "日本語",
-  "other": "ja",
   "path": "/ja/",
   "principles": "Benefits",
   "uses": "Use cases",
@@ -79,13 +112,15 @@
   "timeout": "Query timed out",
   "failed": "Could not load the guide",
   "retry": "Retry",
-  "why": "Why Static Databases?",
+  "why": "Operational benefits",
   "empty": "No matches",
   "pitch": "We wanted readers to search the guide, tools and resources together while keeping the site static. Publishing a static database alongside the pages lets us offer site search without running a search server.",
   "limits": "When a static database is a poor fit",
+  "faqMore": "View all questions",
+  "faqIntro": "Answers about using static databases with existing data, publishing updates and managing access.",
   "faq": "FAQ",
   "definition": "What is a static database?",
-  "searchNav": "About this site",
+  "searchNav": "About",
   "tagline": "Share a database without running a database server and query it in the environment of your choice.",
   "overview": "Query the same static database from a browser, CLI, edge runtime or serverless function.",
   "allTools": "Explore the Ecosystem",

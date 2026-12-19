@@ -1,0 +1,17 @@
+{
+  "id": "map-population",
+  "kind": "project",
+  "publisher": "blake-travers",
+  "url": "https://github.com/blake-travers/MapPopulation",
+  "technologies": [
+    "aws-lambda"
+  ],
+  "title": {
+    "ja": "MapPopulation で地図上の範囲を指定して人口を推計する",
+    "en": "Estimate population inside a polygon with MapPopulation"
+  },
+  "description": {
+    "ja": "地図上に多角形を描くと、AWS Lambda が人口分布を記録した GeoTIFF を読み込みます。境界にかかる区画は、範囲に含まれる面積の割合に応じて人口を計算します。",
+    "en": "Draw a polygon on the map. An AWS Lambda function reads population data from a GeoTIFF and weights each cell by the fraction of its area inside the polygon."
+  }
+}

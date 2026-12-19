@@ -284,9 +284,6 @@ article p {
     gap: 8px;
     font-size: 11px;
   }
-  nav a:first-child {
-    display: none;
-  }
   .brand {
     font-size: 17px;
     gap: 7px;
@@ -326,26 +323,6 @@ small {
   font-size: 14px;
 }
 
-@media (max-width: 370px) {
-  nav a:last-child {
-    display: none;
-  }
-}
-.language-label { display: none; }
-.language {
-  color: var(--purple);
-  border-left: 1px solid var(--line);
-  padding-left: 18px;
-}
-@media (max-width: 620px) {
-  nav a:not(.language) {
-    display: none;
-  }
-  .language {
-    display: block;
-    font-size: 13px;
-  }
-}
 [hidden] {
   display: none !important;
 }
@@ -595,8 +572,7 @@ article > p {
     justify-content: space-between;
     font-size: 12px;
   }
-  header nav a:not(.language),
-  header nav a.language {
+  header nav > a {
     display: block;
   }
 }
@@ -619,7 +595,7 @@ article > p {
     gap: 8px 12px;
   }
 }
-#what h3 {
+#what #architecture-title {
   margin: 24px 0 14px;
   color: var(--ink);
   font-size: 20px;
@@ -925,35 +901,13 @@ header.compact::before {
     z-index: 2;
   }
   .header-toggle[aria-expanded="true"] + nav { display: grid; }
-  header .header-toggle + nav a {
+  header .header-toggle + nav > a {
     display: block;
     width: 100%;
     min-height: 44px;
     padding: 10px 14px;
     border-left: 0;
     border-radius: 8px;
-  }
-  header .header-toggle + nav .language {
-    display: flex;
-    position: relative;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 12px;
-    font-size: 14px;
-  }
-  .header-toggle + nav .language::before {
-    content: '';
-    position: absolute;
-    inset: -7px 8px auto;
-    border-top: 1px solid var(--line);
-  }
-  .language-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
   }
   header nav a:is(:hover, :focus-visible) { background: var(--tint); }
 }

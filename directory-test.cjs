@@ -155,17 +155,28 @@ async function test(browser, lang) {
     const definition = await page.locator('main h1 + p').innerText()
     const intro = await page.locator('#site-data').evaluate(el => JSON.parse(el.textContent).intro)
     assert.equal(definition, intro.split('\n')[0])
-    assert.equal(await page.locator('main h1 + p + p + #architecture').count(), 1)
+    assert.equal(await page.locator('main h1 + p + #architecture').count(), 1)
     await layout()
     assert.deepEqual(await page.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
     assert.deepEqual(await page.locator('.stage > a').allTextContents(), ['Parquet', 'Amazon S3', 'DuckDB'])
-    assert.equal(await page.locator('main p a').getAttribute('href'), 'https://queria.io/' + (lang === 'en' ? 'en/' : '') + 'datasets/queria/worldbank/ppp/countries?tab=preview')
+    assert.equal(await page.locator('#architecture + section > .architecture-tools').count(), 1)
     assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
     assert.equal(await page.locator('#design').count(), 0)
+    const routesDiagram = page.locator('.comparison .route')
+    assert.equal(await routesDiagram.count(), 2)
+    assert.equal(await routesDiagram.first().locator('.node:last-child .query-badge').count(), 1)
+    const runtimes = routesDiagram.last().locator('.runtimes .line')
+    assert.equal(await runtimes.locator('.query-badge').count(), 3)
+    assert.deepEqual(await runtimes.locator('.label').allTextContents(),
+      lang === 'ja' ? ['ブラウザ', 'エッジ', 'サーバー'] : ['Browser', 'Edge', 'Server'])
+    assert.equal(await page.locator('#limits + table tbody tr').count(), 5)
+    const reasons = page.locator('.reasons p')
+    assert.equal(await reasons.count(), 4)
+    for (const reason of await reasons.all()) assert(await reason.isVisible())
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
-    for (const route of routes) {
+    for (const route of [...routes, 'faq/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
       const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
@@ -174,11 +185,15 @@ async function test(browser, lang) {
         if (route === path) assert.equal(await page.locator('h1').innerText(), labels[i])
       }
       assert.deepEqual(
-        await nav.locator('a:not(.language)').evaluateAll(links => links.map(link => link.href)),
+        await nav.locator(':scope > a').evaluateAll(links => links.map(link => link.href)),
         routes.slice(1).map(path => base + path),
       )
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
-      assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
+      if (route === 'faq/') {
+        assert.equal(await page.locator('footer a[href$="/faq/"]').count(), 1)
+      } else {
+        assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
+      }
       assert.equal(await nav.locator('.language').evaluate(link => link.href), origin + (lang === 'ja' ? '/' : '/ja/') + route)
       const canonical = 'https://staticdatabase.org' + new URL(base).pathname + route
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
@@ -220,7 +235,13 @@ async function test(browser, lang) {
       assert(await search.evaluate((el) => el === document.activeElement))
       await page.click('[aria-controls="site-menu"]')
       assert(await search.isHidden())
-      assert(await nav.locator('.language-label').isVisible())
+      const language = nav.locator('#language-picker')
+      assert(await language.isVisible())
+      assert(await nav.locator('.language').isHidden())
+      await language.click()
+      assert(await nav.locator('.language').isVisible())
+      await language.press('Escape')
+      assert(await nav.locator('#language-options').isHidden())
       for (const width of [474, 320, 800, 1080, 474]) {
         if (width !== page.viewportSize().width) {
           await page.keyboard.press('Escape')
@@ -230,7 +251,7 @@ async function test(browser, lang) {
         await nav.waitFor()
         assert(await nav.evaluate(menu => {
           const right = menu.getBoundingClientRect().right - 12
-          return [...menu.querySelectorAll('a')].every(link => {
+          return [...menu.querySelectorAll(':scope > a')].every(link => {
             const rect = link.getBoundingClientRect()
             return rect.height >= 44 && link.contains(document.elementFromPoint(right, rect.top + rect.height / 2))
           })
@@ -276,11 +297,17 @@ async function test(browser, lang) {
         lang === 'ja' ? 'コスト効率' : 'Cost efficiency',
       )
     }
+    await page.goto(base + '#feature-2')
+    await page.waitForURL(base + 'architecture/#definition')
+    assert.equal(await page.locator('p:target').innerText(), definition)
     await page.goto(base)
+    assert.equal(await page.locator('.features').count(), 0)
     assert.equal(await page.locator('.benefit h3 a, #limits h3 a').count(), 0)
-    for (const [section, id] of [['guide', 'benefits'], ['limits', 'limits']]) {
+    for (const [section, id, title] of [
+      ['guide', 'benefits', lang === 'ja' ? '運用上の利点' : 'Operational benefits'],
+      ['limits', 'limits', lang === 'ja' ? '向かないケース' : 'Limitations'],
+    ]) {
       const group = page.locator('#' + section)
-      const title = await group.locator('h2').innerText()
       const items = await group.locator('h3').allTextContents()
       await group.locator('a.catalog-link').click()
       await page.waitForURL(base + 'architecture/#' + id)
@@ -329,7 +356,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 10)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 12)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

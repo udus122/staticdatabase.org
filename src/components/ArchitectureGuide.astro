@@ -1,92 +1,116 @@
 ---
 import type { Site } from '../lib/site'
 import Architecture from './Architecture.astro'
+import QueryComparison from './QueryComparison.astro'
+import BenefitIcon from './BenefitIcon.astro'
 interface Props {
   site: Site
 }
 const { site } = Astro.props
 const { guide, ui, home, technologies } = site
 const examples = [
-  ['parquet', 'iceberg', 'lance', 'ducklake'],
+  [['parquet'], ['lance'], ['iceberg', 'ducklake']],
   [
-    {
-      name: 'GitHub Pages',
-      url: 'https://pages.github.com/',
-      logo: '/logos/github.svg',
-    },
-    {
-      name: 'Workers Static Assets',
-      url: 'https://developers.cloudflare.com/workers/static-assets/',
-      logo: '/logos/cloudflare-workers-icon.svg',
-    },
-    'amazon-s3',
-    'cloudflare-r2',
+    [
+      {
+        name: 'GitHub Pages',
+        url: 'https://pages.github.com/',
+        logo: '/logos/github.svg',
+      },
+      {
+        name: 'Workers Static Assets',
+        url: 'https://developers.cloudflare.com/workers/static-assets/',
+        logo: '/logos/cloudflare-workers-icon.svg',
+      },
+    ],
+    ['amazon-s3', 'cloudflare-r2'],
   ],
-  ['duckdb', 'datafusion', 'lancedb', 'rangefind'],
+  [['duckdb', 'datafusion'], ['lancedb'], ['rangefind']],
 ]
-const preview =
-  'https://queria.io' +
-  (site.lang === 'en' ? '/en/' : '/') +
-  'datasets/queria/worldbank/ppp/countries?tab=preview'
 ---
 
 <main class="detail">
   <h1>{guide.heading}</h1>
-  <p>{guide.intro[0]}</p>
-  <p>{ui.archIntro}</p>
+  <p id="definition">{guide.intro[0]}</p>
   <Architecture site={site} detailed />
-  <p><a href={preview}>{ui.archPreview}</a>{ui.archPreviewText}</p>
   <section>
     <h2>{ui.archSelection}</h2>
-    <p>{ui.archCompatibility}</p>
     <div class="architecture-tools">
       {
         guide.groups.map(({ title }, i) => (
-          <div>
+          <div id={i === 0 ? 'interoperability' : undefined}>
             <h3 lang="en" id={title.toLowerCase().replaceAll(' ', '-')}>
               {title}
             </h3>
-            <p>{ui.archChoices[i]}</p>
-            <ul>
-              {examples[i].map((id) => {
-                const tech =
-                  typeof id === 'string'
-                    ? technologies.find((t) => t.id === id)
-                    : id
-                if (!tech?.logo)
-                  throw Error('Missing architecture example: ' + id)
-                return (
-                  <li>
-                    <a href={tech.url}>
-                      <img src={tech.logo} alt="" />
-                      {tech.name}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+            {examples[i].map((group, j) => (
+              <div>
+                <h4>{ui.archChoices[i][j]}</h4>
+                <ul>
+                  {group.map((id) => {
+                    const tech =
+                      typeof id === 'string'
+                        ? technologies.find((t) => t.id === id)
+                        : id
+                    if (!tech?.logo)
+                      throw Error('Missing architecture example: ' + id)
+                    return (
+                      <li>
+                        <a href={tech.url}>
+                          <img src={tech.logo} alt="" />
+                          {tech.name}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         ))
       }
     </div>
     <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
   </section>
-  {
-    [
-      { id: 'benefits', heading: ui.why, items: site.benefits },
-      { id: 'limits', heading: ui.limits, items: site.limits },
-    ].map(({ id, heading, items }) => (
-      <section class="principles">
-        <h2 id={id}>{heading}</h2>
-        {items.map(({ title, detail }) => (
+  <section class="principles">
+    <h2 id="benefits">{ui.why}</h2>
+    <QueryComparison labels={ui.comparison} />
+    <div class="reasons">
+      {
+        site.benefits.map(({ title, detail }, index) => (
           <div id={detail.id}>
+            <BenefitIcon index={index} />
             <h3>{title}</h3>
             <p>{detail.body}</p>
           </div>
-        ))}
-      </section>
-    ))
-  }
+        ))
+      }
+    </div>
+  </section>
+  <section class="principles">
+    <h2 id="limits">{ui.archLimits}</h2>
+    <table aria-labelledby="limits">
+      <thead
+        ><tr>{ui.limitHeaders.map((label) => <th scope="col">{label}</th>)}</tr
+        ></thead
+      >
+      <tbody
+        >{
+          site.limits.map(({ title, detail }) => {
+            if (!('reason' in detail)) throw Error('Missing reason: ' + title)
+            return (
+              <tr id={detail.id}>
+                <th scope="row">
+                  <h3>{title}</h3>
+                </th>
+                <td>{detail.reason}</td>
+                <td>{detail.body}</td>
+              </tr>
+            )
+          })
+        }</tbody
+      >
+    </table>
+  </section>
 </main>
 <style>
   h1 {
@@ -103,31 +127,76 @@ const preview =
     line-height: 1.85;
     margin: 12px 0;
   }
-  p a {
-    color: var(--purple);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .principles > div {
+  .reasons {
     display: grid;
-    grid-template-columns: minmax(160px, 22%) 1fr;
-    gap: 8px 20px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    align-items: start;
   }
-  .principles > div:target {
-    border-color: var(--purple);
+  .reasons > div {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 4px 12px;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .reasons :global(svg) {
+    grid-row: span 2;
+    width: 34px;
+    stroke: var(--purple);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .reasons :global(.fill) {
+    fill: var(--highlight);
+  }
+  .reasons p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
   }
   .principles h3 {
-    line-height: 1.7;
+    color: var(--ink);
+    font-size: 16px;
   }
-  .principles p {
-    margin: 0;
-    font-size: 15px;
+  td,
+  th {
+    white-space: normal;
+    font: inherit;
+    line-height: 1.65;
+    padding: 14px;
+  }
+  th {
+    font-weight: 600;
+  }
+  tbody th {
+    background: none;
+    width: 29%;
+  }
+  td {
+    color: var(--muted);
+  }
+  td:first-of-type {
+    width: 34%;
+  }
+  tbody h3 {
+    text-wrap: balance;
+    font-size: 14px;
   }
   @media (max-width: 680px) {
-    .principles > div {
+    .reasons {
       grid-template-columns: 1fr;
+    }
+    td,
+    th {
+      padding: 10px 6px;
+      overflow-wrap: anywhere;
+    }
+    table,
+    tbody h3 {
+      font-size: 13px;
     }
   }
   .architecture-tools {
@@ -137,10 +206,6 @@ const preview =
     margin: 24px 0;
   }
   .architecture-tools > div {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 10px;
     border-top: 2px solid #bba6ff;
     padding-top: 16px;
   }
@@ -150,11 +215,15 @@ const preview =
     color: var(--purple);
     margin: 0;
   }
-  .architecture-tools p {
-    font-size: 14px;
-    margin: 0;
+  h4 {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0 2px;
   }
   ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -180,11 +249,6 @@ const preview =
   @media (max-width: 800px) {
     .architecture-tools {
       grid-template-columns: 1fr;
-    }
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 16px;
     }
   }
 </style>

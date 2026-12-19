@@ -56,13 +56,31 @@ async function test(browser, lang) {
     assert(await options.isVisible())
     await page.locator('h1').click()
     assert(await options.isHidden())
+    const picker = page.locator('#language-picker')
+    const languages = page.locator('#language-options')
+    assert(await languages.isHidden())
+    assert.equal(await picker.innerText(), '')
+    await picker.press('ArrowDown')
+    assert(await page.locator('.language').evaluate(a => a === document.activeElement))
+    assert.equal(await languages.locator('[aria-current]').getAttribute('lang'), lang)
+    assert.deepEqual(await languages.locator(':scope > *').allInnerTexts(), ['English', '日本語'])
+    await page.keyboard.press('Escape')
+    assert(await languages.isHidden())
+    await picker.click()
+    await theme.click()
+    assert(await languages.isHidden())
+    await picker.click()
+    assert(await options.isHidden())
+    await page.locator('h1').click()
+    assert(await languages.isHidden())
     await page.setViewportSize({ width: 1013, height: 1100 })
     const config = JSON.parse(await page.locator('#site-data').textContent())
-    assert.equal(config.headings.length, await page.locator('article h3').count())
+    const homeHeadings = config.headings.filter(([, path]) => path.startsWith('#'))
+    assert.equal(homeHeadings.length, await page.locator('article h3:not(#faq h3)').count())
     assert.deepEqual(
-      await page.evaluate((headings) => headings.map(([, id]) =>
-        document.getElementById(id)?.textContent.trim()), config.headings),
-      config.headings.map(([title]) => title),
+      await page.evaluate((headings) => headings.map(([, path]) =>
+        document.querySelector(path)?.textContent.trim()), homeHeadings),
+      homeHeadings.map(([title]) => title),
     )
     const query = page.locator('#demo-query')
     const results = page.locator('#demo .hits a')
@@ -88,10 +106,13 @@ async function test(browser, lang) {
     )
     assert.match(
       await page.locator('#architecture .stage:first-child > div').textContent(),
-      ja ? /共通の形式でデータを保存する/ : /Store data in an open format/,
+      ja ? /異なるツールでデータを共有する/ : /Share data across tools/,
     )
     assert.equal(await page.locator('#architecture + .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'architecture/')
     assert.equal(await page.locator('#what > p').count(), 1)
+    assert.equal(await page.locator('#what > p + #architecture').count(), 1)
+    for (let i = 1; i <= 37; i++) if (i !== 5 && (i < 13 || i > 32)) assert.equal(await page.locator('#section-' + i).count(), 1)
+    assert.equal(await page.locator('#uses h3').first().getAttribute('id'), 'section-7')
     const marks = page.locator('#architecture .stage a[href^="https://"] img')
     assert.equal(await marks.count(), 3)
     assert(
@@ -108,8 +129,8 @@ async function test(browser, lang) {
     assert.match(
       await page.locator('#what > p').innerText(),
       ja
-        ? /データや検索インデックスを静的ファイルとして公開し、組み込み型クエリエンジンから直接利用する/s
-        : /data and optional search indexes as static files that embedded query engines read directly/s,
+        ? /データや検索インデックスを静的ファイルとして公開します。\n利用者はアプリに組み込まれたクエリエンジンで、検索条件や集計方法を自由に指定できます。/s
+        : /data and optional search indexes as static files\. With the query engine built into the application, users can choose how to filter and aggregate the data/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
     assert.deepEqual(await page.locator('.hero .overview text').allTextContents(),
@@ -196,9 +217,9 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#demo').count(), 0)
     assert.equal(await page.locator('#uses > .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'resources/')
     const cases = page.locator('#uses .cases > div')
-    assert.equal(await cases.count(), 4)
-    assert.equal(await cases.locator('a[href*="resources/#"]').count(), 4)
-    assert.equal(await cases.locator('svg + h3 + p').count(), 4)
+    assert.equal(await cases.count(), 6)
+    assert.equal(await cases.locator('a[href*="resources/#"]').count(), 6)
+    assert.equal(await cases.locator('svg + h3 + p').count(), 6)
     assert.deepEqual(
       await cases.locator('h3').allTextContents(),
       ja
@@ -207,12 +228,16 @@ async function test(browser, lang) {
             'カタログの絞り込み',
             '乗車記録の集計',
             '地図上の店舗表示',
+            '歩道の経路探索',
+            '商圏の人口推計',
           ]
         : [
             'Full-text search for documentation',
             'Catalog filters',
             'Analyzing historical data',
             'Store locations on a map',
+            'Walking routes',
+            'Estimating population in a trade area',
           ],
     )
     assert.equal(
@@ -230,13 +255,15 @@ async function test(browser, lang) {
       'https://github.com/udus122/staticdatabase.org')
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
-    await query.fill('CDN')
+    await query.fill(ja ? '拡張性' : 'Scalability')
     await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
-    const section = results.filter({ hasText: ja ? '拡張性' : 'Scalability' }).first()
+    const section = results.filter({
+      has: page.locator('strong', { hasText: ja ? /^拡張性$/ : /^Scalability$/ }),
+    })
     await section.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')
-    assert.equal(await page.locator('article h3').count(), 28)
+    assert.equal(await page.locator('article h3').count(), 18)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
     assert(
@@ -246,20 +273,25 @@ async function test(browser, lang) {
           : 'Dynamic, fine-grained access control',
       ),
     )
-    assert.equal(await page.locator('#limits + #faq details').count(), 13)
+    assert.equal(await page.locator('#limits + #faq details').count(), 3)
+    const preview = await page.locator('#faq h3').allTextContents()
+    await page.locator('#faq > .catalog-link').click()
+    await page.waitForURL(url + 'faq/')
+    assert.equal(await page.locator('#faq section').count(), 3)
+    const questions = config.headings.filter(([, path]) => path.startsWith('faq/'))
+    assert.equal(questions.length, 8)
+    assert.deepEqual(await page.locator('#faq h3').allTextContents(), questions.map(([title]) => title))
+    assert.deepEqual(preview, questions.slice(0, 3).map(([title]) => title))
     const ask = page.locator('#faq > .catalog-link:last-child')
     assert.equal(await ask.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/q-a')
     assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions'))
-    assert.equal(await page.locator('#faq summary').filter({ hasText: /SQLite/ }).count(), 1)
-    assert.match(
-      await page.locator('#faq summary').first().innerText(),
-      ja ? /どんな構成なら/ : /What makes a database static/,
-    )
-    assert.match(
-      await page.locator('#faq details').nth(1).textContent(),
-      /Parquet.*HTML.*DuckDB-Wasm/,
-    )
-    assert.equal(await page.locator('.benefits h3').count(), 6)
+    await page.locator('#faq summary').filter({ hasText: /SQLite/ }).click()
+    assert.equal(await page.locator('#faq details[open]').count(), 1)
+    await page.goto(url + '#section-18')
+    await page.waitForURL(url + 'faq/#question-8')
+    await page.locator('details[open] h3:target').waitFor()
+    await page.goto(url)
+    assert.equal(await page.locator('.benefits h3').count(), 4)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
     assert(requests.some(([p, s]) => p.endsWith('.parquet') && s === 206))
     assert(
@@ -278,6 +310,7 @@ async function test(browser, lang) {
     await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
     await page.keyboard.press('Escape')
     await query.fill('Python')
+    await page.locator('#demo .hits a[href$="faq/#question-5"]').waitFor()
     await page.locator('#demo .hits mark').first().waitFor()
     assert.match(await status.innerText(), ja ? /^\d+ 件$/ : /^\d+ results?$/)
     await query.fill('SQL')
@@ -303,7 +336,14 @@ async function test(browser, lang) {
         lang + ' ' + width,
       )
     }
-    await page.click('.language')
+    // Leave the search field and let the sticky header expand after resizing.
+    await page.locator('main h1').click()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => scrollY === 0 && document.querySelector('header').offsetHeight === 76)
+    await picker.click()
+    await languages.waitFor()
+    await languages.locator('.language').click()
+    await page.waitForURL(new URL(ja ? '/fdl/' : '/ja/fdl/', url).href)
     await query.waitFor()
     assert.equal(
       await page.locator('html').getAttribute('lang'),

@@ -1,37 +1,28 @@
-A static database is an architecture for publishing data and optional search indexes as static files that embedded query engines read directly.\
-Separating data delivery from query execution simplifies database operations and gives users more freedom to choose how they query the data.
+A static database publishes data and optional search indexes as static files. With the query engine built into the application, users can choose how to filter and aggregate the data.
 
 ### Static database architecture
 
-- **Open Data Formats** Store data in an open format.
+- **Open Data Formats** Share data across tools.
 - **Static File Hosting** Serve files over HTTP.
-- **Embedded Query Engines** Run queries inside the app.
+- **Embedded Query Engines** Execute queries
 
-## Why Static Databases?
+## Operational benefits
 
-### Reliability
+### Availability
 
-Readers can keep querying published files during maintenance on the source database, as long as the files remain available.
+Once you have the data you need locally, you can keep running queries even if the file host goes offline.
 
 ### Scalability
 
-Each visitor’s browser runs its own searches. A CDN can cache the same files for many visitors, reducing traffic to the origin during a spike.
+When each user’s device runs its own queries, the workload stays distributed as usage grows. A CDN can help distribute the files.
 
 ### Maintainability
 
-Readers can answer new questions with Python or SQL. If the columns they need are already there, you can skip building another API endpoint.
+An engine inside the app runs queries. That leaves you with no dedicated database server to monitor or patch.
 
 ### Cost efficiency
 
-When the browser runs the search, you pay no server compute costs per query. Delivery costs depend mainly on how often files are fetched and how much data is transferred.
-
-### Flexibility
-
-Choose where each task runs. A browser can search a public catalog, while a serverless function checks membership before returning special prices.
-
-### Interoperability
-
-Preview a Parquet file in your browser, then use DuckDB to aggregate the same data locally. No file conversion is needed.
+Running queries on users’ devices saves the cost of keeping a compute server running. Storage and data transfer can still incur charges.
 
 ## Use cases
 
@@ -59,59 +50,57 @@ Group store locations into map tiles. The browser can fetch just the tiles in vi
 
 [Display a map with PMTiles and MapLibre](/resources/#pmtiles-map)
 
+### Walking routes
+
+Publish a file describing how sidewalks connect and how steep they are. A browser can compare the shortest route with one that avoids steep slopes without asking a server to recalculate each route.
+
+[Compare routes with OpenSidewalkMap](/resources/#opensidewalkmap)
+
+### Estimating population in a trade area
+
+Publish population counts on a grid. When comparing potential store locations, you can redraw the trade area around each one and reuse the same grid to estimate how many people live inside.
+
+[Draw an area with MapPopulation](/resources/#map-population)
+
 ## FAQ
 
-### What makes a database static?
+### Getting started
 
-The host serves static files. An embedded query engine in the application reads those files directly to search and aggregate the data. You can add search indexes as needed.
+#### Does sharing a file make it a static database?
 
-### What do I need to build a static database?
+It depends on how you use it. Offering trip records for download is file distribution. If an app queries those records to count trips by hour whenever you select a station on a map, the file serves as a database.
 
-One way to start is to export a table as a single Parquet file, host it alongside your HTML, and query it in the browser with DuckDB-Wasm. No specific product is required.
+#### Can the data in a static database change?
 
-### How is this different from sharing files?
+Yes. When prices change, for example, publish a new catalog file and point the app to it. An open page shows the new prices once it fetches that version.
 
-You can now query a collection of files as one table directly from a browser. For example, Iceberg or DuckLake can track monthly files as one table. A compatible engine can then read just the files for the requested months from object storage. DuckDB-Wasm lets you aggregate and join the data in the browser.
+#### Do I have to download the entire dataset every time?
 
-### Can the data change?
+You can fetch a small list once and reuse it. For a large Parquet table, a reader can fetch just the columns you need if both the reader and the host support HTTP range requests.
 
-Yes. Publish a new set of files when the data changes. Each set stays fixed, but readers can ask new questions at any time.
+### Using existing data
 
-### Can I share a database privately?
+#### Can I distribute an existing SQLite file?
 
-Yes. Require sign-in and check permissions before serving the files. Anyone who receives a file can read every row in it. If teams need access to different rows, publish separate files for each team.
+An app with SQLite embedded can open the file and run SQL queries. For public releases, export only the tables and columns you intend to share into a fresh file. The original file may still contain deleted data.
 
-### Who runs the query if there’s no database server?
+#### Do I need to migrate my existing database?
 
-The application reading the data runs the query. In a browser, that means the reader’s device. For an API, it’s the environment hosting the API. The file host serves the requested files or byte ranges.
+You can keep it. For example, publish a product catalog as Parquet alongside your HTML. Shoppers can filter it in their browser with DuckDB-Wasm, and you can analyze the same table with Python. Your existing database still reserves stock at checkout.
 
-### Do I have to download the entire dataset every time?
+### Updates and access
 
-It depends on the query and how the files are organized. For example, a Parquet reader can fetch just the byte ranges it needs for selected columns if both the reader and host support HTTP range requests. Searching every column may require reading the whole file.
+#### How do I keep the data and search index in sync?
 
-### Can I combine full-text and vector search?
+Give each version its own URLs. Switch to the new version once both files are available. Keep each search on one version until the results appear so that cached files from an earlier release stay separate.
 
-Yes. Build a full-text index and a vector index for the same data version and publish them alongside the files. With compatible engines, you can merge the two result lists by document ID and rerank them. This gives you hybrid search that accounts for both keywords and meaning.
+#### Can I restrict which rows each member sees?
 
-### Can I allow search while limiting bulk downloads?
+Anyone who receives a file can read every row, including rows hidden in the interface. If access varies by member, check permissions on the server and return only the rows each member may see.
 
-Readers can save any files their browser receives, including search indexes. To limit bulk access, keep the data and indexes private and run searches on a server that checks permissions. Limit the fields and rows returned and the number of requests each user can make.
+#### Does withdrawing data remove earlier copies?
 
-### How can I handle spikes in search traffic?
-
-Serverless functions that read the same version of the files can handle requests in parallel without synchronizing data with one another. Loading indexes into a new instance takes time, so fetch only the parts you need and cache the ones you use often.
-
-### Which costs grow with traffic?
-
-For browser-based search, the main delivery costs depend on file requests and bytes transferred. If the browser can reuse the data it already has, repeated searches require no additional data transfer.
-
-### Can I reproduce a result after the data changes?
-
-Keep each published snapshot and record the version and query used for the calculation. You can then rerun the query against the same data. If the query spans multiple tables, record the version of each one.
-
-### Can I distribute a SQLite database file as is?
-
-Yes. You can distribute the public tables and indexes in a single SQLite file and query it directly with SQLite embedded in your app.
+Removing data from a new release leaves older versions accessible at their original URLs. Stop serving those versions and clear caches you control. Copies that users have saved are beyond your control.
 
 ## When a static database is a poor fit
 

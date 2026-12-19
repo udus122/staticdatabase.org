@@ -78,8 +78,8 @@ async function test(browser, lang) {
       const invite = page.locator(route === 'resources' ? '.contribute' : '.lead')
       const contribution = invite.locator('a[href$="/CONTRIBUTING.md"]')
       assert.equal(await contribution.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md')
-      assert.equal(await contribution.innerText(), copy.instructions[route])
-      assert.ok((await invite.innerText()).includes(copy.invite[route]))
+      assert.equal(await contribution.innerText(), copy.instructions)
+      assert.ok((await invite.innerText()).includes(copy.invite))
       if (route === 'ecosystem') {
         const labels = require('./directory.en.json')
         const groups = page.locator('#cards section')

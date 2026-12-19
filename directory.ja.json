@@ -3,14 +3,8 @@
   "resources": "リソース",
   "ecosystemLead": "データの公開から検索・分析まで、静的データベースに使える技術と関連資料を探せます。",
   "resourcesLead": "静的データベースの仕組みや使い方を学べる資料と実例を集めました。",
-  "invite": {
-    "ecosystem": "技術の追加は GitHub のプルリクエストで受け付けています。",
-    "resources": "リソースの追加は GitHub のプルリクエストで受け付けています。"
-  },
-  "instructions": {
-    "ecosystem": "技術の追加方法",
-    "resources": "リソースの追加方法"
-  },
+  "invite": "この一覧への追加・修正を歓迎しています。",
+  "instructions": "コントリビューションガイド",
   "shareProject": "GitHub Discussions で共有する",
   "findTool": "技術名や説明で検索",
   "findStory": "タイトル・技術名・掲載元で検索",

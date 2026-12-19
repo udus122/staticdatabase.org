@@ -155,7 +155,7 @@ async function test(browser, lang) {
     const definition = await page.locator('main h1 + p').innerText()
     const intro = await page.locator('#site-data').evaluate(el => JSON.parse(el.textContent).intro)
     assert.equal(definition, intro.split('\n')[0])
-    assert.equal(await page.locator('main h1 + p + .features + #architecture').count(), 1)
+    assert.equal(await page.locator('main h1 + p + #architecture').count(), 1)
     await layout()
     assert.deepEqual(await page.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
     assert.deepEqual(await page.locator('.stage > a').allTextContents(), ['Parquet', 'Amazon S3', 'DuckDB'])
@@ -174,8 +174,6 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#limits + table tbody tr').count(), 5)
     const reasons = page.locator('.reasons p')
     assert.equal(await reasons.count(), 4)
-    const featureNames = await page.locator('.features h3').allTextContents()
-    assert.equal(featureNames.length, 3)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
     for (const route of [...routes, 'faq/']) {
@@ -294,8 +292,8 @@ async function test(browser, lang) {
       )
     }
     await page.goto(base + '#feature-2')
-    await page.waitForURL(base + 'architecture/#feature-2')
-    assert.equal(await page.locator('h3:target').textContent(), featureNames[1])
+    await page.waitForURL(base + 'architecture/#definition')
+    assert.equal(await page.locator('p:target').innerText(), definition)
     await page.goto(base)
     assert.equal(await page.locator('.features').count(), 0)
     assert.equal(await page.locator('.benefit h3 a, #limits h3 a').count(), 0)

@@ -1,6 +1,5 @@
 ---
 import type { Site } from '../lib/site'
-import Features from './Features.astro'
 import Architecture from './Architecture.astro'
 import QueryComparison from './QueryComparison.astro'
 import BenefitIcon from './BenefitIcon.astro'
@@ -32,8 +31,7 @@ const examples = [
 
 <main class="detail">
   <h1>{guide.heading}</h1>
-  <p>{guide.intro[0]}</p>
-  <Features {site} />
+  <p id="definition">{guide.intro[0]}</p>
   <Architecture site={site} detailed />
   <section>
     <h2>{ui.archSelection}</h2>

@@ -34,7 +34,6 @@
     ]
   },
   "limitHeaders": ["Task", "Why it’s a poor fit", "Alternative"],
-  "features": "Three key features",
   "archLimits": "Limitations",
   "archDetails": {
     "Availability": {

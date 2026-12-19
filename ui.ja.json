@@ -34,7 +34,6 @@
     ]
   },
   "limitHeaders": ["処理", "向かない理由", "代替案"],
-  "features": "3つの特徴",
   "archLimits": "向かないケース",
   "archDetails": {
     "可用性": {

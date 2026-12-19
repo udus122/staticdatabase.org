@@ -1,24 +1,10 @@
-A static database publishes data and optional search indexes as static files. A query engine embedded in the application uses that data to run queries.
+A static database publishes data and optional search indexes as static files. With the query engine built into the application, users can choose how to filter and aggregate the data.
 
 ### Static database architecture
 
 - **Open Data Formats** Share data across tools.
 - **Static File Hosting** Serve files over HTTP.
 - **Embedded Query Engines** Execute queries
-
-## Three key features
-
-### What gets shared?
-
-Publishers share the data behind the results as files. Anyone who receives a copy can keep that version.
-
-### Where do queries run?
-
-You can query the same files on your own device or on a server.
-
-### Who defines the query?
-
-You choose which fields to use, which records to include, and how to group them.
 
 ## Operational benefits
 

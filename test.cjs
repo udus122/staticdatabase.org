@@ -112,8 +112,8 @@ async function test(browser, lang) {
     assert.match(
       await page.locator('#what > p').innerText(),
       ja
-        ? /データや検索インデックスを静的ファイルとして公開します。\nアプリに組み込んだクエリエンジンが/s
-        : /data and optional search indexes as static files\. A query engine embedded in the application/s,
+        ? /データや検索インデックスを静的ファイルとして公開します。\n利用者はアプリに組み込まれたクエリエンジンで、検索条件や集計方法を自由に指定できます。/s
+        : /data and optional search indexes as static files\. With the query engine built into the application, users can choose how to filter and aggregate the data/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
     assert.deepEqual(await page.locator('.hero .overview text').allTextContents(),

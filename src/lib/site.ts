@@ -20,7 +20,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
   let heading = '',
     category = '',
     limitsIntro = ''
-  // Keep existing numbered links when features move out of the benefits list.
+  // Preserve existing numbered links to use cases and limitations.
   let sectionNumber = 0
   let questionNumber = 0
   let topic = ''
@@ -48,9 +48,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
           anchor:
             category === ui.faq
               ? `question-${++questionNumber}`
-              : category === ui.features
-                ? `feature-${sections.length + 1}`
-                : `section-${++sectionNumber}`,
+              : `section-${++sectionNumber}`,
         }
         sections.push(current)
       } else if (node.depth === 3) heading = title
@@ -86,7 +84,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
       }
     }
   }
-  for (const name of [ui.features, ui.principles, ui.uses, ui.faq, ui.limits]) {
+  for (const name of [ui.principles, ui.uses, ui.faq, ui.limits]) {
     if (!sections.some((s) => s.category === name))
       throw Error(`Missing guide category: ${name}`)
   }
@@ -119,7 +117,6 @@ export async function loadSite(lang: 'en' | 'ja') {
           throw Error(`Missing architecture detail for ${section.title}`)
         return { ...section, detail }
       })
-  const features = guide.sections.filter((s) => s.category === ui.features)
   const benefits = withDetails(ui.principles)
   const limits = withDetails(ui.limits)
   const catalog = await loadCatalog(lang)
@@ -169,12 +166,10 @@ export async function loadSite(lang: 'en' | 'ja') {
         ...ui.archSteps,
         ui.archFlow,
         ui.archSelection,
-        ui.features,
         ui.why,
         ui.archLimits,
         ...guide.groups.map((g) => g.title),
         ...ui.archChoices.flat(),
-        ...features.map(({ title, body }) => `${title} ${body}`),
         ...[...benefits, ...limits].map(({ title, detail }) =>
           [title, 'reason' in detail ? detail.reason : '', detail.body].join(
             ' ',
@@ -202,11 +197,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     failed: ui.failed,
     headings: guide.sections.map((s) => [
       s.title,
-      s.category === ui.features
-        ? `architecture/#${s.anchor}`
-        : s.category === ui.faq
-          ? `faq/#${s.anchor}`
-          : `#${s.anchor}`,
+      s.category === ui.faq ? `faq/#${s.anchor}` : `#${s.anchor}`,
     ]),
     definition: ui.definition,
     intro: guide.intro.join('\n'),
@@ -219,7 +210,6 @@ export async function loadSite(lang: 'en' | 'ja') {
     design,
     searchData,
     guide,
-    features,
     benefits,
     limits,
     technologies: catalog.technologies,

@@ -18,9 +18,11 @@ async function test(browser, lang) {
   })
   const guide = '**/sections/*.parquet'
   await page.route(guide, (route) => route.abort())
-  const failed = await page
+  const { failed, headings } = await page
     .locator('#site-data')
-    .evaluate((el) => JSON.parse(el.textContent).failed)
+    .evaluate((el) => JSON.parse(el.textContent))
+  // Guide sections include both homepage anchors and answers on the FAQ page.
+  const sectionPaths = new Set(headings.map(([, path]) => path))
   await page.fill('#site-query', 'Parquet')
   await page
     .locator('#site-results [role=status]')
@@ -48,9 +50,10 @@ async function test(browser, lang) {
     const path = href.slice(home.length)
     if (path.startsWith('resources/?q=')) return 'resources'
     if (path.startsWith('ecosystem/?tech=')) return 'technologies'
-    if (path.startsWith('#') && path !== '#what') return 'sections'
+    if (sectionPaths.has(path)) return 'sections'
     return 'pages'
   })
+  assert(results.some((href) => href.startsWith(home + 'faq/#question-')))
   assert.deepEqual(
     groups.filter((g, i) => g !== groups[i - 1]),
     ['pages', 'sections', 'technologies', 'resources'],

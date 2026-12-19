@@ -1,0 +1,36 @@
+{
+  "name": "@sdb/kit",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./build": {
+      "types": "./build.d.ts",
+      "import": "./build.js"
+    },
+    "./fdl": {
+      "types": "./fdl.d.ts",
+      "import": "./fdl.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "snapshot.js",
+    "check.js",
+    "search.js",
+    "open.js",
+    "build.js",
+    "build.d.ts",
+    "fdl.js",
+    "fdl.d.ts",
+    "write_fdl.py"
+  ],
+  "scripts": {
+    "test": "node --test *.test.js"
+  }
+}

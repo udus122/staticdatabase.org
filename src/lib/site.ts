@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content'
-import { execFileSync } from 'node:child_process'
+import { writeFdl } from '@sdb/kit/fdl'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { toString as nodeText } from 'mdast-util-to-string'
 import en from '../../ui.en.json'
@@ -132,12 +132,15 @@ export async function loadSite(lang: 'en' | 'ja') {
     category,
     body,
   }))
-  const id: string = JSON.parse(
-    execFileSync('.venv/bin/python', ['build_data.py', lang], {
-      input: JSON.stringify({ sections, ...catalog }),
-      encoding: 'utf8',
-      stdio: ['pipe', 'pipe', 'inherit'],
-    }),
+  const { id } = writeFdl(
+    { sections, ...catalog },
+    {
+      root: `static/data/${lang}`,
+      python: '.venv/bin/python',
+      author: 'staticdatabase',
+      message: `Guide ${lang}`,
+      exports: ['sqlite', 'parquet'],
+    },
   )
   const aspects = [
     'Source',

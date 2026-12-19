@@ -1,3 +1,4 @@
+import { matchRows } from '@sdb/kit'
 import { config, tables } from './database.js'
 
 const header = document.querySelector('body > header')
@@ -19,33 +20,37 @@ const headings = new Map(config.headings)
 const lang = document.documentElement.lang
 
 async function searchSite(term) {
-  const rows = await tables('main.sections', 'main.technologies', 'main.showcases')
-  const key = term.toLowerCase()
-  const includes = (...fields) => fields.join('\n').toLowerCase().includes(key)
+  const rows = await tables(
+    'main.sections',
+    'main.technologies',
+    'main.showcases',
+  )
   const pages = [
     config.architecture,
     { title: config.definition, body: config.intro, url: '#what' },
     { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
   ]
   return [
-    ...pages.filter((p) => (p.title + ' ' + p.body).toLowerCase().includes(key)),
-    ...rows['main.sections'].filter((r) => includes(r.title, r.body)),
-    ...rows['main.technologies']
-      .filter((t) => includes(t.name, t.description))
-      .map((t) => ({
-        title: t.name,
-        body: t.description,
-        source: 'ecosystem',
-        url: 'ecosystem/?tech=' + t.id,
-      })),
-    ...rows['main.showcases']
-      .filter((s) => includes(s.title, s.publisher, s.description))
-      .map((s) => ({
-        title: s.title,
-        body: s.description,
-        source: 'resources',
-        url: 'resources/?q=' + encodeURIComponent(s.title),
-      })),
+    ...matchRows(pages, term, (p) => p.title + ' ' + p.body),
+    ...matchRows(rows['main.sections'], term, (r) =>
+      [r.title, r.body].join('\n'),
+    ),
+    ...matchRows(rows['main.technologies'], term, (t) =>
+      [t.name, t.description].join('\n'),
+    ).map((t) => ({
+      title: t.name,
+      body: t.description,
+      source: 'ecosystem',
+      url: 'ecosystem/?tech=' + t.id,
+    })),
+    ...matchRows(rows['main.showcases'], term, (s) =>
+      [s.title, s.publisher, s.description].join('\n'),
+    ).map((s) => ({
+      title: s.title,
+      body: s.description,
+      source: 'resources',
+      url: 'resources/?q=' + encodeURIComponent(s.title),
+    })),
   ]
 }
 
@@ -78,7 +83,8 @@ function mountSearch(container, inline) {
       const title = document.createElement('strong')
       title.textContent = row.title
       const source = document.createElement('span')
-      source.textContent = config.sources[row.source] || row.category || 'Static Database'
+      source.textContent =
+        config.sources[row.source] || row.category || 'Static Database'
       const snippet = document.createElement('div')
       const index = row.body.toLowerCase().indexOf(key)
       const start = Math.max(0, index - (lang === 'ja' ? 16 : 32))

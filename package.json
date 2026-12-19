@@ -4,14 +4,16 @@
   "scripts": {
     "dev": "astro dev",
     "deploy": "pnpm dlx wrangler@4.176.0 deploy",
-    "build": "astro build && node verify.mjs",
+    "build": "astro build && node verify.mjs && pnpm verify:catalog",
+    "verify:catalog": "node verify-catalog.mjs",
     "start": "pnpm build && pnpm preview",
     "check": "astro check && biome check src/lib src/content.config.ts src/pages/*.ts astro.config.ts && prettier --check \"src/**/*.astro\"",
-    "test": "node test.cjs && node directory-test.cjs",
+    "test": "node test.cjs && node directory-test.cjs && node search-test.cjs",
     "preview": "astro preview --host 127.0.0.1 --port ${PORT:-8788}",
     "format": "biome check --write src/lib src/content.config.ts src/pages/*.ts astro.config.ts && prettier --write \"src/**/*.astro\""
   },
   "dependencies": {
+    "@sdb/kit": "file:vendor/sdb-kit",
     "@queria-io/fdl": "git+https://github.com/queria-io/fdl-js.git#9eee2a756bafbc97d91ad8c0b41fe259ad777d22"
   },
   "devDependencies": {

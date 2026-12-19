@@ -1,5 +1,6 @@
 ---
 import type { Site } from '../lib/site'
+import Features from './Features.astro'
 import Overview from './Overview.astro'
 import Architecture from './Architecture.astro'
 import BenefitIcon from './BenefitIcon.astro'
@@ -44,6 +45,7 @@ const sections = (category: string) =>
         ))
       }
     </p>
+    <Features {site} />
     <Architecture {site} />
     <a class="catalog-link" href={home + 'architecture/'}>{ui.archMore} →</a>
   </section>

@@ -155,7 +155,7 @@ async function test(browser, lang) {
     const definition = await page.locator('main h1 + p').innerText()
     const intro = await page.locator('#site-data').evaluate(el => JSON.parse(el.textContent).intro)
     assert.equal(definition, intro.split('\n')[0])
-    assert.equal(await page.locator('main h1 + p + #architecture').count(), 1)
+    assert.equal(await page.locator('main h1 + p + .features + #architecture').count(), 1)
     await layout()
     assert.deepEqual(await page.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
     assert.deepEqual(await page.locator('.stage > a').allTextContents(), ['Parquet', 'Amazon S3', 'DuckDB'])
@@ -166,14 +166,16 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#design').count(), 0)
     const routesDiagram = page.locator('.comparison .route')
     assert.equal(await routesDiagram.count(), 2)
-    assert.equal(await routesDiagram.first().locator('.node:last-child .search-badge').count(), 1)
+    assert.equal(await routesDiagram.first().locator('.node:last-child .query-badge').count(), 1)
     const runtimes = routesDiagram.last().locator('.runtimes .line')
-    assert.equal(await runtimes.locator('.search-badge').count(), 3)
+    assert.equal(await runtimes.locator('.query-badge').count(), 3)
     assert.deepEqual(await runtimes.locator('.label').allTextContents(),
-      lang === 'ja' ? ['ブラウザ', 'エッジ', 'サーバーレス関数'] : ['Browser', 'Edge', 'Serverless function'])
+      lang === 'ja' ? ['ブラウザ', 'エッジ', 'サーバー'] : ['Browser', 'Edge', 'Server'])
     assert.equal(await page.locator('#limits + table tbody tr').count(), 5)
     const reasons = page.locator('.reasons p')
-    assert.equal(await reasons.count(), 6)
+    assert.equal(await reasons.count(), 4)
+    const featureNames = await page.locator('.features h3').allTextContents()
+    assert.equal(featureNames.length, 3)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
     for (const route of routes) {
@@ -288,10 +290,13 @@ async function test(browser, lang) {
       )
     }
     await page.goto(base)
+    assert.deepEqual(await page.locator('.features h3').allTextContents(), featureNames)
     assert.equal(await page.locator('.benefit h3 a, #limits h3 a').count(), 0)
-    for (const [section, id] of [['guide', 'benefits'], ['limits', 'limits']]) {
+    for (const [section, id, title] of [
+      ['guide', 'benefits', lang === 'ja' ? '運用上の利点' : 'Operational benefits'],
+      ['limits', 'limits', lang === 'ja' ? '向かないケース' : 'Limitations'],
+    ]) {
       const group = page.locator('#' + section)
-      const title = await group.locator('h2').innerText()
       const items = await group.locator('h3').allTextContents()
       await group.locator('a.catalog-link').click()
       await page.waitForURL(base + 'architecture/#' + id)

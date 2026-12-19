@@ -1,5 +1,6 @@
 ---
 import type { Site } from '../lib/site'
+import Features from './Features.astro'
 import Architecture from './Architecture.astro'
 import QueryComparison from './QueryComparison.astro'
 import BenefitIcon from './BenefitIcon.astro'
@@ -32,13 +33,14 @@ const examples = [
 <main class="detail">
   <h1>{guide.heading}</h1>
   <p>{guide.intro[0]}</p>
+  <Features {site} detailed />
   <Architecture site={site} detailed />
   <section>
     <h2>{ui.archSelection}</h2>
     <div class="architecture-tools">
       {
         guide.groups.map(({ title }, i) => (
-          <div>
+          <div id={i === 0 ? 'interoperability' : undefined}>
             <h3 lang="en" id={title.toLowerCase().replaceAll(' ', '-')}>
               {title}
             </h3>
@@ -87,7 +89,7 @@ const examples = [
     </div>
   </section>
   <section class="principles">
-    <h2 id="limits">{ui.limits}</h2>
+    <h2 id="limits">{ui.archLimits}</h2>
     <table aria-labelledby="limits">
       <thead
         ><tr>{ui.limitHeaders.map((label) => <th scope="col">{label}</th>)}</tr

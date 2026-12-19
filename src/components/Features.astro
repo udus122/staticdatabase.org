@@ -1,0 +1,79 @@
+---
+import type { Site } from '../lib/site'
+interface Props {
+  site: Site
+  detailed?: boolean
+}
+const { site, detailed = false } = Astro.props
+const icons = [
+  'M8 3h8l5 5v10H8zM16 3v5h5M4 7v15h13',
+  'M2 4h15v12H2zM9 16v4M5 20h7M15 10h7v11h-7zM18 18h1',
+  'M3 6h6m4 0h8M3 18h10m4 0h4M11 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4M15 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
+]
+---
+
+<div class="features" role="group" aria-label={site.ui.features}>
+  {
+    site.features.map(({ anchor, title, body, detail }, i) => (
+      <div
+        id={
+          detailed
+            ? detail.id
+            : detail.id === 'flexibility'
+              ? 'section-5'
+              : undefined
+        }
+      >
+        <h3 id={detailed ? undefined : anchor}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d={icons[i]} />
+          </svg>
+          {title}
+        </h3>
+        <p>{detailed ? detail.body : body}</p>
+      </div>
+    ))
+  }
+</div>
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px 0 36px;
+  }
+  .features > div {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+  }
+  svg {
+    width: 22px;
+    flex: none;
+    fill: none;
+    stroke: var(--purple);
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0;
+  }
+  @media (max-width: 800px) {
+    .features {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

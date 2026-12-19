@@ -58,7 +58,7 @@ async function test(browser, lang) {
     assert(await options.isHidden())
     await page.setViewportSize({ width: 1013, height: 1100 })
     const config = JSON.parse(await page.locator('#site-data').textContent())
-    assert.equal(config.headings.length, await page.locator('article h3').count())
+    assert.equal(config.headings.length, await page.locator('.features h3, article h3').count())
     assert.deepEqual(
       await page.evaluate((headings) => headings.map(([, id]) =>
         document.getElementById(id)?.textContent.trim()), config.headings),
@@ -88,10 +88,13 @@ async function test(browser, lang) {
     )
     assert.match(
       await page.locator('#architecture .stage:first-child > div').textContent(),
-      ja ? /共通の形式でデータを保存する/ : /Store data in an open format/,
+      ja ? /異なるツールでデータを共有する/ : /Share data across tools/,
     )
     assert.equal(await page.locator('#architecture + .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'architecture/')
     assert.equal(await page.locator('#what > p').count(), 1)
+    assert.equal(await page.locator('#what .features h3').count(), 3)
+    for (let i = 1; i <= 37; i++) assert.equal(await page.locator('#section-' + i).count(), 1)
+    assert.equal(await page.locator('#uses h3').first().getAttribute('id'), 'section-7')
     const marks = page.locator('#architecture .stage a[href^="https://"] img')
     assert.equal(await marks.count(), 3)
     assert(
@@ -108,8 +111,8 @@ async function test(browser, lang) {
     assert.match(
       await page.locator('#what > p').innerText(),
       ja
-        ? /データや検索インデックスを静的ファイルとして公開し、組み込み型クエリエンジンから直接利用する/s
-        : /data and optional search indexes as static files that embedded query engines read directly/s,
+        ? /データや検索インデックスを静的ファイルとして公開します。アプリに組み込んだクエリエンジンが/s
+        : /data and optional search indexes as static files\. A query engine embedded in the application/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
     assert.deepEqual(await page.locator('.hero .overview text').allTextContents(),
@@ -234,7 +237,7 @@ async function test(browser, lang) {
       'https://github.com/udus122/staticdatabase.org')
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
-    await query.fill('CDN')
+    await query.fill(ja ? '拡張性' : 'Scalability')
     await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
     const section = results.filter({
       has: page.locator('strong', { hasText: ja ? /^拡張性$/ : /^Scalability$/ }),
@@ -242,7 +245,7 @@ async function test(browser, lang) {
     await section.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')
-    assert.equal(await page.locator('article h3').count(), 37)
+    assert.equal(await page.locator('article h3').count(), 35)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
     assert(
@@ -265,7 +268,7 @@ async function test(browser, lang) {
       await page.locator('#faq details').nth(1).textContent(),
       /Parquet.*HTML.*DuckDB-Wasm/,
     )
-    assert.equal(await page.locator('.benefits h3').count(), 6)
+    assert.equal(await page.locator('.benefits h3').count(), 4)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
     assert(requests.some(([p, s]) => p.endsWith('.parquet') && s === 206))
     assert(

@@ -619,7 +619,7 @@ article > p {
     gap: 8px 12px;
   }
 }
-#what h3 {
+#what #architecture-title {
   margin: 24px 0 14px;
   color: var(--ink);
   font-size: 20px;

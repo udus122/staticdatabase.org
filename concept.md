@@ -1,37 +1,42 @@
-A static database is an architecture for publishing data and optional search indexes as static files that embedded query engines read directly.\
-Separating data delivery from query execution simplifies database operations and gives users more freedom to choose how they query the data.
+A static database publishes data and optional search indexes as static files. A query engine embedded in the application uses that data to run queries.
 
 ### Static database architecture
 
-- **Open Data Formats** Store data in an open format.
+- **Open Data Formats** Share data across tools.
 - **Static File Hosting** Serve files over HTTP.
-- **Embedded Query Engines** Run queries inside the app.
+- **Embedded Query Engines** Execute queries
 
-## Why Static Databases?
+## Three key features
 
-### Reliability
+### Share files
 
-Readers can keep querying published files during maintenance on the source database, as long as the files remain available.
+Distribute copies of the data and keep earlier versions for later use.
+
+### Choose where to run queries
+
+Run queries on your device or a server without moving the source data.
+
+### Ask your own questions
+
+Choose how to filter and aggregate the published data.
+
+## Operational benefits
+
+### Availability
+
+Once you have the data you need locally, you can keep running queries even if the file host goes offline.
 
 ### Scalability
 
-A CDN can distribute the same files to browsers, edge locations and serverless functions. Each can run queries independently, so file delivery and query processing can scale separately.
+When each user’s device runs its own queries, the workload stays distributed as usage grows. A CDN can help distribute the files.
 
 ### Maintainability
 
-Readers can answer new questions with Python or SQL. If the columns they need are already there, you can skip building another API endpoint.
+An engine inside the app runs queries. That leaves you with no dedicated database server to monitor or patch.
 
 ### Cost efficiency
 
-When the browser runs the search, you pay no server compute costs per query. Delivery costs depend mainly on how often files are fetched and how much data is transferred.
-
-### Flexibility
-
-Choose where each task runs. A browser can search a public catalog, while a serverless function checks membership before returning special prices.
-
-### Interoperability
-
-Preview a Parquet file in your browser, then use DuckDB to aggregate the same data locally. No file conversion is needed.
+Running queries on users’ devices saves the cost of keeping a compute server running. Storage and data transfer can still incur charges.
 
 ## Use cases
 
@@ -75,11 +80,11 @@ Publish population counts on a grid. When comparing potential store locations, y
 
 ### What makes a database static?
 
-The host serves static files. An embedded query engine in the application reads those files directly to search and aggregate the data. You can add search indexes as needed.
+The host returns a file or a requested range of bytes. The query engine embedded in the application filters rows and computes aggregates.
 
 ### What do I need to build a static database?
 
-One way to start is to export a table as a single Parquet file, host it alongside your HTML, and query it in the browser with DuckDB-Wasm. No specific product is required.
+One way to start is to export a table as a single Parquet file, host it alongside your HTML, and query it in the browser with DuckDB-Wasm. You can analyze the same file locally with Python.
 
 ### How is this different from sharing files?
 
@@ -107,7 +112,7 @@ Yes. Require sign-in and check permissions before serving the files. Anyone who 
 
 ### Who runs the query if there’s no database server?
 
-The application reading the data runs the query. In a browser, that means the reader’s device. For an API, it’s the environment hosting the API. The file host serves the requested files or byte ranges.
+The embedded query engine runs the query wherever the application runs. For a browser app, that’s the user’s device. For a web API, it’s the server hosting the API.
 
 ### Do I have to download the entire dataset every time?
 

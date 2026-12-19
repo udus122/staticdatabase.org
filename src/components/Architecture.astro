@@ -39,7 +39,10 @@ if (guide.groups.length !== examples.length)
                 <span>{ui.archFiles}</span>
               </div>
             )}
-            <div class="stage">
+            <div
+              class="stage"
+              id={!detailed && i === 0 ? 'section-6' : undefined}
+            >
               <strong lang="en">{title}</strong>
               <div>{detailed ? ui.archSteps[i] : description}</div>
               <a href={product.url}>

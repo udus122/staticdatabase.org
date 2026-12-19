@@ -1,63 +1,69 @@
 {
-  "footerIntro": "A static database lets apps search and analyze published files directly, without a database server.",
+  "footerIntro": "Share data as files and query it anywhere.",
   "footerGuide": "Guide",
   "footerResources": "Explore",
   "archNav": "Architecture",
   "usesMore": "Explore all resources",
-  "benefitsMore": "Explore the benefits of this architecture",
+  "benefitsMore": "Compare the two architectures",
   "limitsMore": "Explore limitations and alternatives",
   "askQuestion": "Ask a question on GitHub Discussions",
   "archMore": "Explore the architecture",
-  "archIntro": "Explore how static databases work and compare two ways to search a product catalog.",
+  "archIntro": "See how static databases separate file delivery from query execution and compare them with a traditional API and database.",
   "comparison": {
-    "title": "Where product search runs",
+    "title": "Where queries run",
     "client": "App",
     "runtimes": [
       "Browser",
       "Edge",
-      "Serverless function"
+      "Server"
     ],
-    "search": "Search",
+    "execute": "Run",
     "rows": [
       [
         "Traditional setup",
-        "Search terms",
+        "Request",
         "Results",
         "API server + DB"
       ],
       [
         "Static database",
         "File request",
-        "Product data",
-        "Static files"
+        "File",
+        "File host"
       ]
     ]
   },
   "limitHeaders": ["Task", "Why it’s a poor fit", "Alternative"],
+  "features": "Three key features",
+  "archLimits": "Limitations",
   "archDetails": {
-    "Reliability": {
+    "Share files": {
+      "id": "files",
+      "body": "Publish monthly trip records as files and keep the exact version you used for a report."
+    },
+    "Choose where to run queries": {
+      "id": "flexibility",
+      "body": "Preview a few trips in a browser and calculate annual totals on an analytics server."
+    },
+    "Ask your own questions": {
+      "id": "queries",
+      "body": "With pickup times in the data, you can count trips by day or by hour."
+    },
+    "Availability": {
       "id": "reliability",
-      "body": "Shoppers can still search the published catalog if the source database goes offline."
+      "body": "Once you have the data you need, queries can continue even if the file host goes offline."
     },
     "Scalability": {
       "id": "scalability",
-      "body": "A CDN can serve the same catalog to many devices, each running its own searches."
+      "body": "Multiple instances of the query engine can share the workload using the same data."
     },
     "Maintainability": {
       "id": "maintainability",
-      "body": "Add filters for price or color without changing the API."
+      "body": "Embedding the query engine in the application removes the need to maintain a dedicated database server."
     },
     "Cost efficiency": {
       "id": "cost-efficiency",
-      "body": "Searching in the browser saves server compute time on each query."
-    },
-    "Flexibility": {
-      "id": "flexibility",
-      "body": "Search the same catalog in a browser or at the edge."
-    },
-    "Interoperability": {
-      "id": "interoperability",
-      "body": "Analyze the same Parquet file in DuckDB that you previewed in the browser."
+      "body": "When queries run on users’ devices, the publisher avoids server compute costs per query."
     },
     "Transactions": {
       "id": "transactions",
@@ -85,9 +91,9 @@
       "reason": "Joining large tables can exhaust device memory."
     }
   },
-  "archFlow": "How static databases work",
-  "archSteps": ["Save the data or index to files.", "Serve files over HTTP.", "Search or aggregate in the app."],
-  "archSelection": "Components of a static database",
+  "archFlow": "Overview",
+  "archSteps": ["Share data across compatible tools.", "Serve files over HTTP.", "Execute queries."],
+  "archSelection": "Components",
   "archChoices": [
     [
       "Tabular analytics",
@@ -121,7 +127,7 @@
   "timeout": "Query timed out",
   "failed": "Could not load the guide",
   "retry": "Retry",
-  "why": "Why Static Databases?",
+  "why": "Operational benefits",
   "empty": "No matches",
   "pitch": "We wanted readers to search the guide, tools and resources together while keeping the site static. Publishing a static database alongside the pages lets us offer site search without running a search server.",
   "limits": "When a static database is a poor fit",

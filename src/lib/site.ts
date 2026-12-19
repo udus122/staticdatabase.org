@@ -19,19 +19,25 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
   let heading = '',
     category = '',
     limitsIntro = ''
+  // Keep existing numbered links when features move out of the benefits list.
+  let sectionNumber = 0
   let current: (typeof sections)[number] | undefined
   for (const node of fromMarkdown(markdown).children) {
     if (node.type === 'heading') {
       const title = nodeText(node)
       if (node.depth === 2) {
         category = title === ui.why ? ui.principles : title
+        if (category === ui.uses) sectionNumber = 6
         current = undefined
       } else if (node.depth === 3 && category) {
         current = {
           title,
           category,
           body: '',
-          anchor: `section-${sections.length + 1}`,
+          anchor:
+            category === ui.features
+              ? `feature-${sections.length + 1}`
+              : `section-${++sectionNumber}`,
         }
         sections.push(current)
       } else if (node.depth === 3) heading = title
@@ -67,7 +73,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
       }
     }
   }
-  for (const name of [ui.principles, ui.uses, ui.faq, ui.limits]) {
+  for (const name of [ui.features, ui.principles, ui.uses, ui.faq, ui.limits]) {
     if (!sections.some((s) => s.category === name))
       throw Error(`Missing guide category: ${name}`)
   }
@@ -99,6 +105,7 @@ export async function loadSite(lang: 'en' | 'ja') {
           throw Error(`Missing architecture detail for ${section.title}`)
         return { ...section, detail }
       })
+  const features = withDetails(ui.features)
   const benefits = withDetails(ui.principles)
   const limits = withDetails(ui.limits)
   const catalog = await loadCatalog(lang)
@@ -148,9 +155,12 @@ export async function loadSite(lang: 'en' | 'ja') {
         ...ui.archSteps,
         ui.archFlow,
         ui.archSelection,
+        ui.features,
+        ui.why,
+        ui.archLimits,
         ...guide.groups.map((g) => g.title),
         ...ui.archChoices.flat(),
-        ...[...benefits, ...limits].map(({ title, detail }) =>
+        ...[...features, ...benefits, ...limits].map(({ title, detail }) =>
           [title, 'reason' in detail ? detail.reason : '', detail.body].join(
             ' ',
           ),
@@ -187,6 +197,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     design,
     searchData,
     guide,
+    features,
     benefits,
     limits,
     technologies: catalog.technologies,

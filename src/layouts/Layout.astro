@@ -1,6 +1,6 @@
 ---
 import ThemeInit from '../components/ThemeInit.astro'
-import ThemePicker from '../components/ThemePicker.astro'
+import HeaderPickers from '../components/HeaderPickers.astro'
 import type { Site } from '../lib/site'
 import en from '../../directory.en.json'
 import ja from '../../directory.ja.json'
@@ -93,26 +93,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
             </a>
           ))
         }
-        <a class="language" href={ui.path + path} hreflang={ui.other}>
-          <span class="language-label">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10"></circle>
-              <ellipse cx="12" cy="12" rx="4" ry="10"></ellipse>
-              <path d="M2 12h20"></path>
-            </svg>
-            {lang === 'ja' ? '言語' : 'Language'}
-          </span>
-          <span lang={ui.other}>{ui.language}</span>
-        </a>
-        <ThemePicker {lang} />
+        <HeaderPickers {lang} alternate={ui.path + path} />
       </nav>
       <div class="site-search" role="search">
         <svg aria-hidden="true" viewBox="0 0 24 24"

@@ -185,7 +185,7 @@ async function test(browser, lang) {
         if (route === path) assert.equal(await page.locator('h1').innerText(), labels[i])
       }
       assert.deepEqual(
-        await nav.locator('a:not(.language)').evaluateAll(links => links.map(link => link.href)),
+        await nav.locator(':scope > a').evaluateAll(links => links.map(link => link.href)),
         routes.slice(1).map(path => base + path),
       )
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
@@ -235,7 +235,13 @@ async function test(browser, lang) {
       assert(await search.evaluate((el) => el === document.activeElement))
       await page.click('[aria-controls="site-menu"]')
       assert(await search.isHidden())
-      assert(await nav.locator('.language-label').isVisible())
+      const language = nav.locator('#language-picker')
+      assert(await language.isVisible())
+      assert(await nav.locator('.language').isHidden())
+      await language.click()
+      assert(await nav.locator('.language').isVisible())
+      await language.press('Escape')
+      assert(await nav.locator('#language-options').isHidden())
       for (const width of [474, 320, 800, 1080, 474]) {
         if (width !== page.viewportSize().width) {
           await page.keyboard.press('Escape')
@@ -245,7 +251,7 @@ async function test(browser, lang) {
         await nav.waitFor()
         assert(await nav.evaluate(menu => {
           const right = menu.getBoundingClientRect().right - 12
-          return [...menu.querySelectorAll('a')].every(link => {
+          return [...menu.querySelectorAll(':scope > a')].every(link => {
             const rect = link.getBoundingClientRect()
             return rect.height >= 44 && link.contains(document.elementFromPoint(right, rect.top + rect.height / 2))
           })

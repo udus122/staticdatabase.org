@@ -98,7 +98,7 @@
     ]
   ],
   "designTitle": "Site search design",
-  "designQuestions": [["What data do we use?", "We use guide text, descriptions of tools and resources, and page headings."], ["How do we expect readers to search?", "We designed for readers who refine their search as they scan the results."], ["How do we organize the data?", "We store guides, tools and resources in separate Parquet tables for each language."], ["What runs the search?", "FDL.js reads the tables. JavaScript finds entries that contain the search term."], ["How do we deliver the files?", "The browser fetches the tables it needs over HTTP from the same host that serves the HTML."], ["Where does the search run?", "Search runs in the reader’s browser. Further searches on the same page reuse the tables in memory."]],
+  "designQuestions": [["What data do we use?", "We use guide text, descriptions of tools and resources, and page headings."], ["How do we expect readers to search?", "We designed for readers who refine their search as they scan the results."], ["How do we organize the data?", "We store guides, tools and resources in separate Parquet tables for each language."], ["What runs the search?", "FDL.js reads the tables in the browser. SDB Kit finds entries that contain the search term."], ["How do we deliver the files?", "The browser fetches the tables it needs over HTTP from the same host that serves the HTML."], ["Where does the search run?", "Search runs in the reader’s browser. Further searches on the same page reuse the tables in memory."]],
   "archFiles": "Files",
   "path": "/ja/",
   "principles": "Benefits",
@@ -125,13 +125,14 @@
   "overview": "Query the same static database from a browser, CLI, edge runtime or serverless function.",
   "allTools": "Explore the Ecosystem",
   "stepsTitle": "Searching the site in your browser",
-  "buildOverview": "At build time, the Markdown guide and the JSON files for tools and resources become both HTML pages and a static database. The resource directory and site search use the same descriptions.",
+  "buildOverview": "Astro builds the pages and SDB Kit builds the tables from the same Markdown and JSON files. Edit a resource description once and the change appears in both the directory and search results.",
   "stackTitle": "One source for pages and data",
   "usage": "How we use it",
   "technology": "Technology",
   "stack": {
     "Astro": "Generate HTML from Markdown and JSON",
-    "FDL": "Build tables and track published versions",
+    "SDB Kit": "Build tables for listings and search, then check exported tools and resources against the source JSON",
+    "FDL": "Track published versions of the tables",
     "Parquet": "Store the guide, tools and resources in columnar files",
     "FDL.js": "Read tables in the browser for listings and search"
   },

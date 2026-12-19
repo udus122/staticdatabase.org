@@ -250,11 +250,13 @@ async function test(browser, lang) {
     assert.deepEqual(await page.locator('#design h3 span').allTextContents(), ['Source', 'Workload', 'Layout', 'Engine', 'Storage / Delivery', 'Runtime'])
     assert.equal(await page.locator('main pre').count(), 0)
     assert.deepEqual(await page.locator('.stack tbody th[scope="row"]').allTextContents(),
-      ['Astro', 'FDL', 'Parquet', 'FDL.js'])
+      ['Astro', 'SDB Kit', 'FDL', 'Parquet', 'FDL.js'])
     assert.equal(await page.locator('.stack a').getAttribute('href'),
       'https://github.com/udus122/staticdatabase.org')
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
+    await query.fill('SDB Kit')
+    await page.locator('#demo .hits a[href="' + (ja ? '/ja/' : '/') + 'fdl/"]').waitFor()
     await query.fill(ja ? '拡張性' : 'Scalability')
     await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
     const section = results.filter({

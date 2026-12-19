@@ -52,7 +52,7 @@ You can set `CHROMIUM` to an installed Chromium executable instead of installing
 
 During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. This check runs entirely locally.
 
-After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that the five pages in each language reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`.
+After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all six pages in each language (home, architecture, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`.
 
 [SDB Kit](vendor/sdb-kit/package.json) 0.2.1 is vendored so a clean checkout needs no registry credentials. The build passes the four tables to `writeFdl` once per language. FDL manages versions. Search uses `matchRows` on the rows already loaded by FDL.js. No extra search data is published.
 

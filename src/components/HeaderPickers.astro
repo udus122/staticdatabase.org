@@ -111,7 +111,10 @@ const choices = [
     const trigger = picker.querySelector('button')!
     const panel = picker.querySelector<HTMLElement>('.options')!
     const options = Array.from(panel.querySelectorAll<HTMLElement>('a,button'))
+    const mobile = matchMedia('(max-width: 1080px)')
+    let openedOnMobile = false
     function toggle(open: boolean) {
+      if (open) openedOnMobile = mobile.matches
       panel.hidden = !open
       trigger.setAttribute('aria-expanded', String(open))
     }
@@ -172,9 +175,10 @@ const choices = [
         if (!picker.contains(event.target as Node)) toggle(false)
       })
     }
-    matchMedia('(max-width: 1080px)').addEventListener('change', () =>
-      toggle(false),
-    )
+    mobile.addEventListener('change', () => {
+      // A resize notification can arrive after the picker opened in the new layout.
+      if (mobile.matches !== openedOnMobile) toggle(false)
+    })
   }
 </script>
 <style>

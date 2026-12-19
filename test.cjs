@@ -337,7 +337,8 @@ async function test(browser, lang) {
       )
     }
     await picker.click()
-    await page.click('.language')
+    await languages.locator('.language').click()
+    await page.waitForURL(new URL(ja ? '/fdl/' : '/ja/fdl/', url).href)
     await query.waitFor()
     assert.equal(
       await page.locator('html').getAttribute('lang'),

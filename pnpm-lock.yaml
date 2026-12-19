@@ -11,6 +11,9 @@ importers:
       '@queria-io/fdl':
         specifier: git+https://github.com/queria-io/fdl-js.git#9eee2a756bafbc97d91ad8c0b41fe259ad777d22
         version: https://codeload.github.com/queria-io/fdl-js/tar.gz/9eee2a756bafbc97d91ad8c0b41fe259ad777d22
+      '@sdb/kit':
+        specifier: file:vendor/sdb-kit
+        version: file:vendor/sdb-kit
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.9
@@ -18,9 +21,6 @@ importers:
       '@biomejs/biome':
         specifier: 2.3.8
         version: 2.3.8
-      '@sdb/kit':
-        specifier: file:vendor/sdb-kit
-        version: file:vendor/sdb-kit
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.5(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))

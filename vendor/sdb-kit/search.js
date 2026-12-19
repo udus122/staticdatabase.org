@@ -35,3 +35,9 @@ export function searchIds(index, query) {
     .filter(row => row.values.some(value => value.toLowerCase().includes(term)))
     .map(row => row.id)
 }
+
+// Keep original rows and ordering, even when titles or URLs repeat.
+export function matchRows(rows, query, text) {
+  const term = query.trim().toLowerCase()
+  return term ? rows.filter(row => text(row).toLowerCase().includes(term)) : rows.slice()
+}

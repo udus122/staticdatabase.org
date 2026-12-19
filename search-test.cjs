@@ -30,16 +30,16 @@ async function test(browser, lang) {
     .waitFor()
   await page.unroute(guide)
 
-  // The retry must reuse the directory tables and keep the same order as the demo.
-  async function search(input, panel, query) {
-    await page.fill(input, query)
-    const links = page.locator(panel + ' .hits a')
+  // The retry must reuse the directory tables and keep the same order as the About page.
+  async function search(query) {
+    await page.fill('#site-query', query)
+    const links = page.locator('#site-results .hits a')
     await links.first().waitFor()
     return links.evaluateAll((items) =>
       items.map((a) => a.getAttribute('href')),
     )
   }
-  const results = await search('#site-query', '#site-results', 'pArQuEt')
+  const results = await search('pArQuEt')
   assert(
     reads.length &&
       reads.every((path) =>
@@ -60,11 +60,7 @@ async function test(browser, lang) {
   )
 
   const loaded = reads.length
-  const publisher = await search(
-    '#site-query',
-    '#site-results',
-    paper.publisher,
-  )
+  const publisher = await search(paper.publisher)
   assert(
     publisher.includes(
       home + 'resources/?q=' + encodeURIComponent(paper.title[lang]),
@@ -73,7 +69,7 @@ async function test(browser, lang) {
   assert.equal(reads.length, loaded)
 
   await page.goto(base + 'fdl/')
-  assert.deepEqual(await search('#demo input', '#demo', 'Parquet'), results)
+  assert.deepEqual(await search('Parquet'), results)
   await page.close()
   console.log(lang, results.length, 'search results verified')
 }

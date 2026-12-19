@@ -54,9 +54,8 @@ async function searchSite(term) {
   ]
 }
 
-function mountSearch(container, inline) {
-  const input = container.querySelector('input')
-  const panel = inline ? container : container.querySelector('#site-results')
+function mountSearch() {
+  const panel = box.querySelector('#site-results')
   const status = panel.querySelector('[role=status]')
   const hits = panel.querySelector('.hits')
   let timer,
@@ -65,10 +64,7 @@ function mountSearch(container, inline) {
   function close() {
     clearTimeout(timer)
     seq++
-    if (inline) {
-      hits.replaceChildren()
-      status.textContent = ''
-    } else panel.hidden = true
+    panel.hidden = true
   }
   function show(results, term) {
     const key = term.toLowerCase()
@@ -103,7 +99,7 @@ function mountSearch(container, inline) {
       link.append(source, title, snippet)
       hits.append(link)
     }
-    if (!inline) panel.scrollTop = 0
+    panel.scrollTop = 0
   }
   function search() {
     close()
@@ -123,7 +119,6 @@ function mountSearch(container, inline) {
     }, 100)
   }
   input.addEventListener('input', search)
-  if (inline) return
   input.addEventListener('focus', () => {
     if (panel.hidden) search()
   })
@@ -155,9 +150,7 @@ function mountSearch(container, inline) {
   })
   hits.addEventListener('click', close)
 }
-mountSearch(box, false)
-const demo = document.querySelector('#demo')
-if (demo) mountSearch(demo, true)
+mountSearch()
 
 const navigation = header.querySelector('nav')
 const menuButton = disclosure(

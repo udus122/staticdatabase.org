@@ -7,7 +7,7 @@ interface Props {
   page?: 'fdl'
 }
 
-const { lang, ui, id } = Astro.props.site
+const { lang, ui } = Astro.props.site
 ---
 
 <main class="detail">
@@ -44,23 +44,8 @@ const { lang, ui, id } = Astro.props.site
     <h2>{ui.stepsTitle}</h2>
     <SearchFlow ja={lang === 'ja'} />
   </section>
-  <section id="demo" data-id={id}>
-    <label for="demo-query">{ui.label}</label>
-    <input
-      id="demo-query"
-      type="search"
-      placeholder={ui.placeholder}
-      autocomplete="off"
-      aria-describedby="demo-status"
-    />
-    <p id="demo-status" role="status"></p>
-    <div class="hits"></div>
-  </section>
 </main>
 <style>
-  .search-intro {
-    white-space: pre-line;
-  }
   .stack {
     margin-top: 40px;
   }

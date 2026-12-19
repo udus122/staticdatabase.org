@@ -169,13 +169,6 @@ select {
   outline: 3px solid var(--purple);
   outline-offset: 4px;
 }
-#demo {
-  background: var(--surface);
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 13px 45px #3420770d;
-}
 .bar,
 footer {
   padding: 15px 24px;
@@ -528,9 +521,6 @@ article > p {
 }
 #uses > h2:first-child {
   margin-top: 0;
-}
-#demo {
-  margin: 32px auto 0;
 }
 #faq details {
   background: var(--page);
@@ -1049,36 +1039,4 @@ body > .site-footer {
   line-height: 1.85;
   margin: 8px 0 0;
 }
-.detail #demo {
-  padding: clamp(16px, 3vw, 28px);
-  margin-top: 24px;
-}
-#demo label {
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 700;
-}
-#demo-query {
-  display: block;
-  width: 100%;
-  margin: 12px 0 0;
-  padding: 13px 15px;
-  font-size: 16px;
-  color: var(--ink);
-}
-#demo-query:focus { outline: 2px solid var(--purple); }
-#demo-status {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
-}
-#demo-status:not(:empty) { margin-top: 12px; }
-#demo .hits {
-  max-height: 44vh;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  font-size: 14px;
-  color: var(--muted);
-}
-#demo .hits:not(:empty) { margin-top: 16px; }
 .search-steps { margin-top: 40px; }

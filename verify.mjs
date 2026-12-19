@@ -21,7 +21,9 @@ try {
       lang === 'ja' ? 'dist/ja/fdl/index.html' : 'dist/fdl/index.html',
       'utf8',
     )
-    const id = html.match(/id="demo" data-id="([^"]+)"/)[1]
+    const data = html.match(/<script[^>]*id="site-data"[^>]*>(.*?)<\/script>/s)
+    const id = data && JSON.parse(data[1]).id
+    assert.ok(id, lang + ': missing FDL version')
     const root = `http://127.0.0.1:${server.port}/data/${lang}/`
     const cli = JSON.parse(
       (await promisify(execFile)(process.execPath, ['dist/cli.mjs', root, id]))

@@ -82,8 +82,8 @@ async function test(browser, lang) {
         document.querySelector(path)?.textContent.trim()), homeHeadings),
       homeHeadings.map(([title]) => title),
     )
-    const query = page.locator('#demo-query')
-    const results = page.locator('#demo .hits a')
+    const query = page.locator('#site-query')
+    const results = page.locator('#site-results .hits a')
     assert.equal(
       await page.locator('.hero h1').innerText(),
       'No database server.\nQuery anywhere.',
@@ -247,7 +247,7 @@ async function test(browser, lang) {
     assert(!requests.some(([p]) => p.endsWith('.parquet')))
     await page.goto(url + 'fdl/')
     await page.waitForURL('**/fdl/')
-    assert.equal(await page.locator('main > #demo:last-child').count(), 1)
+    assert.equal(await page.locator('main input[type=search]').count(), 0)
     assert.equal(await page.locator('main pre').count(), 0)
     assert.deepEqual(await page.locator('.stack tbody th[scope="row"]').allTextContents(),
       ['Astro', 'SDB Kit', 'FDL', 'Parquet', 'FDL.js'])
@@ -256,7 +256,7 @@ async function test(browser, lang) {
     assert(await query.isVisible())
     assert.equal(await results.count(), 0)
     await query.fill('SDB Kit')
-    await page.locator('#demo .hits a[href="' + (ja ? '/ja/' : '/') + 'fdl/"]').waitFor()
+    await page.locator('#site-results .hits a[href="' + (ja ? '/ja/' : '/') + 'fdl/"]').waitFor()
     await query.fill(ja ? '拡張性' : 'Scalability')
     await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
     const section = results.filter({
@@ -301,7 +301,7 @@ async function test(browser, lang) {
     )
     await page.goto(url + 'fdl/')
     assert.equal(await page.locator('.search-steps figure').count(), 1)
-    const status = page.locator('#demo-status')
+    const status = page.locator('#site-results [role=status]')
     assert.equal(await status.textContent(), '')
     await query.fill('Parquet')
     await results.first().waitFor()
@@ -312,20 +312,20 @@ async function test(browser, lang) {
     await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
     await page.keyboard.press('Escape')
     await query.fill('Python')
-    await page.locator('#demo .hits a[href$="faq/#question-5"]').waitFor()
-    await page.locator('#demo .hits mark').first().waitFor()
+    await page.locator('#site-results .hits a[href$="faq/#question-5"]').waitFor()
+    await page.locator('#site-results .hits mark').first().waitFor()
     assert.match(await status.innerText(), ja ? /^\d+ 件$/ : /^\d+ results?$/)
     await query.fill('SQL')
     await results.first().waitFor()
     assert.equal(requests.length, requestsBefore)
     await page.context().setOffline(false)
     await query.fill('FDL')
-    await page.locator('#demo a[href*="ecosystem/?tech=fdl"]').waitFor()
-    await page.locator('#demo a[href*="resources/?q="]').first().waitFor()
+    await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
+    await page.locator('#site-results a[href*="resources/?q="]').first().waitFor()
     await query.fill('zzzzzz')
     await status.getByText(ja ? '該当する項目がありません' : 'No matches').waitFor()
     await query.fill('')
-    assert.equal(await results.count(), 0)
+    assert(await page.locator('#site-results').isHidden())
     assert(!requests.some(([p]) => p.includes('sql-wasm')))
     await query.fill('SQL')
     await results.first().waitFor()

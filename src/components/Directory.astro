@@ -28,12 +28,12 @@ const placeholder = page === 'ecosystem' ? labels.findTool : labels.findStory
     {
       page === 'ecosystem' && (
         <span class="block text-sm mt-2">
-          {labels.invite[page]}{' '}
+          {labels.invite}{' '}
           <a
             class="inline-block"
             href="https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md"
           >
-            {labels.instructions[page]}
+            {labels.instructions}
           </a>
         </span>
       )
@@ -71,9 +71,9 @@ const placeholder = page === 'ecosystem' ? labels.findTool : labels.findStory
   {
     page === 'resources' && (
       <aside class="contribute">
-        <p>{labels.invite[page]}</p>
+        <p>{labels.invite}</p>
         <a href="https://github.com/udus122/staticdatabase.org/blob/main/CONTRIBUTING.md">
-          {labels.instructions[page]}
+          {labels.instructions}
         </a>
         <a href="https://github.com/udus122/staticdatabase.org/discussions/categories/show-and-tell">
           {labels.shareProject}

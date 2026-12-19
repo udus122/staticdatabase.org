@@ -3,14 +3,8 @@
   "resources": "Resources",
   "ecosystemLead": "Explore tools for publishing and querying static databases, and see how people use them.",
   "resourcesLead": "Explore how people build and use static databases.",
-  "invite": {
-    "ecosystem": "To suggest a technology, open a pull request on GitHub.",
-    "resources": "To add a resource, open a pull request on GitHub."
-  },
-  "instructions": {
-    "ecosystem": "How to add a technology",
-    "resources": "How to add a resource"
-  },
+  "invite": "Contributions are welcome!",
+  "instructions": "Contribution guide",
   "shareProject": "Share in GitHub Discussions",
   "findTool": "Search tools and descriptions",
   "findStory": "Search titles, technologies, and publishers",

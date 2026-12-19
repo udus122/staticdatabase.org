@@ -29,10 +29,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - name: Install Python dependencies
+        run: |
           python -m venv .venv
           .venv/bin/python -m pip install -r requirements.txt
-          pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Build site and verify catalog exports with SDB Kit
         run: pnpm build

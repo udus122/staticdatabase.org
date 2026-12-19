@@ -336,7 +336,12 @@ async function test(browser, lang) {
         lang + ' ' + width,
       )
     }
+    // Leave the search field and let the sticky header expand after resizing.
+    await page.locator('main h1').click()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => scrollY === 0 && document.querySelector('header').offsetHeight === 76)
     await picker.click()
+    await languages.waitFor()
     await languages.locator('.language').click()
     await page.waitForURL(new URL(ja ? '/fdl/' : '/ja/fdl/', url).href)
     await query.waitFor()

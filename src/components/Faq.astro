@@ -1,0 +1,41 @@
+---
+import type { Site } from '../lib/site'
+import Questions from './Questions.astro'
+interface Props {
+  site: Site
+}
+const { site } = Astro.props
+const { guide, ui } = site
+---
+
+<main id="faq" class="detail">
+  <h1>{ui.faq}</h1>
+  {
+    guide.topics.map((topic) => (
+      <section>
+        <h2>{topic}</h2>
+        <Questions {site} {topic} />
+      </section>
+    ))
+  }
+  <a
+    class="catalog-link"
+    href="https://github.com/udus122/staticdatabase.org/discussions/categories/q-a"
+    >{ui.askQuestion}</a
+  >
+</main>
+<script>
+  import '../scripts/app.js'
+</script>
+<style>
+  main {
+    max-width: 820px;
+  }
+  h2 {
+    margin: 36px 0 12px;
+    font-size: clamp(20px, 3vw, 24px);
+  }
+  .catalog-link {
+    margin-top: 24px;
+  }
+</style>

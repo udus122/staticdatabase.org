@@ -58,11 +58,12 @@ async function test(browser, lang) {
     assert(await options.isHidden())
     await page.setViewportSize({ width: 1013, height: 1100 })
     const config = JSON.parse(await page.locator('#site-data').textContent())
-    assert.equal(config.headings.length, await page.locator('.features h3, article h3').count())
+    const homeHeadings = config.headings.filter(([, path]) => path.startsWith('#'))
+    assert.equal(homeHeadings.length, await page.locator('.features h3, article h3:not(#faq h3)').count())
     assert.deepEqual(
-      await page.evaluate((headings) => headings.map(([, id]) =>
-        document.getElementById(id)?.textContent.trim()), config.headings),
-      config.headings.map(([title]) => title),
+      await page.evaluate((headings) => headings.map(([, path]) =>
+        document.querySelector(path)?.textContent.trim()), homeHeadings),
+      homeHeadings.map(([title]) => title),
     )
     const query = page.locator('#demo-query')
     const results = page.locator('#demo .hits a')
@@ -93,7 +94,7 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#architecture + .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'architecture/')
     assert.equal(await page.locator('#what > p').count(), 1)
     assert.equal(await page.locator('#what .features h3').count(), 3)
-    for (let i = 1; i <= 37; i++) assert.equal(await page.locator('#section-' + i).count(), 1)
+    for (let i = 1; i <= 37; i++) if (i < 13 || i > 32) assert.equal(await page.locator('#section-' + i).count(), 1)
     assert.equal(await page.locator('#uses h3').first().getAttribute('id'), 'section-7')
     const marks = page.locator('#architecture .stage a[href^="https://"] img')
     assert.equal(await marks.count(), 3)
@@ -245,7 +246,7 @@ async function test(browser, lang) {
     await section.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')
-    assert.equal(await page.locator('article h3').count(), 35)
+    assert.equal(await page.locator('article h3').count(), 18)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
     assert(
@@ -255,19 +256,24 @@ async function test(browser, lang) {
           : 'Dynamic, fine-grained access control',
       ),
     )
-    assert.equal(await page.locator('#limits + #faq details').count(), 20)
+    assert.equal(await page.locator('#limits + #faq details').count(), 3)
+    const preview = await page.locator('#faq h3').allTextContents()
+    await page.locator('#faq > .catalog-link').click()
+    await page.waitForURL(url + 'faq/')
+    assert.equal(await page.locator('#faq section').count(), 3)
+    const questions = config.headings.filter(([, path]) => path.startsWith('faq/'))
+    assert.equal(questions.length, 8)
+    assert.deepEqual(await page.locator('#faq h3').allTextContents(), questions.map(([title]) => title))
+    assert.deepEqual(preview, questions.slice(0, 3).map(([title]) => title))
     const ask = page.locator('#faq > .catalog-link:last-child')
     assert.equal(await ask.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/q-a')
     assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions'))
-    assert.equal(await page.locator('#faq summary').filter({ hasText: /SQLite/ }).count(), 1)
-    assert.match(
-      await page.locator('#faq summary').first().innerText(),
-      ja ? /どんな構成なら/ : /What makes a database static/,
-    )
-    assert.match(
-      await page.locator('#faq details').nth(1).textContent(),
-      /Parquet.*HTML.*DuckDB-Wasm/,
-    )
+    await page.locator('#faq summary').filter({ hasText: /SQLite/ }).click()
+    assert.equal(await page.locator('#faq details[open]').count(), 1)
+    await page.goto(url + '#section-18')
+    await page.waitForURL(url + 'faq/#question-8')
+    await page.locator('details[open] h3:target').waitFor()
+    await page.goto(url)
     assert.equal(await page.locator('.benefits h3').count(), 4)
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
     assert(requests.some(([p, s]) => p.endsWith('.parquet') && s === 206))
@@ -287,6 +293,7 @@ async function test(browser, lang) {
     await page.locator('#site-results a[href*="ecosystem/?tech=fdl"]').waitFor()
     await page.keyboard.press('Escape')
     await query.fill('Python')
+    await page.locator('#demo .hits a[href$="faq/#question-5"]').waitFor()
     await page.locator('#demo .hits mark').first().waitFor()
     assert.match(await status.innerText(), ja ? /^\d+ 件$/ : /^\d+ results?$/)
     await query.fill('SQL')

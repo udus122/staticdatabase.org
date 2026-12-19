@@ -12,6 +12,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
     category: string
     body: string
     anchor: string
+    topic?: string
     story?: { label: string; url: string }
   }[] = []
   const groups: { title: string; description: string }[] = []
@@ -21,6 +22,9 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
     limitsIntro = ''
   // Keep existing numbered links when features move out of the benefits list.
   let sectionNumber = 0
+  let questionNumber = 0
+  let topic = ''
+  const topics: string[] = []
   let current: (typeof sections)[number] | undefined
   for (const node of fromMarkdown(markdown).children) {
     if (node.type === 'heading') {
@@ -28,16 +32,25 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
       if (node.depth === 2) {
         category = title === ui.why ? ui.principles : title
         if (category === ui.uses) sectionNumber = 6
+        // The original 20 questions occupied section-13 through section-32.
+        if (category === ui.limits) sectionNumber = 32
         current = undefined
-      } else if (node.depth === 3 && category) {
+      } else if (category === ui.faq && node.depth === 3) {
+        topic = title
+        topics.push(topic)
+        current = undefined
+      } else if (category && node.depth === (category === ui.faq ? 4 : 3)) {
         current = {
           title,
           category,
           body: '',
+          topic: category === ui.faq ? topic : undefined,
           anchor:
-            category === ui.features
-              ? `feature-${sections.length + 1}`
-              : `section-${++sectionNumber}`,
+            category === ui.faq
+              ? `question-${++questionNumber}`
+              : category === ui.features
+                ? `feature-${sections.length + 1}`
+                : `section-${++sectionNumber}`,
         }
         sections.push(current)
       } else if (node.depth === 3) heading = title
@@ -83,6 +96,7 @@ function parseGuide(markdown: string, ui: typeof en | typeof ja) {
     groups,
     sections,
     limitsIntro,
+    topics,
   }
 }
 
@@ -185,7 +199,10 @@ export async function loadSite(lang: 'en' | 'ja') {
     loading: ui.loading,
     empty: ui.empty,
     failed: ui.failed,
-    headings: guide.sections.map((s) => [s.title, s.anchor]),
+    headings: guide.sections.map((s) => [
+      s.title,
+      (s.category === ui.faq ? 'faq/' : '') + '#' + s.anchor,
+    ]),
     definition: ui.definition,
     intro: guide.intro.join('\n'),
   }

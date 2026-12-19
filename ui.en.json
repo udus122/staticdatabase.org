@@ -131,6 +131,8 @@
   "empty": "No matches",
   "pitch": "We wanted readers to search the guide, tools and resources together while keeping the site static. Publishing a static database alongside the pages lets us offer site search without running a search server.",
   "limits": "When a static database is a poor fit",
+  "faqMore": "View all questions",
+  "faqIntro": "Answers about using static databases with existing data, publishing updates and managing access.",
   "faq": "FAQ",
   "definition": "What is a static database?",
   "searchNav": "About this site",

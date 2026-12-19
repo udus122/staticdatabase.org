@@ -178,7 +178,7 @@ async function test(browser, lang) {
     assert.equal(featureNames.length, 3)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
-    for (const route of routes) {
+    for (const route of [...routes, 'faq/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
       const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
@@ -191,7 +191,11 @@ async function test(browser, lang) {
         routes.slice(1).map(path => base + path),
       )
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
-      assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
+      if (route === 'faq/') {
+        assert.equal(await page.locator('footer a[href$="/faq/"]').count(), 1)
+      } else {
+        assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
+      }
       assert.equal(await nav.locator('.language').evaluate(link => link.href), origin + (lang === 'ja' ? '/' : '/ja/') + route)
       const canonical = 'https://staticdatabase.org' + new URL(base).pathname + route
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
@@ -345,7 +349,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 10)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 12)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

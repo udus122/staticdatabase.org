@@ -8,7 +8,7 @@ import '../styles/style.css'
 
 interface Props {
   site: Site
-  page: 'home' | 'architecture' | 'ecosystem' | 'resources' | 'fdl'
+  page: 'home' | 'faq' | 'architecture' | 'ecosystem' | 'resources' | 'fdl'
 }
 
 const { site, page } = Astro.props
@@ -20,14 +20,17 @@ const title =
     ? lang === 'ja'
       ? '静的データベースとは？ | Static Database'
       : 'Static Database | No database server. Query anywhere.'
-    : (page === 'fdl'
-        ? ui.query
-        : page === 'architecture'
-          ? site.guide.heading
-          : directory[page]) + ' | Static Database'
+    : (page === 'faq'
+        ? ui.faq
+        : page === 'fdl'
+          ? ui.query
+          : page === 'architecture'
+            ? site.guide.heading
+            : directory[page]) + ' | Static Database'
 const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
+  faq: ui.faqIntro,
   ecosystem: directory.ecosystemLead,
   resources: directory.resourcesLead,
   fdl:
@@ -155,7 +158,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
             <a href={home + 'architecture/'}>{ui.archNav}</a>
             <a href={home + '#uses'}>{ui.uses}</a>
             <a href={home + '#guide'}>{ui.why}</a>
-            <a href={home + '#faq'}>{ui.faq}</a>
+            <a href={home + 'faq/'}>{ui.faq}</a>
           </nav>
           <nav aria-label={ui.footerResources}>
             <strong>{ui.footerResources}</strong>

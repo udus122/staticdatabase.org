@@ -74,7 +74,7 @@ function mountSearch(container, inline) {
       : config.empty
     for (const row of results) {
       const link = document.createElement('a')
-      link.href = config.home + (row.url ?? '#' + headings.get(row.title))
+      link.href = config.home + (row.url ?? headings.get(row.title))
       const title = document.createElement('strong')
       title.textContent = row.title
       const source = document.createElement('span')

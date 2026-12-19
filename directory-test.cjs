@@ -159,7 +159,7 @@ async function test(browser, lang) {
     await layout()
     assert.deepEqual(await page.locator('.stage strong').allTextContents(), ['Open Data Formats', 'Static File Hosting', 'Embedded Query Engines'])
     assert.deepEqual(await page.locator('.stage > a').allTextContents(), ['Parquet', 'Amazon S3', 'DuckDB'])
-    assert.equal(await page.locator('main p a').getAttribute('href'), 'https://queria.io/' + (lang === 'en' ? 'en/' : '') + 'datasets/queria/worldbank/ppp/countries?tab=preview')
+    assert.equal(await page.locator('#architecture + section > .architecture-tools').count(), 1)
     assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
@@ -172,10 +172,9 @@ async function test(browser, lang) {
     assert.deepEqual(await runtimes.locator('.label').allTextContents(),
       lang === 'ja' ? ['ブラウザ', 'エッジ', 'サーバーレス関数'] : ['Browser', 'Edge', 'Serverless function'])
     assert.equal(await page.locator('#limits + table tbody tr').count(), 5)
-    const reason = page.locator('.reasons details').first()
-    assert(await reason.locator('p').isHidden())
-    await reason.locator('summary').click()
-    assert(await reason.locator('p').isVisible())
+    const reasons = page.locator('.reasons p')
+    assert.equal(await reasons.count(), 6)
+    for (const reason of await reasons.all()) assert(await reason.isVisible())
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
     for (const route of routes) {
       await page.goto(base + route)

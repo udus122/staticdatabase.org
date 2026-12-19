@@ -147,7 +147,7 @@ export async function loadSite(lang: 'en' | 'ja') {
         ...ui.limitHeaders,
         ...ui.archSteps,
         ui.archFlow,
-        ui.archPreview + ui.archPreviewText,
+        ui.archSelection,
         ...guide.groups.map((g) => g.title),
         ...ui.archChoices.flat(),
         ...[...benefits, ...limits].map(({ title, detail }) =>

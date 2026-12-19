@@ -27,17 +27,12 @@ const examples = [
   ],
   [['duckdb', 'datafusion'], ['lancedb'], ['rangefind']],
 ]
-const preview =
-  'https://queria.io' +
-  (site.lang === 'en' ? '/en/' : '/') +
-  'datasets/queria/worldbank/ppp/countries?tab=preview'
 ---
 
 <main class="detail">
   <h1>{guide.heading}</h1>
   <p>{guide.intro[0]}</p>
   <Architecture site={site} detailed />
-  <p><a href={preview}>{ui.archPreview}</a>{ui.archPreviewText}</p>
   <section>
     <h2>{ui.archSelection}</h2>
     <div class="architecture-tools">
@@ -82,15 +77,11 @@ const preview =
     <div class="reasons">
       {
         site.benefits.map(({ title, detail }, index) => (
-          <details id={detail.id}>
-            <summary>
-              <>
-                <BenefitIcon index={index} />
-                <h3>{title}</h3>
-              </>
-            </summary>
+          <div id={detail.id}>
+            <BenefitIcon index={index} />
+            <h3>{title}</h3>
             <p>{detail.body}</p>
-          </details>
+          </div>
         ))
       }
     </div>
@@ -136,43 +127,21 @@ const preview =
     line-height: 1.85;
     margin: 12px 0;
   }
-  p a {
-    color: var(--purple);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   .reasons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 32px;
     align-items: start;
   }
-  details {
-    background: transparent;
-    padding: 0;
-    font-size: 15px;
+  .reasons > div {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 4px 12px;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
   }
-  summary {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 0;
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary::after {
-    content: '+';
-    color: var(--purple);
-    margin-left: auto;
-    font-size: 20px;
-  }
-  details[open] summary::after {
-    content: '−';
-  }
-  summary :global(svg) {
+  .reasons :global(svg) {
+    grid-row: span 2;
     width: 34px;
     stroke: var(--purple);
     stroke-width: 3;
@@ -180,11 +149,13 @@ const preview =
     stroke-linecap: round;
     fill: none;
   }
-  summary :global(.fill) {
+  .reasons :global(.fill) {
     fill: var(--highlight);
   }
-  details p {
-    margin: 0 0 16px;
+  .reasons p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
   }
   .principles h3 {
     color: var(--ink);

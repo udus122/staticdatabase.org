@@ -8,17 +8,17 @@ A static database publishes data and optional search indexes as static files. A 
 
 ## Three key features
 
-### Share files
+### What gets shared?
 
-Distribute copies of the data and keep earlier versions for later use.
+Publishers share the data behind the results as files. Anyone who receives a copy can keep that version.
 
-### Choose where to run queries
+### Where do queries run?
 
-Run queries on your device or a server without moving the source data.
+You can query the same files on your own device or on a server.
 
-### Ask your own questions
+### Who defines the query?
 
-Choose how to filter and aggregate the published data.
+You choose which fields to use, which records to include, and how to group them.
 
 ## Operational benefits
 

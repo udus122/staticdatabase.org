@@ -293,8 +293,11 @@ async function test(browser, lang) {
         lang === 'ja' ? 'コスト効率' : 'Cost efficiency',
       )
     }
+    await page.goto(base + '#feature-2')
+    await page.waitForURL(base + 'architecture/#feature-2')
+    assert.equal(await page.locator('h3:target').textContent(), featureNames[1])
     await page.goto(base)
-    assert.deepEqual(await page.locator('.features h3').allTextContents(), featureNames)
+    assert.equal(await page.locator('.features').count(), 0)
     assert.equal(await page.locator('.benefit h3 a, #limits h3 a').count(), 0)
     for (const [section, id, title] of [
       ['guide', 'benefits', lang === 'ja' ? '運用上の利点' : 'Operational benefits'],

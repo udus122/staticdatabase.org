@@ -1,6 +1,5 @@
 ---
 import type { Site } from '../lib/site'
-import Features from './Features.astro'
 import Questions from './Questions.astro'
 import Overview from './Overview.astro'
 import Architecture from './Architecture.astro'
@@ -38,15 +37,16 @@ const sections = (category: string) =>
     <h2>{ui.definition}</h2>
     <p>
       {
-        guide.intro.map((line, i) => (
-          <Fragment>
-            {i > 0 && <br />}
-            {line}
-          </Fragment>
-        ))
+        guide.intro
+          .flatMap((text) => text.split(/(?<=。)/))
+          .map((line, i) => (
+            <Fragment>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))
       }
     </p>
-    <Features {site} />
     <Architecture {site} />
     <a class="catalog-link" href={home + 'architecture/'}>{ui.archMore} →</a>
   </section>

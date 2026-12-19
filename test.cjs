@@ -59,7 +59,7 @@ async function test(browser, lang) {
     await page.setViewportSize({ width: 1013, height: 1100 })
     const config = JSON.parse(await page.locator('#site-data').textContent())
     const homeHeadings = config.headings.filter(([, path]) => path.startsWith('#'))
-    assert.equal(homeHeadings.length, await page.locator('.features h3, article h3:not(#faq h3)').count())
+    assert.equal(homeHeadings.length, await page.locator('article h3:not(#faq h3)').count())
     assert.deepEqual(
       await page.evaluate((headings) => headings.map(([, path]) =>
         document.querySelector(path)?.textContent.trim()), homeHeadings),
@@ -93,8 +93,8 @@ async function test(browser, lang) {
     )
     assert.equal(await page.locator('#architecture + .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'architecture/')
     assert.equal(await page.locator('#what > p').count(), 1)
-    assert.equal(await page.locator('#what .features h3').count(), 3)
-    for (let i = 1; i <= 37; i++) if (i < 13 || i > 32) assert.equal(await page.locator('#section-' + i).count(), 1)
+    assert.equal(await page.locator('#what > p + #architecture').count(), 1)
+    for (let i = 1; i <= 37; i++) if (i !== 5 && (i < 13 || i > 32)) assert.equal(await page.locator('#section-' + i).count(), 1)
     assert.equal(await page.locator('#uses h3').first().getAttribute('id'), 'section-7')
     const marks = page.locator('#architecture .stage a[href^="https://"] img')
     assert.equal(await marks.count(), 3)
@@ -112,7 +112,7 @@ async function test(browser, lang) {
     assert.match(
       await page.locator('#what > p').innerText(),
       ja
-        ? /データや検索インデックスを静的ファイルとして公開します。アプリに組み込んだクエリエンジンが/s
+        ? /データや検索インデックスを静的ファイルとして公開します。\nアプリに組み込んだクエリエンジンが/s
         : /data and optional search indexes as static files\. A query engine embedded in the application/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)

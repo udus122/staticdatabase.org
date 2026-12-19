@@ -37,18 +37,6 @@
   "features": "Three key features",
   "archLimits": "Limitations",
   "archDetails": {
-    "Share files": {
-      "id": "files",
-      "body": "Publish monthly trip records as files and keep the exact version you used for a report."
-    },
-    "Choose where to run queries": {
-      "id": "flexibility",
-      "body": "Preview a few trips in a browser and calculate annual totals on an analytics server."
-    },
-    "Ask your own questions": {
-      "id": "queries",
-      "body": "With pickup times in the data, you can count trips by day or by hour."
-    },
     "Availability": {
       "id": "reliability",
       "body": "Once you have the data you need, queries can continue even if the file host goes offline."

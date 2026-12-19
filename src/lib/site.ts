@@ -119,7 +119,7 @@ export async function loadSite(lang: 'en' | 'ja') {
           throw Error(`Missing architecture detail for ${section.title}`)
         return { ...section, detail }
       })
-  const features = withDetails(ui.features)
+  const features = guide.sections.filter((s) => s.category === ui.features)
   const benefits = withDetails(ui.principles)
   const limits = withDetails(ui.limits)
   const catalog = await loadCatalog(lang)
@@ -174,7 +174,8 @@ export async function loadSite(lang: 'en' | 'ja') {
         ui.archLimits,
         ...guide.groups.map((g) => g.title),
         ...ui.archChoices.flat(),
-        ...[...features, ...benefits, ...limits].map(({ title, detail }) =>
+        ...features.map(({ title, body }) => `${title} ${body}`),
+        ...[...benefits, ...limits].map(({ title, detail }) =>
           [title, 'reason' in detail ? detail.reason : '', detail.body].join(
             ' ',
           ),
@@ -201,7 +202,11 @@ export async function loadSite(lang: 'en' | 'ja') {
     failed: ui.failed,
     headings: guide.sections.map((s) => [
       s.title,
-      (s.category === ui.faq ? 'faq/' : '') + '#' + s.anchor,
+      s.category === ui.features
+        ? `architecture/#${s.anchor}`
+        : s.category === ui.faq
+          ? `faq/#${s.anchor}`
+          : `#${s.anchor}`,
     ]),
     definition: ui.definition,
     intro: guide.intro.join('\n'),

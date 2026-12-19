@@ -6,6 +6,13 @@ const count = (folder) =>
   readdirSync('data/' + folder).filter((f) => f.endsWith('.json')).length
 const technologies = count('technologies')
 const showcases = count('showcases')
+const linked = new Set(readdirSync('data/showcases')
+  .filter(file => file.endsWith('.json'))
+  .flatMap(file => require('./data/showcases/' + file).technologies))
+const unlinked = readdirSync('data/technologies')
+  .filter(file => file.endsWith('.json'))
+  .map(file => require('./data/technologies/' + file).id)
+  .find(id => !linked.has(id))
 const origin = 'http://127.0.0.1:' + (process.env.PORT || 8788)
 
 async function test(browser, lang) {
@@ -324,6 +331,25 @@ async function test(browser, lang) {
       assert.equal(new URL(await page.locator('.language').evaluate(a => a.href)).hash, new URL(href).hash)
       await page.goto(base)
     }
+    // A saved link can outlive the last resource for a technology.
+    if (unlinked) {
+      const query = '?tech=' + unlinked
+      await page.goto(base + 'resources/' + query)
+      await page.locator('#technology').waitFor()
+      assert.equal(await page.locator('#technology').inputValue(), unlinked)
+      assert.equal(new URL(page.url()).search, query)
+      assert.equal(new URL(await page.locator('.language').evaluate(a => a.href)).search, query)
+      assert.equal(await cards.count(), 0)
+      assert.equal(await page.locator('#count').innerText(), require('./directory.' + lang + '.json').noResults)
+      await page.click('#reset')
+      await waitCount(showcases)
+      assert.equal(new URL(page.url()).search, '')
+      assert.equal(await page.locator(`#technology option[value="${unlinked}"]`).count(), 0)
+    }
+    await page.goto(base + 'resources/?tech=unknown-id-for-test')
+    await waitCount(showcases)
+    assert.equal(new URL(page.url()).search, '')
+
     const suffix = '?category=article&tech=duckdb#duckdb-parquet'
     await page.goto(base + 'showcase/' + suffix)
     await page.waitForURL(base + 'resources/' + suffix)

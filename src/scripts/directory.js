@@ -57,11 +57,18 @@ function directory({
     const selected = radios.find((radio) => radio.value === value) || radios[0]
     selected.checked = true
   }
+  let emptyOption
   function restore() {
     const query = new URLSearchParams(location.search)
     if (tools && query.get('category') === 'search') query.set('category', 'engine')
     search.value = query.get('q') || ''
-    technology.value = query.get('tech') || ''
+    const requested = query.get('tech') || ''
+    // A saved filter can outlive the last resource linked to this technology.
+    if (!tools && related.get(requested)?.length === 0) {
+      emptyOption = new Option(techs.get(requested).name, requested)
+      technology.add(emptyOption)
+    }
+    technology.value = requested
     if (technology.selectedIndex < 0) technology.selectedIndex = 0
     setCategory(query.get('category') || '')
     render(location.hash)
@@ -114,6 +121,10 @@ function directory({
     return item
   }
   function render(fragment = '') {
+    if (emptyOption && !emptyOption.selected) {
+      emptyOption.remove()
+      emptyOption = undefined
+    }
     const selected = category.querySelector('input:checked').value
     const term = search.value.trim().toLowerCase()
     const query = new URLSearchParams()

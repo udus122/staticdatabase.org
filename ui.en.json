@@ -9,6 +9,25 @@
   "askQuestion": "Ask a question on GitHub Discussions",
   "archMore": "Explore the architecture",
   "archIntro": "We publish the search data alongside the HTML for this site. The host serves the files and the reader’s browser runs the search.",
+  "updates": {
+    "title": "Updating a static database",
+    "intro": "Suppose you withdraw a resource. It can disappear from the directory and still show up in search results if the app uses an old index.",
+    "steps": [
+      [
+        "Build a new version",
+        "Remove the resource from the source data. Rebuild the directory, downloads and any search indexes from the same input."
+      ],
+      [
+        "Check the results",
+        "Check that the resource is gone from the directory and search results, and that related counts have dropped. Compare the exports with the source data."
+      ],
+      [
+        "Switch versions",
+        "Upload all the files to URLs for the new version before pointing the app to it. If a check fails, keep serving the current version."
+      ]
+    ],
+    "note": "Keeping a previous version lets you roll back. Check what it contains first. Restoring a version that includes a withdrawn resource will make it public again."
+  },
   "archDetails": {
     "Reliability": {
       "id": "reliability",

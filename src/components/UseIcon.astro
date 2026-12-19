@@ -34,4 +34,21 @@ const { index } = Astro.props
       </>
     )
   }
+  {
+    index === 4 && (
+      <>
+        <circle cx="5" cy="5" r="2.5" />
+        <circle cx="19" cy="19" r="2.5" />
+        <path d="M7.5 5H17a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9.5" />
+      </>
+    )
+  }
+  {
+    index === 5 && (
+      <>
+        <path d="M4 6l10-3 7 7-3 10-12 1z" />
+        <path d="M10 5v15M16 6v14M5 10h16M6 15h13" />
+      </>
+    )
+  }
 </svg>

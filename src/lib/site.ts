@@ -136,6 +136,15 @@ export async function loadSite(lang: 'en' | 'ja') {
   const searchData = {
     id,
     home,
+    updates: {
+      title: ui.updates.title,
+      body: [
+        ui.updates.intro,
+        ...ui.updates.steps.flat(),
+        ui.updates.note,
+      ].join(' '),
+      url: 'architecture/#updates',
+    },
     architecture: {
       title: guide.heading,
       body: [

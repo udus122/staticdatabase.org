@@ -1,0 +1,17 @@
+{
+  "id": "opensidewalkmap",
+  "kind": "project",
+  "publisher": "kauevestena",
+  "url": "https://github.com/kauevestena/oswm_codebase",
+  "technologies": [
+    "pmtiles"
+  ],
+  "title": {
+    "ja": "OpenSidewalkMap で歩行経路を比較する",
+    "en": "Compare walking routes with OpenSidewalkMap"
+  },
+  "description": {
+    "ja": "歩道のつながりや傾斜をもとに、ブラウザで最短経路と車いすで通りやすい経路を比較できます。地図の表示には PMTiles を使い、経路の計算には別途用意した歩道網のデータを使います。",
+    "en": "Compare the shortest path with a wheelchair route in the browser. OpenSidewalkMap uses PMTiles to display the map and a separate pedestrian network for routing."
+  }
+}

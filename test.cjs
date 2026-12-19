@@ -196,9 +196,9 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#demo').count(), 0)
     assert.equal(await page.locator('#uses > .catalog-link').getAttribute('href'), (ja ? '/ja/' : '/') + 'resources/')
     const cases = page.locator('#uses .cases > div')
-    assert.equal(await cases.count(), 4)
-    assert.equal(await cases.locator('a[href*="resources/#"]').count(), 4)
-    assert.equal(await cases.locator('svg + h3 + p').count(), 4)
+    assert.equal(await cases.count(), 6)
+    assert.equal(await cases.locator('a[href*="resources/#"]').count(), 6)
+    assert.equal(await cases.locator('svg + h3 + p').count(), 6)
     assert.deepEqual(
       await cases.locator('h3').allTextContents(),
       ja
@@ -207,12 +207,16 @@ async function test(browser, lang) {
             'カタログの絞り込み',
             '乗車記録の集計',
             '地図上の店舗表示',
+            '歩道の経路探索',
+            '商圏の人口推計',
           ]
         : [
             'Full-text search for documentation',
             'Catalog filters',
             'Analyzing historical data',
             'Store locations on a map',
+            'Walking routes',
+            'Estimating population in a trade area',
           ],
     )
     assert.equal(
@@ -236,7 +240,7 @@ async function test(browser, lang) {
     await section.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')
-    assert.equal(await page.locator('article h3').count(), 28)
+    assert.equal(await page.locator('article h3').count(), 37)
     const limits = page.locator('#guide + #limits h3')
     assert.equal(await limits.count(), 5)
     assert(
@@ -246,7 +250,7 @@ async function test(browser, lang) {
           : 'Dynamic, fine-grained access control',
       ),
     )
-    assert.equal(await page.locator('#limits + #faq details').count(), 13)
+    assert.equal(await page.locator('#limits + #faq details').count(), 20)
     const ask = page.locator('#faq > .catalog-link:last-child')
     assert.equal(await ask.getAttribute('href'), 'https://github.com/udus122/staticdatabase.org/discussions/categories/q-a')
     assert.equal(await ask.innerText(), (ja ? 'GitHub Discussions で質問する' : 'Ask a question on GitHub Discussions'))

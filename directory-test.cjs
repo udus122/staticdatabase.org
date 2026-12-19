@@ -152,6 +152,10 @@ async function test(browser, lang) {
     assert.match(await cards.innerText(), /LanceDB/)
 
     await page.goto(base + 'architecture/')
+    assert.equal(await page.locator('.updates ol li').count(), 3)
+    await page.fill('#site-query', lang === 'ja' ? '公開前に確かめる' : 'Check the results')
+    await page.locator('#site-results a[href$="architecture/#updates"]').click()
+    assert.equal(await page.locator('h2:target').getAttribute('id'), 'updates')
     const definition = await page.locator('main h1 + p').innerText()
     const intro = await page.locator('#site-data').evaluate(el => JSON.parse(el.textContent).intro)
     assert.equal(definition, intro.split('\n')[0])

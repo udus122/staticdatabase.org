@@ -71,6 +71,21 @@ const preview =
     </div>
     <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
   </section>
+  <section class="updates" aria-labelledby="updates">
+    <h2 id="updates">{ui.updates.title}</h2>
+    <p>{ui.updates.intro}</p>
+    <ol>
+      {
+        ui.updates.steps.map(([title, body]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p>{ui.updates.note}</p>
+  </section>
   {
     [
       { id: 'benefits', heading: ui.why, items: site.benefits },
@@ -107,6 +122,53 @@ const preview =
     color: var(--purple);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .updates ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    gap: 24px;
+  }
+  .updates li {
+    counter-increment: step;
+  }
+  .updates h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+  }
+  .updates h3::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    color: var(--purple);
+    background: var(--tint);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    flex: none;
+  }
+  .updates li p {
+    font-size: 15px;
+    margin: 8px 0 0;
+  }
+  .updates > p:last-child {
+    border-left: 3px solid var(--purple);
+    padding-left: 14px;
+    font-size: 15px;
+  }
+  @media (max-width: 800px) {
+    .updates ol {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .updates li p {
+      margin-left: 38px;
+    }
   }
   .principles > div {
     display: grid;

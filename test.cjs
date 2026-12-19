@@ -247,7 +247,7 @@ async function test(browser, lang) {
     assert(!requests.some(([p]) => p.endsWith('.parquet')))
     await page.goto(url + 'fdl/')
     await page.waitForURL('**/fdl/')
-    assert.deepEqual(await page.locator('#design h3 span').allTextContents(), ['Source', 'Workload', 'Layout', 'Engine', 'Storage / Delivery', 'Runtime'])
+    assert.equal(await page.locator('main > #demo:last-child').count(), 1)
     assert.equal(await page.locator('main pre').count(), 0)
     assert.deepEqual(await page.locator('.stack tbody th[scope="row"]').allTextContents(),
       ['Astro', 'SDB Kit', 'FDL', 'Parquet', 'FDL.js'])

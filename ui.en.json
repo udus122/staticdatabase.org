@@ -97,8 +97,6 @@
       "Hybrid search"
     ]
   ],
-  "designTitle": "Site search design",
-  "designQuestions": [["What data do we use?", "We use guide text, descriptions of tools and resources, and page headings."], ["How do we expect readers to search?", "We designed for readers who refine their search as they scan the results."], ["How do we organize the data?", "We store guides, tools and resources in separate Parquet tables for each language."], ["What runs the search?", "FDL.js reads the tables in the browser. SDB Kit finds entries that contain the search term."], ["How do we deliver the files?", "The browser fetches the tables it needs over HTTP from the same host that serves the HTML."], ["Where does the search run?", "Search runs in the reader’s browser. Further searches on the same page reuse the tables in memory."]],
   "archFiles": "Files",
   "path": "/ja/",
   "principles": "Benefits",
@@ -131,7 +129,7 @@
   "technology": "Technology",
   "stack": {
     "Astro": "Generate HTML from Markdown and JSON",
-    "SDB Kit": "Build tables for listings and search, then check exported tools and resources against the source JSON",
+    "SDB Kit": "Build tables, check catalog exports against the source JSON and match search terms in the browser",
     "FDL": "Track published versions of the tables",
     "Parquet": "Store the guide, tools and resources in columnar files",
     "FDL.js": "Read tables in the browser for listings and search"

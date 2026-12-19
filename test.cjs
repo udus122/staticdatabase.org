@@ -236,7 +236,9 @@ async function test(browser, lang) {
     assert.equal(await results.count(), 0)
     await query.fill('CDN')
     await results.filter({ hasText: ja ? 'アーキテクチャ' : /architecture/i }).first().waitFor()
-    const section = results.filter({ hasText: ja ? '拡張性' : 'Scalability' }).first()
+    const section = results.filter({
+      has: page.locator('strong', { hasText: ja ? /^拡張性$/ : /^Scalability$/ }),
+    })
     await section.click()
     await page.waitForURL('**/#section-*')
     assert.equal(await page.locator('h3:target').textContent(), ja ? '拡張性' : 'Scalability')

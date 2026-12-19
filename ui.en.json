@@ -8,34 +8,40 @@
   "limitsMore": "Explore limitations and alternatives",
   "askQuestion": "Ask a question on GitHub Discussions",
   "archMore": "Explore the architecture",
-  "archIntro": "We publish the search data alongside the HTML for this site. The host serves the files and the reader’s browser runs the search.",
-  "updates": {
-    "title": "Updating a static database",
-    "intro": "Suppose you withdraw a resource. It can disappear from the directory and still show up in search results if the app uses an old index.",
-    "steps": [
-      [
-        "Build a new version",
-        "Remove the resource from the source data. Rebuild the directory, downloads and any search indexes from the same input."
-      ],
-      [
-        "Check the results",
-        "Check that the resource is gone from the directory and search results, and that related counts have dropped. Compare the exports with the source data."
-      ],
-      [
-        "Switch versions",
-        "Upload all the files to URLs for the new version before pointing the app to it. If a check fails, keep serving the current version."
-      ]
+  "archIntro": "Explore the components of a static database and compare ways to run product search.",
+  "comparison": {
+    "title": "Where product search runs",
+    "client": "App",
+    "runtimes": [
+      "Browser",
+      "Edge",
+      "Serverless function"
     ],
-    "note": "Keeping a previous version lets you roll back. Check what it contains first. Restoring a version that includes a withdrawn resource will make it public again."
+    "search": "Search",
+    "rows": [
+      [
+        "Traditional setup",
+        "Search terms",
+        "Results",
+        "API server + DB"
+      ],
+      [
+        "Static database",
+        "File request",
+        "Product data",
+        "Static files"
+      ]
+    ]
   },
+  "limitHeaders": ["Task", "Why it’s a poor fit", "Alternative"],
   "archDetails": {
     "Reliability": {
       "id": "reliability",
-      "body": "Upload all files and indexes for a new version before switching the app to it. If the build fails, readers can still use the previous version. They can keep searching during a source database outage, though changes must wait for the next release."
+      "body": "Readers can search published files even when the source database is down. They see changes in the next release."
     },
     "Scalability": {
       "id": "scalability",
-      "body": "Readers can search for different words and still request the same index files. Give each version of an index a stable URL so a CDN can serve cached copies. Each browser does the work of matching its own query."
+      "body": "A CDN can cache search API responses, but different filters usually need separate results. When the app runs the search, people filtering by price or by color can use the same cached catalog."
     },
     "Maintainability": {
       "id": "maintainability",
@@ -55,32 +61,51 @@
     },
     "Transactions": {
       "id": "transactions",
-      "body": "Two shoppers can both see the last item in stock. Serve the catalog from static files. At checkout, have the server decrement stock only if an item remains and record the order in the same transaction."
+      "body": "Reserve stock and record the order in one database transaction.",
+      "reason": "Two shoppers could order the last item at once."
     },
     "Real-time updates": {
       "id": "real-time-updates",
-      "body": "A timetable can ship with each schedule change, but a delay notice cannot wait for the next release. Keep the timetable on the device and fetch delays and cancellations from a live API. Match updates to trains by ID."
+      "body": "Fetch current delays from a live API.",
+      "reason": "A timetable can’t show delays that occur after publication."
     },
     "Dynamic, fine-grained access control": {
       "id": "access-control",
-      "body": "If sales reps can only see their own accounts, sending the full customer list gives each device a copy of other reps’ records. Check assignments on the server for each request and return only the rows the rep can currently access."
+      "body": "Check permissions on the server and return only authorized rows.",
+      "reason": "Users can read hidden rows in the downloaded file."
     },
     "Repeated full scans": {
       "id": "full-scans",
-      "body": "If every dashboard visit downloads the entire log history to count daily visits, every device repeats the same work. Publish daily totals at build time and load a single day’s logs only when someone investigates a spike."
+      "body": "Compute daily totals in advance and publish them.",
+      "reason": "Reading every log entry just to count daily visits is slow."
     },
     "Compute-intensive analysis": {
       "id": "compute-intensive-analysis",
-      "body": "Joining orders with line items can require more working memory than a phone has available. For a fixed report, join and aggregate the tables before publishing. For ad hoc analysis, run the query on a server that reads the same files and send only the results to the device."
+      "body": "Join the tables on an analytics server and return only the results.",
+      "reason": "Joining large tables can exhaust device memory."
     }
   },
   "archFlow": "From publishing data to running queries",
-  "archSteps": ["Write the data to files in an open format that multiple tools can read.", "Serve the files over HTTP from a web server or object storage.", "An embedded query engine reads the files and runs searches or aggregations inside the application."],
+  "archSteps": ["Save the data or index to files.", "Serve files over HTTP.", "Search or aggregate in the app."],
   "archPreview": "Queria’s table preview",
-  "archPreviewText": " shows how this works in a browser. The browser reads the first rows from a file saved when the table was published.",
+  "archPreviewText": " reads the first rows of a published file in your browser.",
   "archSelection": "Choosing the three components",
-  "archChoices": ["Consider Parquet for tabular analysis or Lance for vector search. Iceberg and DuckLake organize multiple files into tables.", "The HTTP server that serves your HTML can also serve the data files. You can also store the files in object storage and deliver them through a CDN.", "DuckDB and DataFusion support SQL analytics. Consider LanceDB for vector search or Rangefind for combined keyword and semantic search."],
-  "archCompatibility": "Check that the engine can read your files and search indexes in the environment where the app will run.",
+  "archChoices": [
+    [
+      "Tabular analytics",
+      "Vector search",
+      "Table formats"
+    ],
+    [
+      "Static site hosting",
+      "Object storage"
+    ],
+    [
+      "SQL analytics",
+      "Vector search",
+      "Hybrid search"
+    ]
+  ],
   "designTitle": "Site search design",
   "designQuestions": [["What data do we use?", "We use guide text, descriptions of tools and resources, and page headings."], ["How do we expect readers to search?", "We designed for readers who refine their search as they scan the results."], ["How do we organize the data?", "We store guides, tools and resources in separate Parquet tables for each language."], ["What runs the search?", "FDL.js reads the tables. JavaScript finds entries that contain the search term."], ["How do we deliver the files?", "The browser fetches the tables it needs over HTTP from the same host that serves the HTML."], ["Where does the search run?", "Search runs in the reader’s browser. Further searches on the same page reuse the tables in memory."]],
   "archFiles": "Files",

@@ -15,7 +15,7 @@ Readers can keep querying published files during maintenance on the source datab
 
 ### Scalability
 
-Each visitor’s browser runs its own searches. A CDN can cache the same files for many visitors, reducing traffic to the origin during a spike.
+A CDN can distribute the same files to browsers, edge locations and serverless functions. Each can run queries independently, so file delivery and query processing can scale separately.
 
 ### Maintainability
 

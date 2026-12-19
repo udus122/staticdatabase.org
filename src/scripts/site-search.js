@@ -24,7 +24,6 @@ async function searchSite(term) {
   const includes = (...fields) => fields.join('\n').toLowerCase().includes(key)
   const pages = [
     config.architecture,
-    config.updates,
     { title: config.definition, body: config.intro, url: '#what' },
     { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
   ]

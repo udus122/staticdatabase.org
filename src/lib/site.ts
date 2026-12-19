@@ -136,27 +136,24 @@ export async function loadSite(lang: 'en' | 'ja') {
   const searchData = {
     id,
     home,
-    updates: {
-      title: ui.updates.title,
-      body: [
-        ui.updates.intro,
-        ...ui.updates.steps.flat(),
-        ui.updates.note,
-      ].join(' '),
-      url: 'architecture/#updates',
-    },
     architecture: {
       title: guide.heading,
       body: [
         guide.intro[0],
-        ui.archIntro,
+        ui.comparison.title,
+        ui.comparison.client,
+        ...ui.comparison.runtimes,
+        ...ui.comparison.rows.flat(),
+        ...ui.limitHeaders,
         ...ui.archSteps,
         ui.archFlow,
         ui.archPreview + ui.archPreviewText,
         ...guide.groups.map((g) => g.title),
-        ...ui.archChoices,
-        ...[...benefits, ...limits].map(
-          ({ title, detail }) => `${title} ${detail.body}`,
+        ...ui.archChoices.flat(),
+        ...[...benefits, ...limits].map(({ title, detail }) =>
+          [title, 'reason' in detail ? detail.reason : '', detail.body].join(
+            ' ',
+          ),
         ),
       ].join(' '),
       url: 'architecture/',

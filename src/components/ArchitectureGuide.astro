@@ -1,28 +1,31 @@
 ---
 import type { Site } from '../lib/site'
 import Architecture from './Architecture.astro'
+import QueryComparison from './QueryComparison.astro'
+import BenefitIcon from './BenefitIcon.astro'
 interface Props {
   site: Site
 }
 const { site } = Astro.props
 const { guide, ui, home, technologies } = site
 const examples = [
-  ['parquet', 'iceberg', 'lance', 'ducklake'],
+  [['parquet'], ['lance'], ['iceberg', 'ducklake']],
   [
-    {
-      name: 'GitHub Pages',
-      url: 'https://pages.github.com/',
-      logo: '/logos/github.svg',
-    },
-    {
-      name: 'Workers Static Assets',
-      url: 'https://developers.cloudflare.com/workers/static-assets/',
-      logo: '/logos/cloudflare-workers-icon.svg',
-    },
-    'amazon-s3',
-    'cloudflare-r2',
+    [
+      {
+        name: 'GitHub Pages',
+        url: 'https://pages.github.com/',
+        logo: '/logos/github.svg',
+      },
+      {
+        name: 'Workers Static Assets',
+        url: 'https://developers.cloudflare.com/workers/static-assets/',
+        logo: '/logos/cloudflare-workers-icon.svg',
+      },
+    ],
+    ['amazon-s3', 'cloudflare-r2'],
   ],
-  ['duckdb', 'datafusion', 'lancedb', 'rangefind'],
+  [['duckdb', 'datafusion'], ['lancedb'], ['rangefind']],
 ]
 const preview =
   'https://queria.io' +
@@ -33,12 +36,10 @@ const preview =
 <main class="detail">
   <h1>{guide.heading}</h1>
   <p>{guide.intro[0]}</p>
-  <p>{ui.archIntro}</p>
   <Architecture site={site} detailed />
   <p><a href={preview}>{ui.archPreview}</a>{ui.archPreviewText}</p>
   <section>
     <h2>{ui.archSelection}</h2>
-    <p>{ui.archCompatibility}</p>
     <div class="architecture-tools">
       {
         guide.groups.map(({ title }, i) => (
@@ -46,62 +47,79 @@ const preview =
             <h3 lang="en" id={title.toLowerCase().replaceAll(' ', '-')}>
               {title}
             </h3>
-            <p>{ui.archChoices[i]}</p>
-            <ul>
-              {examples[i].map((id) => {
-                const tech =
-                  typeof id === 'string'
-                    ? technologies.find((t) => t.id === id)
-                    : id
-                if (!tech?.logo)
-                  throw Error('Missing architecture example: ' + id)
-                return (
-                  <li>
-                    <a href={tech.url}>
-                      <img src={tech.logo} alt="" />
-                      {tech.name}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+            {examples[i].map((group, j) => (
+              <div>
+                <h4>{ui.archChoices[i][j]}</h4>
+                <ul>
+                  {group.map((id) => {
+                    const tech =
+                      typeof id === 'string'
+                        ? technologies.find((t) => t.id === id)
+                        : id
+                    if (!tech?.logo)
+                      throw Error('Missing architecture example: ' + id)
+                    return (
+                      <li>
+                        <a href={tech.url}>
+                          <img src={tech.logo} alt="" />
+                          {tech.name}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         ))
       }
     </div>
     <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
   </section>
-  <section class="updates" aria-labelledby="updates">
-    <h2 id="updates">{ui.updates.title}</h2>
-    <p>{ui.updates.intro}</p>
-    <ol>
+  <section class="principles">
+    <h2 id="benefits">{ui.why}</h2>
+    <QueryComparison labels={ui.comparison} />
+    <div class="reasons">
       {
-        ui.updates.steps.map(([title, body]) => (
-          <li>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </li>
+        site.benefits.map(({ title, detail }, index) => (
+          <details id={detail.id}>
+            <summary>
+              <>
+                <BenefitIcon index={index} />
+                <h3>{title}</h3>
+              </>
+            </summary>
+            <p>{detail.body}</p>
+          </details>
         ))
       }
-    </ol>
-    <p>{ui.updates.note}</p>
+    </div>
   </section>
-  {
-    [
-      { id: 'benefits', heading: ui.why, items: site.benefits },
-      { id: 'limits', heading: ui.limits, items: site.limits },
-    ].map(({ id, heading, items }) => (
-      <section class="principles">
-        <h2 id={id}>{heading}</h2>
-        {items.map(({ title, detail }) => (
-          <div id={detail.id}>
-            <h3>{title}</h3>
-            <p>{detail.body}</p>
-          </div>
-        ))}
-      </section>
-    ))
-  }
+  <section class="principles">
+    <h2 id="limits">{ui.limits}</h2>
+    <table aria-labelledby="limits">
+      <thead
+        ><tr>{ui.limitHeaders.map((label) => <th scope="col">{label}</th>)}</tr
+        ></thead
+      >
+      <tbody
+        >{
+          site.limits.map(({ title, detail }) => {
+            if (!('reason' in detail)) throw Error('Missing reason: ' + title)
+            return (
+              <tr id={detail.id}>
+                <th scope="row">
+                  <h3>{title}</h3>
+                </th>
+                <td>{detail.reason}</td>
+                <td>{detail.body}</td>
+              </tr>
+            )
+          })
+        }</tbody
+      >
+    </table>
+  </section>
 </main>
 <style>
   h1 {
@@ -123,73 +141,91 @@ const preview =
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .updates ol {
+
+  .reasons {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    align-items: start;
+  }
+  details {
+    background: transparent;
     padding: 0;
-    margin: 24px 0;
-    gap: 24px;
+    font-size: 15px;
   }
-  .updates li {
-    counter-increment: step;
-  }
-  .updates h3 {
+  summary {
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: var(--ink);
+    gap: 12px;
+    padding: 14px 0;
+    list-style: none;
   }
-  .updates h3::before {
-    content: counter(step);
-    display: grid;
-    place-items: center;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
     color: var(--purple);
-    background: var(--tint);
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    font-size: 15px;
-    flex: none;
+    margin-left: auto;
+    font-size: 20px;
   }
-  .updates li p {
-    font-size: 15px;
-    margin: 8px 0 0;
+  details[open] summary::after {
+    content: '−';
   }
-  .updates > p:last-child {
-    border-left: 3px solid var(--purple);
-    padding-left: 14px;
-    font-size: 15px;
+  summary :global(svg) {
+    width: 34px;
+    stroke: var(--purple);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: none;
   }
-  @media (max-width: 800px) {
-    .updates ol {
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    .updates li p {
-      margin-left: 38px;
-    }
+  summary :global(.fill) {
+    fill: var(--highlight);
   }
-  .principles > div {
-    display: grid;
-    grid-template-columns: minmax(160px, 22%) 1fr;
-    gap: 8px 20px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
-  }
-  .principles > div:target {
-    border-color: var(--purple);
+  details p {
+    margin: 0 0 16px;
   }
   .principles h3 {
-    line-height: 1.7;
+    color: var(--ink);
+    font-size: 16px;
   }
-  .principles p {
-    margin: 0;
-    font-size: 15px;
+  td,
+  th {
+    white-space: normal;
+    font: inherit;
+    line-height: 1.65;
+    padding: 14px;
+  }
+  th {
+    font-weight: 600;
+  }
+  tbody th {
+    background: none;
+    width: 29%;
+  }
+  td {
+    color: var(--muted);
+  }
+  td:first-of-type {
+    width: 34%;
+  }
+  tbody h3 {
+    text-wrap: balance;
+    font-size: 14px;
   }
   @media (max-width: 680px) {
-    .principles > div {
+    .reasons {
       grid-template-columns: 1fr;
+    }
+    td,
+    th {
+      padding: 10px 6px;
+      overflow-wrap: anywhere;
+    }
+    table,
+    tbody h3 {
+      font-size: 13px;
     }
   }
   .architecture-tools {
@@ -199,10 +235,6 @@ const preview =
     margin: 24px 0;
   }
   .architecture-tools > div {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 10px;
     border-top: 2px solid #bba6ff;
     padding-top: 16px;
   }
@@ -212,11 +244,15 @@ const preview =
     color: var(--purple);
     margin: 0;
   }
-  .architecture-tools p {
-    font-size: 14px;
-    margin: 0;
+  h4 {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0 2px;
   }
   ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -242,11 +278,6 @@ const preview =
   @media (max-width: 800px) {
     .architecture-tools {
       grid-template-columns: 1fr;
-    }
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 16px;
     }
   }
 </style>

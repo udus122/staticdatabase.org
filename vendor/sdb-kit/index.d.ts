@@ -25,3 +25,16 @@ export function buildSearch<Row extends object>(
   options: { id: Column<Row, string>; fields: readonly Column<Row, string>[] },
 ): SearchRow[]
 export function searchIds(index: readonly SearchRow[], query: string): string[]
+
+export interface SearchHit { id: string; excerpt?: string }
+export function openSearch(
+  source: URL | readonly SearchRow[],
+  options: { entries: readonly { id: string; text: string }[] },
+): {
+  find(query: string, options?: { excerpt?: { before: number; after: number } }): Promise<SearchHit[]>
+  match(text: string, query: string): [number, number] | undefined
+}
+
+export function matchRows<Row>(
+  rows: readonly Row[], query: string, text: (row: Row) => string,
+): Row[]

@@ -74,7 +74,7 @@ function pageVersion(lang) {
   return version
 }
 
-// Use the same Python environment as build_data.py, without rebuilding anything.
+// Use the same Python environment as the catalog writer, without rebuilding anything.
 function readParquet(dir) {
   return JSON.parse(
     execFileSync(

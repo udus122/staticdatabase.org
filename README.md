@@ -52,6 +52,10 @@ You can set `CHROMIUM` to an installed Chromium executable instead of installing
 
 During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. This check runs entirely locally.
 
+After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that the five pages in each language reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`.
+
+[SDB Kit](vendor/sdb-kit/package.json) is a development dependency. The repository includes the six distribution files for version 0.1.0-alpha.2 so a clean checkout can run the checks without registry credentials. The browser still uses FDL.js. No extra search data is published.
+
 ## Deployment
 
 [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) publishes [staticdatabase.org](https://staticdatabase.org/) from `main` in this repository. Every push to `main`, including a pull request merge, triggers a production build of `staticdatabase-org`. Preview builds are disabled. Get release approval before merging.

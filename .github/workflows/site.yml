@@ -34,7 +34,8 @@ jobs:
           .venv/bin/python -m pip install -r requirements.txt
           pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
+      - name: Build site and verify catalog exports with SDB Kit
+        run: pnpm build
       - run: pnpm exec playwright-core install --with-deps chromium
       - name: Test both languages
         run: |

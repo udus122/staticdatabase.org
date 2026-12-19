@@ -7,7 +7,7 @@ interface Props {
   page?: 'fdl'
 }
 
-const { lang, ui, id, design } = Astro.props.site
+const { lang, ui, id } = Astro.props.site
 ---
 
 <main class="detail">
@@ -56,26 +56,11 @@ const { lang, ui, id, design } = Astro.props.site
     <p id="demo-status" role="status"></p>
     <div class="hits"></div>
   </section>
-  <section id="design">
-    <h2>{ui.designTitle}</h2>
-    {
-      design.map(({ name, question, answer }) => (
-        <div>
-          <h3>
-            <span lang="en">{name}</span>
-            {question}
-          </h3>
-          <p>{answer}</p>
-        </div>
-      ))
-    }
-  </section>
 </main>
 <style>
   .search-intro {
     white-space: pre-line;
   }
-  #design,
   .stack {
     margin-top: 40px;
   }
@@ -114,34 +99,5 @@ const { lang, ui, id, design } = Astro.props.site
   }
   a:hover {
     text-decoration: underline;
-  }
-  #design > div {
-    display: grid;
-    grid-template-columns: 32% 1fr;
-    align-items: center;
-    gap: 6px 24px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-  }
-  #design h3 {
-    margin: 0;
-    line-height: 1.7;
-    font-size: 16px;
-  }
-  #design span {
-    display: block;
-    color: var(--purple);
-    font-size: 13px;
-    margin-bottom: 3px;
-  }
-  #design > div p {
-    margin: 0;
-    font-size: 15px;
-    color: var(--muted);
-  }
-  @media (max-width: 680px) {
-    #design > div {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

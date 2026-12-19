@@ -59,6 +59,7 @@ function pageVersion(lang) {
     'ecosystem/',
     '',
     'architecture/',
+    'faq/',
     'fdl/',
   ]) {
     const path = root + route + 'index.html'

@@ -33,7 +33,7 @@ Keep guide headings unique within each language. For a catalog entry, follow [th
 ## How the site works
 
 1. [Astro Content Collections](src/content.config.ts) load the guides and validate the catalog. [The site builder](src/lib/site.ts) uses the same entries for pages and searchable rows.
-2. [SDB Kit’s FDL writer](vendor/sdb-kit/write_fdl.py) writes four tables in one FDL snapshot per language — `sections`, `technologies`, `showcases` and `showcase_technologies`. It also exports SQLite and individual Parquet files. Astro copies the data into `dist/data/`.
+2. [The catalog builder](build_catalog.py) calls `fdl.build.write_tables` to write four tables in one FDL snapshot per language — `sections`, `technologies`, `showcases` and `showcase_technologies`. It also exports SQLite and individual Parquet files. Astro copies the data into `dist/data/`.
 3. Each page references a specific snapshot. [The browser reader](src/scripts/database.js) opens it on demand with FDL.js. The directories and search share table reads on that page. Searching from a directory only adds the guide sections. For this small dataset, case-insensitive substring matching is enough.
 
 Local builds retain earlier snapshots in `static/data/`. Use public content only. Build releases from a clean checkout to avoid publishing local history.
@@ -52,9 +52,7 @@ You can set `CHROMIUM` to an installed Chromium executable instead of installing
 
 During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. This check runs entirely locally.
 
-After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all six pages in each language (home, architecture, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`.
-
-[SDB Kit](vendor/sdb-kit/package.json) 0.2.1 is vendored so a clean checkout needs no registry credentials. The build passes the four tables to `writeFdl` once per language. FDL manages versions. Search uses `matchRows` on the rows already loaded by FDL.js. No extra search data is published.
+After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all six pages in each language (home, architecture, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`. Run `node catalog-test.mjs` to test the verifier against disposable copies with invalid rows, a mismatched Parquet file and an outdated FAQ version.
 
 ## Deployment
 

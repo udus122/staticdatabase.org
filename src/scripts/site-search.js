@@ -1,4 +1,3 @@
-import { matchRows } from '@sdb/kit'
 import { config, tables } from './database.js'
 
 const header = document.querySelector('body > header')
@@ -20,6 +19,9 @@ const headings = new Map(config.headings)
 const lang = document.documentElement.lang
 
 async function searchSite(term) {
+  const key = term.toLowerCase()
+  const matches = (rows, text) =>
+    rows.filter((row) => text(row).toLowerCase().includes(key))
   const rows = await tables(
     'main.sections',
     'main.technologies',
@@ -31,11 +33,9 @@ async function searchSite(term) {
     { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
   ]
   return [
-    ...matchRows(pages, term, (p) => p.title + ' ' + p.body),
-    ...matchRows(rows['main.sections'], term, (r) =>
-      [r.title, r.body].join('\n'),
-    ),
-    ...matchRows(rows['main.technologies'], term, (t) =>
+    ...matches(pages, (p) => p.title + ' ' + p.body),
+    ...matches(rows['main.sections'], (r) => [r.title, r.body].join('\n')),
+    ...matches(rows['main.technologies'], (t) =>
       [t.name, t.description].join('\n'),
     ).map((t) => ({
       title: t.name,
@@ -43,7 +43,7 @@ async function searchSite(term) {
       source: 'ecosystem',
       url: 'ecosystem/?tech=' + t.id,
     })),
-    ...matchRows(rows['main.showcases'], term, (s) =>
+    ...matches(rows['main.showcases'], (s) =>
       [s.title, s.publisher, s.description].join('\n'),
     ).map((s) => ({
       title: s.title,

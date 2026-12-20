@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content'
-import { writeFdl } from '@sdb/kit/fdl'
+import { execFileSync } from 'node:child_process'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { toString as nodeText } from 'mdast-util-to-string'
 import en from '../../ui.en.json'
@@ -132,16 +132,14 @@ export async function loadSite(lang: 'en' | 'ja') {
     category,
     body,
   }))
-  const { id } = writeFdl(
-    { sections, ...catalog },
-    {
-      root: `static/data/${lang}`,
-      python: '.venv/bin/python',
-      author: 'staticdatabase',
-      message: `Guide ${lang}`,
-      exports: ['sqlite', 'parquet'],
-    },
-  )
+  const id = execFileSync('.venv/bin/python', ['build_catalog.py', lang], {
+    input: JSON.stringify({ sections, ...catalog }, (key, value) => {
+      if (value === undefined) throw Error(`Missing table value: ${key}`)
+      return value
+    }),
+    encoding: 'utf8',
+    stdio: ['pipe', 'pipe', 'inherit'],
+  }).trim()
   const searchData = {
     id,
     home,

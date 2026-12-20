@@ -1,14 +1,26 @@
+import { deepStrictEqual } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { openDatabase } from '@queria-io/fdl'
 import { fileStore } from '@queria-io/fdl/node'
-import { checkRows } from '@sdb/kit'
 
 const keys = {
   technologies: ['id'],
   showcases: ['id'],
   showcase_technologies: ['showcase_id', 'technology_id'],
+}
+
+// Compare by identity, including both columns of each resource link.
+function byKey(rows, key) {
+  const index = new Map()
+  for (const row of rows) {
+    const id = JSON.stringify(key.map((column) => row[column]))
+    if (index.has(id)) throw Error('Duplicate key ' + id)
+    // node:sqlite returns rows with a null prototype.
+    index.set(id, { ...row })
+  }
+  return index
 }
 
 // Build expectations from the source JSON independently of the generated files.
@@ -118,7 +130,7 @@ for (const lang of ['en', 'ja']) {
       }
       for (const [format, read] of Object.entries(readers)) {
         try {
-          checkRows(want[table], await read(), { key })
+          deepStrictEqual(byKey(await read(), key), byKey(want[table], key))
         } catch (cause) {
           throw Error([lang, format, table, cause.message].join(' '), { cause })
         }

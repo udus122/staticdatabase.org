@@ -121,14 +121,13 @@
   "overview": "Query the same static database from a browser, CLI, edge runtime or serverless function.",
   "allTools": "Explore the Ecosystem",
   "stepsTitle": "Searching the site in your browser",
-  "buildOverview": "Astro builds the pages and SDB Kit builds the tables from the same Markdown and JSON files. Edit a resource description once and the change appears in both the directory and search results.",
+  "buildOverview": "The site uses the same Markdown and JSON files to build the pages and the searchable tables. Edit a resource description once and the change appears in both the directory and search results.",
   "stackTitle": "One source for pages and data",
   "usage": "How we use it",
   "technology": "Technology",
   "stack": {
     "Astro": "Generate HTML from Markdown and JSON",
-    "SDB Kit": "Build tables, check catalog exports against the source JSON and match search terms in the browser",
-    "FDL": "Track published versions of the tables",
+    "FDL": "Build four tables per language and track their versions",
     "Parquet": "Store the guide, tools and resources in columnar files",
     "FDL.js": "Read tables in the browser for listings and search"
   },

@@ -26,27 +26,28 @@ export function loadTypes(lang: Lang) {
 
 // Text shown on the page, without URLs and IDs, for site search.
 export function searchText(guide: TypesGuide) {
-  const { mechanism, combine, versions, choose } = guide
+  const { choose, mechanism, combine, versions } = guide
+  const names = (items: { name: string }[]) => items.map(({ name }) => name)
   const examples = (items: { name: string; note: string }[]) =>
     items.flatMap(({ name, note }) => [name, note])
   return [
     guide.lead,
     guide.note,
+    choose.title,
+    guide.details,
+    ...guide.types.flatMap((type) => [
+      type.name,
+      type.task,
+      ...names(type.formats),
+      ...names(type.readers),
+      type.how,
+      type.caution,
+      ...names(type.datasets?.items ?? []),
+    ]),
     mechanism.title,
     mechanism.intro,
     ...mechanism.steps.flatMap(({ title, body }) => [title, body]),
     ...mechanism.notes,
-    ...guide.types.flatMap((type) => [
-      type.name,
-      type.by,
-      type.layout,
-      type.reads,
-      type.good,
-      type.poor,
-      ...examples(type.examples),
-      ...type.readers.items.map(({ name }) => name),
-      type.readers.note,
-    ]),
     combine.title,
     combine.intro,
     ...combine.patterns.flatMap(({ title, body, examples: items }) => [
@@ -56,7 +57,6 @@ export function searchText(guide: TypesGuide) {
     ]),
     versions.title,
     versions.body,
-    choose.title,
-    ...choose.rows.flatMap((row) => [row.task, row.try]),
+    ...examples(versions.examples),
   ].join(' ')
 }

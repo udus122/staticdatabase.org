@@ -42,8 +42,6 @@ export function searchText(guide: TypesGuide) {
       ...names(type.readers),
       type.how,
       type.caution,
-      ...examples(type.examples),
-      ...names(type.datasets?.items ?? []),
     ]),
     mechanism.title,
     mechanism.intro,

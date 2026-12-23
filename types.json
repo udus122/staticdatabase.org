@@ -20,7 +20,6 @@
   },
   "details": { "en": "How each type works", "ja": "各種類の仕組み" },
   "caution": { "en": "Watch out", "ja": "注意点" },
-  "example": { "en": "In use", "ja": "実例" },
   "types": [
     {
       "id": "table",
@@ -43,16 +42,6 @@
         { "name": "DuckDB", "url": "https://duckdb.org/" },
         { "name": "DataFusion", "url": "https://datafusion.apache.org/" },
         { "name": "hyparquet", "url": "https://github.com/hyparam/hyparquet" }
-      ],
-      "examples": [
-        {
-          "name": "Hugging Face SQL Console",
-          "url": "https://huggingface.co/blog/sql-console",
-          "note": {
-            "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm",
-            "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計"
-          }
-        }
       ]
     },
     {
@@ -76,13 +65,6 @@
         { "name": "SQLite", "url": "https://www.sqlite.org/" },
         { "name": "sql.js-httpvfs", "url": "https://github.com/phiresky/sql.js-httpvfs" },
         { "name": "DuckDB", "url": "https://duckdb.org/" }
-      ],
-      "examples": [
-        {
-          "name": "sql.js-httpvfs",
-          "url": "https://phiresky.github.io/blog/2021/hosting-sqlite-databases-on-github-pages/",
-          "note": { "en": "Queries SQLite on GitHub Pages from the browser", "ja": "GitHub Pages に置いた SQLite をブラウザから検索" }
-        }
       ]
     },
     {
@@ -91,25 +73,19 @@
       "by": { "en": "An exact ID or key", "ja": "完全に一致する ID やキー" },
       "task": { "en": "Show one record from its ID", "ja": "ID から1件を表示する" },
       "how": {
-        "en": "The file name contains the key, so the app can request the file directly by URL. With one file per key, a lookup takes one request and needs no query engine.",
-        "ja": "ファイル名にキーを使い、URL を指定して直接取得します。1件を1ファイルにすれば、1回のリクエストで読めます。クエリエンジンは使いません。"
+        "en": "Records are sorted by key and stored in files called SSTables, along with an index. A lookup reads only the block that contains the key. For small data, one JSON file per key also works.",
+        "ja": "データをキーの順に並べ、インデックスと一緒に SSTable という形式のファイルに保存します。キーを含むブロックだけを読みます。データが少なければ、1件を1つの JSON ファイルにする方法もあります。"
       },
       "caution": {
         "en": "Partial matches, sorting and totals need another index or a full read.",
         "ja": "部分一致の検索、並べ替え、集計には、別のインデックスか全件の読み込みが必要です。"
       },
       "formats": [
+        { "name": "SSTable", "url": "https://slatedb.io/docs/design/files/" },
         { "name": "JSON", "url": "https://www.rfc-editor.org/rfc/rfc8259" }
       ],
       "readers": [
-        { "name": "fetch", "url": "https://developer.mozilla.org/docs/Web/API/Fetch_API" }
-      ],
-      "examples": [
-        {
-          "name": "Exchange API",
-          "url": "https://github.com/fawazahmed0/exchange-api",
-          "note": { "en": "Serves exchange rates as one JSON file per currency", "ja": "通貨ごとの JSON ファイルで為替レートを配信" }
-        }
+        { "name": "SlateDB", "url": "https://slatedb.io/" }
       ]
     },
     {
@@ -132,13 +108,6 @@
       "readers": [
         { "name": "Pagefind", "url": "https://pagefind.app/" },
         { "name": "MiniSearch", "url": "https://github.com/lucaong/minisearch" }
-      ],
-      "examples": [
-        {
-          "name": "Godot Docs",
-          "url": "https://godot.pagefind.app/",
-          "note": { "en": "Searches the Godot documentation with Pagefind", "ja": "Godot のドキュメントを Pagefind で検索" }
-        }
       ]
     },
     {
@@ -161,16 +130,6 @@
       "readers": [
         { "name": "LanceDB", "url": "https://lancedb.com/" },
         { "name": "HypVector", "url": "https://www.npmjs.com/package/hypvector" }
-      ],
-      "examples": [
-        {
-          "name": "Metagenomi",
-          "url": "https://aws.amazon.com/blogs/architecture/a-scalable-elastic-database-and-search-solution-for-1b-vectors-built-on-lancedb-and-amazon-s3/",
-          "note": {
-            "en": "Searches over a billion protein vectors on Amazon S3 from Lambda",
-            "ja": "S3 上の10億件を超えるタンパク質ベクトルを Lambda から検索"
-          }
-        }
       ]
     },
     {
@@ -196,13 +155,6 @@
         { "name": "PMTiles + MapLibre", "url": "https://github.com/protomaps/PMTiles" },
         { "name": "FlatGeobuf", "url": "https://github.com/flatgeobuf/flatgeobuf" },
         { "name": "bbi-js", "url": "https://github.com/GMOD/bbi-js" }
-      ],
-      "examples": [
-        {
-          "name": "Protomaps",
-          "url": "https://maps.protomaps.com/",
-          "note": { "en": "Displays a world map from PMTiles", "ja": "PMTiles から世界地図を表示" }
-        }
       ]
     },
     {
@@ -229,21 +181,7 @@
         { "name": "geotiff.js", "url": "https://github.com/geotiffjs/geotiff.js" },
         { "name": "zarrita.js", "url": "https://github.com/manzt/zarrita.js" },
         { "name": "Xarray", "url": "https://xarray.dev/" }
-      ],
-      "examples": [
-        {
-          "name": "Open Climate Risk",
-          "url": "https://carbonplan.org/research/climate-risk",
-          "note": { "en": "Displays wildfire risk data in Zarr on a map in the browser", "ja": "Zarr の山火事リスクをブラウザで地図に表示" }
-        }
-      ],
-      "datasets": {
-        "label": { "en": "Public data", "ja": "公開データの例" },
-        "items": [
-          { "name": "Sentinel-2 COGs", "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/" },
-          { "name": "ARCO-ERA5", "url": "https://github.com/google-research/arco-era5" }
-        ]
-      }
+      ]
     },
     {
       "id": "graph",
@@ -268,24 +206,6 @@
       "readers": [
         { "name": "rete", "url": "https://github.com/caviri/rete" },
         { "name": "Routes", "url": "https://github.com/queria-io/routes" }
-      ],
-      "examples": [
-        {
-          "name": "rete playground",
-          "url": "https://caviri.github.io/rete/docs/playground.html",
-          "note": {
-            "en": "Runs SPARQL in the browser on public graphs, such as bibliographic data",
-            "ja": "論文の書誌情報などの公開グラフを、ブラウザから SPARQL で検索"
-          }
-        },
-        {
-          "name": "Routes",
-          "url": "https://github.com/queria-io/routes",
-          "note": {
-            "en": "Finds routes in the browser or on the edge from road network tiles in PMTiles. Developed by this site's maintainer",
-            "ja": "PMTiles に入れた道路網から、ブラウザやエッジで経路を計算。このサイトの運営者が開発"
-          }
-        }
       ]
     }
   ],

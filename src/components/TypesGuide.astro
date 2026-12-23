@@ -64,7 +64,7 @@ const { choose, mechanism, combine, versions } = guide
     <h2 id="details">{guide.details}</h2>
     <div class="types-grid">
       {
-        guide.types.map(({ id, name, how, caution, datasets }) => (
+        guide.types.map(({ id, name, how, caution, example, datasets }) => (
           <section class="type">
             <h3 id={id}>
               <TypeIcon id={id} />
@@ -73,6 +73,11 @@ const { choose, mechanism, combine, versions } = guide
             <p>{how}</p>
             <p>
               <strong>{guide.caution}</strong> {caution}
+            </p>
+            <p>
+              <strong>{guide.example}</strong>
+              <Links items={[example]} />
+              {example.note}
             </p>
             {datasets && (
               <p>

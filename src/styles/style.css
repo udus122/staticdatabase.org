@@ -731,16 +731,13 @@ main a[href^="https://"]::after,
 .community a::after {
   content: "";
   display: inline-block;
-  width: 11px;
-  height: 11px;
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
   flex: none;
   vertical-align: 0.1em;
   background: var(--subtle);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M3 2h7v7' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-main :is(#cards, .lead, .contribute) a[href^="https://"]::after,
-main a.catalog-link[href^="https://"]::after {
-  margin-left: 5px;
 }
 .stage a:is(:hover, :focus-visible) {
   color: var(--purple);

@@ -2,8 +2,8 @@
   "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
   "more": { "en": "Compare the types and choose one", "ja": "各種類の用途と仕組みを見る" },
   "lead": {
-    "en": "Static databases fall into eight basic types by search method. You can also combine them.",
-    "ja": "静的データベースは、検索方法によって8種類に分けられます。複数の種類を組み合わせることもできます。"
+    "en": "Static databases fall into seven basic types by search method. Every type publishes files to static hosting, such as object storage, and searches them inside the app. You can also combine types.",
+    "ja": "静的データベースは、検索方法によって7種類に分けられます。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。複数の種類を組み合わせることもできます。"
   },
   "note": {
     "en": "This is a working classification for this guide, not an industry standard. One file format can appear under more than one type.",
@@ -20,6 +20,7 @@
   },
   "details": { "en": "How each type works", "ja": "各種類の仕組み" },
   "caution": { "en": "Watch out", "ja": "注意点" },
+  "example": { "en": "In use", "ja": "実例" },
   "types": [
     {
       "id": "table",
@@ -42,7 +43,12 @@
         { "name": "DuckDB", "url": "https://duckdb.org/" },
         { "name": "DataFusion", "url": "https://datafusion.apache.org/" },
         { "name": "hyparquet", "url": "https://github.com/hyparam/hyparquet" }
-      ]
+      ],
+      "example": {
+        "name": "Hugging Face SQL Console",
+        "url": "https://huggingface.co/blog/sql-console",
+        "note": { "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm", "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計" }
+      }
     },
     {
       "id": "database-file",
@@ -65,7 +71,12 @@
         { "name": "SQLite", "url": "https://www.sqlite.org/" },
         { "name": "sql.js-httpvfs", "url": "https://github.com/phiresky/sql.js-httpvfs" },
         { "name": "DuckDB", "url": "https://duckdb.org/" }
-      ]
+      ],
+      "example": {
+        "name": "sql.js-httpvfs",
+        "url": "https://phiresky.github.io/blog/2021/hosting-sqlite-databases-on-github-pages/",
+        "note": { "en": "Queries SQLite on GitHub Pages from the browser", "ja": "GitHub Pages に置いた SQLite をブラウザから検索" }
+      }
     },
     {
       "id": "key-value",
@@ -73,20 +84,24 @@
       "by": { "en": "An exact ID or key", "ja": "完全に一致する ID やキー" },
       "task": { "en": "Show one record from its ID", "ja": "ID から1件を表示する" },
       "how": {
-        "en": "The key determines the location, such as a file name. With one file per key, a lookup takes one request.",
-        "ja": "ファイル名にキーを使うなどして、キーから保存場所が決まるようにします。1件を1ファイルにすれば、1回のリクエストで読めます。"
+        "en": "The file name contains the key, so the app can request the file directly by URL. With one file per key, a lookup takes one request and needs no query engine.",
+        "ja": "ファイル名にキーを使い、URL を指定して直接取得します。1件を1ファイルにすれば、1回のリクエストで読めます。クエリエンジンは使いません。"
       },
       "caution": {
         "en": "Partial matches, sorting and totals need another index or a full read.",
         "ja": "部分一致の検索、並べ替え、集計には、別のインデックスか全件の読み込みが必要です。"
       },
       "formats": [
-        { "name": "cdb", "url": "https://cr.yp.to/cdb.html" },
         { "name": "JSON", "url": "https://www.rfc-editor.org/rfc/rfc8259" }
       ],
       "readers": [
         { "name": "fetch", "url": "https://developer.mozilla.org/docs/Web/API/Fetch_API" }
-      ]
+      ],
+      "example": {
+        "name": "Exchange API",
+        "url": "https://github.com/fawazahmed0/exchange-api",
+        "note": { "en": "Serves exchange rates as one JSON file per currency", "ja": "通貨ごとの JSON ファイルで為替レートを配信" }
+      }
     },
     {
       "id": "full-text",
@@ -103,14 +118,17 @@
       },
       "formats": [
         { "name": "Pagefind", "url": "https://pagefind.app/" },
-        { "name": "Tantivy", "url": "https://github.com/quickwit-oss/tantivy" },
         { "name": "MiniSearch", "url": "https://github.com/lucaong/minisearch" }
       ],
       "readers": [
         { "name": "Pagefind", "url": "https://pagefind.app/" },
-        { "name": "Tantivy", "url": "https://github.com/quickwit-oss/tantivy" },
         { "name": "MiniSearch", "url": "https://github.com/lucaong/minisearch" }
-      ]
+      ],
+      "example": {
+        "name": "Godot Docs",
+        "url": "https://godot.pagefind.app/",
+        "note": { "en": "Searches the Godot documentation with Pagefind", "ja": "Godot のドキュメントを Pagefind で検索" }
+      }
     },
     {
       "id": "vector",
@@ -132,7 +150,15 @@
       "readers": [
         { "name": "LanceDB", "url": "https://lancedb.com/" },
         { "name": "HypVector", "url": "https://www.npmjs.com/package/hypvector" }
-      ]
+      ],
+      "example": {
+        "name": "Metagenomi",
+        "url": "https://aws.amazon.com/blogs/architecture/a-scalable-elastic-database-and-search-solution-for-1b-vectors-built-on-lancedb-and-amazon-s3/",
+        "note": {
+          "en": "Searches over a billion protein vectors on Amazon S3 from Lambda",
+          "ja": "S3 上の10億件を超えるタンパク質ベクトルを Lambda から検索"
+        }
+      }
     },
     {
       "id": "spatial",
@@ -157,7 +183,12 @@
         { "name": "PMTiles + MapLibre", "url": "https://github.com/protomaps/PMTiles" },
         { "name": "FlatGeobuf", "url": "https://github.com/flatgeobuf/flatgeobuf" },
         { "name": "bbi-js", "url": "https://github.com/GMOD/bbi-js" }
-      ]
+      ],
+      "example": {
+        "name": "Protomaps",
+        "url": "https://maps.protomaps.com/",
+        "note": { "en": "Displays a world map from PMTiles", "ja": "PMTiles から世界地図を表示" }
+      }
     },
     {
       "id": "array",
@@ -190,29 +221,12 @@
           { "name": "Sentinel-2 COGs", "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/" },
           { "name": "ARCO-ERA5", "url": "https://github.com/google-research/arco-era5" }
         ]
+      },
+      "example": {
+        "name": "Open Climate Risk",
+        "url": "https://carbonplan.org/research/climate-risk",
+        "note": { "en": "Displays wildfire risk data in Zarr on a map in the browser", "ja": "Zarr の山火事リスクをブラウザで地図に表示" }
       }
-    },
-    {
-      "id": "graph",
-      "name": { "en": "Graph", "ja": "グラフ型" },
-      "by": { "en": "Connections between items", "ja": "もの同士のつながり" },
-      "task": { "en": "Find a route or follow relationships", "ja": "経路を探す、人や組織の関係をたどる" },
-      "how": {
-        "en": "Each node is stored with a list of the nodes it connects to. A search starts at one node and reads the parts it reaches.",
-        "ja": "点ごとに、つながっている相手の一覧を保存します。出発点から順に、たどった先の部分を読みます。"
-      },
-      "caution": {
-        "en": "Long searches over HTTP are slow. For a small graph, loading it in full is simpler.",
-        "ja": "HTTP 越しに遠くまでたどると時間がかかります。小さなグラフなら、最初に全体を読み込む方が簡単です。"
-      },
-      "formats": [
-        { "name": "Valhalla tiles", "url": "https://github.com/valhalla/valhalla/blob/master/docs/docs/concepts/tiles.md" },
-        { "name": "RDF HDT", "url": "https://www.w3.org/submissions/HDT/" }
-      ],
-      "readers": [
-        { "name": "Valhalla", "url": "https://github.com/valhalla/valhalla" },
-        { "name": "HDT-Node", "url": "https://github.com/RubenVerborgh/HDT-Node" }
-      ]
     }
   ],
   "mechanism": {
@@ -297,6 +311,14 @@
           "label": { "en": "How to keep versions in sync", "ja": "版のずれを防ぐ方法" }
         },
         "examples": [
+          {
+            "name": "Open Climate Risk",
+            "url": "https://carbonplan.org/blog/mapping-ocr-data",
+            "note": {
+              "en": "Zarr, PMTiles and GeoParquet for a wildfire risk map, with no custom servers",
+              "ja": "Zarr・PMTiles・GeoParquet を使い、専用のサーバーなしで山火事リスクの地図を公開"
+            }
+          },
           {
             "name": "OpenSidewalkMap",
             "url": "https://github.com/kauevestena/oswm_codebase",

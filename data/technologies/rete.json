@@ -1,0 +1,10 @@
+{
+  "id": "rete",
+  "name": "rete",
+  "category": "engine",
+  "url": "https://github.com/caviri/rete",
+  "description": {
+    "ja": "ナレッジグラフ（RDF）を1つのファイルにまとめ、必要な部分だけを HTTP で読み込んで SPARQL で検索できます。",
+    "en": "Stores an RDF knowledge graph in one file and runs SPARQL by fetching only the byte ranges it needs."
+  }
+}

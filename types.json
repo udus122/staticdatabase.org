@@ -2,8 +2,8 @@
   "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
   "more": { "en": "Compare the types and choose one", "ja": "各種類の用途と仕組みを見る" },
   "lead": {
-    "en": "Static databases fall into seven basic types by search method. Every type publishes files to static hosting, such as object storage, and searches them inside the app. You can also combine types.",
-    "ja": "静的データベースは、検索方法によって7種類に分けられます。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。複数の種類を組み合わせることもできます。"
+    "en": "Static databases fall into eight basic types by search method. Every type publishes files to static hosting, such as object storage, and searches them inside the app. You can also combine types.",
+    "ja": "静的データベースは、検索方法によって8種類に分けられます。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。複数の種類を組み合わせることもできます。"
   },
   "note": {
     "en": "This is a working classification for this guide, not an industry standard. One file format can appear under more than one type.",
@@ -47,7 +47,10 @@
       "example": {
         "name": "Hugging Face SQL Console",
         "url": "https://huggingface.co/blog/sql-console",
-        "note": { "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm", "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計" }
+        "note": {
+          "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm",
+          "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計"
+        }
       }
     },
     {
@@ -226,6 +229,34 @@
         "name": "Open Climate Risk",
         "url": "https://carbonplan.org/research/climate-risk",
         "note": { "en": "Displays wildfire risk data in Zarr on a map in the browser", "ja": "Zarr の山火事リスクをブラウザで地図に表示" }
+      }
+    },
+    {
+      "id": "graph",
+      "name": { "en": "Graph", "ja": "グラフ型" },
+      "by": { "en": "Connections between items", "ja": "もの同士のつながり" },
+      "task": { "en": "Follow relationships between people, organizations and works", "ja": "人・組織・作品などの関係をたどる" },
+      "how": {
+        "en": "Each relationship is stored as a subject, a predicate and an object, and sorted in several orders. The query engine picks the order that suits the query and reads only the matching parts.",
+        "ja": "関係を「主語・述語・目的語」の組で保存し、複数の順に並べておきます。検索に合う並びを選び、必要な部分だけを読みます。"
+      },
+      "caution": {
+        "en": "Following many relationships takes more requests. The .rete format can still change before version 1.0.",
+        "ja": "多くの関係をたどると、リクエストが増えます。rete は開発中で、バージョン 1.0 までは形式が変わる可能性があります。"
+      },
+      "formats": [
+        { "name": ".rete", "url": "https://caviri.github.io/rete/docs/SPEC.html" }
+      ],
+      "readers": [
+        { "name": "rete", "url": "https://github.com/caviri/rete" }
+      ],
+      "example": {
+        "name": "rete playground",
+        "url": "https://caviri.github.io/rete/docs/playground.html",
+        "note": {
+          "en": "Runs SPARQL in the browser on public graphs, such as bibliographic data",
+          "ja": "論文の書誌情報などの公開グラフを、ブラウザから SPARQL で検索"
+        }
       }
     }
   ],

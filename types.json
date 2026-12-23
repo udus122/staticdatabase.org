@@ -209,8 +209,8 @@
       "name": { "en": "Hybrid", "ja": "ハイブリッド型" },
       "by": { "en": "Two or more search methods", "ja": "複数の検索方法" },
       "task": {
-        "en": "Search by both words and meaning, or filter text results by location",
-        "ja": "言葉と意味の両方で文書を探す、場所で絞って全文検索する"
+        "en": "Search by both words and meaning, or filter full-text results by column values",
+        "ja": "言葉と意味の両方で文書を探す、日付や分類で絞って全文検索する"
       },
       "how": {
         "en": "A hybrid uses two or more of the eight search methods together. For example, SQLite FTS5 combines SQL filters with full-text search in one query. Another way is to use a separate format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs.",
@@ -221,12 +221,10 @@
         "ja": "形式を使い分ける場合は、すべてのファイルを同時に更新します。一部だけ新しくすると、検索結果と集計の内容が食い違います。"
       },
       "formats": [
-        { "name": "Rangefind", "url": "https://github.com/xjodoin/rangefind" },
         { "name": "Lance", "url": "https://lance.org/format/index/" },
         { "name": "SQLite FTS5", "url": "https://www.sqlite.org/fts5.html" }
       ],
       "readers": [
-        { "name": "Rangefind", "url": "https://github.com/xjodoin/rangefind" },
         { "name": "LanceDB", "url": "https://lancedb.com/" },
         { "name": "SQLite", "url": "https://www.sqlite.org/" }
       ]

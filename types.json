@@ -44,14 +44,16 @@
         { "name": "DataFusion", "url": "https://datafusion.apache.org/" },
         { "name": "hyparquet", "url": "https://github.com/hyparam/hyparquet" }
       ],
-      "example": {
-        "name": "Hugging Face SQL Console",
-        "url": "https://huggingface.co/blog/sql-console",
-        "note": {
-          "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm",
-          "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計"
+      "examples": [
+        {
+          "name": "Hugging Face SQL Console",
+          "url": "https://huggingface.co/blog/sql-console",
+          "note": {
+            "en": "Runs SQL on public datasets in Parquet with DuckDB-Wasm",
+            "ja": "公開データセットの Parquet を、ブラウザの DuckDB-Wasm で集計"
+          }
         }
-      }
+      ]
     },
     {
       "id": "database-file",
@@ -75,11 +77,13 @@
         { "name": "sql.js-httpvfs", "url": "https://github.com/phiresky/sql.js-httpvfs" },
         { "name": "DuckDB", "url": "https://duckdb.org/" }
       ],
-      "example": {
-        "name": "sql.js-httpvfs",
-        "url": "https://phiresky.github.io/blog/2021/hosting-sqlite-databases-on-github-pages/",
-        "note": { "en": "Queries SQLite on GitHub Pages from the browser", "ja": "GitHub Pages に置いた SQLite をブラウザから検索" }
-      }
+      "examples": [
+        {
+          "name": "sql.js-httpvfs",
+          "url": "https://phiresky.github.io/blog/2021/hosting-sqlite-databases-on-github-pages/",
+          "note": { "en": "Queries SQLite on GitHub Pages from the browser", "ja": "GitHub Pages に置いた SQLite をブラウザから検索" }
+        }
+      ]
     },
     {
       "id": "key-value",
@@ -100,11 +104,13 @@
       "readers": [
         { "name": "fetch", "url": "https://developer.mozilla.org/docs/Web/API/Fetch_API" }
       ],
-      "example": {
-        "name": "Exchange API",
-        "url": "https://github.com/fawazahmed0/exchange-api",
-        "note": { "en": "Serves exchange rates as one JSON file per currency", "ja": "通貨ごとの JSON ファイルで為替レートを配信" }
-      }
+      "examples": [
+        {
+          "name": "Exchange API",
+          "url": "https://github.com/fawazahmed0/exchange-api",
+          "note": { "en": "Serves exchange rates as one JSON file per currency", "ja": "通貨ごとの JSON ファイルで為替レートを配信" }
+        }
+      ]
     },
     {
       "id": "full-text",
@@ -127,11 +133,13 @@
         { "name": "Pagefind", "url": "https://pagefind.app/" },
         { "name": "MiniSearch", "url": "https://github.com/lucaong/minisearch" }
       ],
-      "example": {
-        "name": "Godot Docs",
-        "url": "https://godot.pagefind.app/",
-        "note": { "en": "Searches the Godot documentation with Pagefind", "ja": "Godot のドキュメントを Pagefind で検索" }
-      }
+      "examples": [
+        {
+          "name": "Godot Docs",
+          "url": "https://godot.pagefind.app/",
+          "note": { "en": "Searches the Godot documentation with Pagefind", "ja": "Godot のドキュメントを Pagefind で検索" }
+        }
+      ]
     },
     {
       "id": "vector",
@@ -154,14 +162,16 @@
         { "name": "LanceDB", "url": "https://lancedb.com/" },
         { "name": "HypVector", "url": "https://www.npmjs.com/package/hypvector" }
       ],
-      "example": {
-        "name": "Metagenomi",
-        "url": "https://aws.amazon.com/blogs/architecture/a-scalable-elastic-database-and-search-solution-for-1b-vectors-built-on-lancedb-and-amazon-s3/",
-        "note": {
-          "en": "Searches over a billion protein vectors on Amazon S3 from Lambda",
-          "ja": "S3 上の10億件を超えるタンパク質ベクトルを Lambda から検索"
+      "examples": [
+        {
+          "name": "Metagenomi",
+          "url": "https://aws.amazon.com/blogs/architecture/a-scalable-elastic-database-and-search-solution-for-1b-vectors-built-on-lancedb-and-amazon-s3/",
+          "note": {
+            "en": "Searches over a billion protein vectors on Amazon S3 from Lambda",
+            "ja": "S3 上の10億件を超えるタンパク質ベクトルを Lambda から検索"
+          }
         }
-      }
+      ]
     },
     {
       "id": "spatial",
@@ -187,11 +197,13 @@
         { "name": "FlatGeobuf", "url": "https://github.com/flatgeobuf/flatgeobuf" },
         { "name": "bbi-js", "url": "https://github.com/GMOD/bbi-js" }
       ],
-      "example": {
-        "name": "Protomaps",
-        "url": "https://maps.protomaps.com/",
-        "note": { "en": "Displays a world map from PMTiles", "ja": "PMTiles から世界地図を表示" }
-      }
+      "examples": [
+        {
+          "name": "Protomaps",
+          "url": "https://maps.protomaps.com/",
+          "note": { "en": "Displays a world map from PMTiles", "ja": "PMTiles から世界地図を表示" }
+        }
+      ]
     },
     {
       "id": "array",
@@ -218,46 +230,63 @@
         { "name": "zarrita.js", "url": "https://github.com/manzt/zarrita.js" },
         { "name": "Xarray", "url": "https://xarray.dev/" }
       ],
+      "examples": [
+        {
+          "name": "Open Climate Risk",
+          "url": "https://carbonplan.org/research/climate-risk",
+          "note": { "en": "Displays wildfire risk data in Zarr on a map in the browser", "ja": "Zarr の山火事リスクをブラウザで地図に表示" }
+        }
+      ],
       "datasets": {
         "label": { "en": "Public data", "ja": "公開データの例" },
         "items": [
           { "name": "Sentinel-2 COGs", "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/" },
           { "name": "ARCO-ERA5", "url": "https://github.com/google-research/arco-era5" }
         ]
-      },
-      "example": {
-        "name": "Open Climate Risk",
-        "url": "https://carbonplan.org/research/climate-risk",
-        "note": { "en": "Displays wildfire risk data in Zarr on a map in the browser", "ja": "Zarr の山火事リスクをブラウザで地図に表示" }
       }
     },
     {
       "id": "graph",
       "name": { "en": "Graph", "ja": "グラフ型" },
       "by": { "en": "Connections between items", "ja": "もの同士のつながり" },
-      "task": { "en": "Follow relationships between people, organizations and works", "ja": "人・組織・作品などの関係をたどる" },
+      "task": {
+        "en": "Find a route, or follow relationships between people, organizations and works",
+        "ja": "経路を探す、人・組織・作品などの関係をたどる"
+      },
       "how": {
-        "en": "Each relationship is stored as a subject, a predicate and an object, and sorted in several orders. The query engine picks the order that suits the query and reads only the matching parts.",
-        "ja": "関係を「主語・述語・目的語」の組で保存し、複数の順に並べておきます。検索に合う並びを選び、必要な部分だけを読みます。"
+        "en": "Items and the connections between them are stored in blocks that can be read separately. A search starts at one item and reads only the blocks it reaches.",
+        "ja": "ものとつながりを、分けて読めるまとまりごとに保存します。出発点からたどり、必要なまとまりだけを読みます。"
       },
       "caution": {
-        "en": "Following many relationships takes more requests. The .rete format can still change before version 1.0.",
-        "ja": "多くの関係をたどると、リクエストが増えます。rete は開発中で、バージョン 1.0 までは形式が変わる可能性があります。"
+        "en": "The further a search goes, the more requests it needs. The .rete format can still change before version 1.0.",
+        "ja": "遠くまでたどるほど、リクエストと読む量が増えます。rete は開発中で、バージョン 1.0 までは形式が変わる可能性があります。"
       },
       "formats": [
-        { "name": ".rete", "url": "https://caviri.github.io/rete/docs/SPEC.html" }
+        { "name": ".rete", "url": "https://caviri.github.io/rete/docs/SPEC.html" },
+        { "name": "PMTiles", "url": "https://github.com/queria-io/routes/blob/main/docs/spec.md" }
       ],
       "readers": [
-        { "name": "rete", "url": "https://github.com/caviri/rete" }
+        { "name": "rete", "url": "https://github.com/caviri/rete" },
+        { "name": "Routes", "url": "https://github.com/queria-io/routes" }
       ],
-      "example": {
-        "name": "rete playground",
-        "url": "https://caviri.github.io/rete/docs/playground.html",
-        "note": {
-          "en": "Runs SPARQL in the browser on public graphs, such as bibliographic data",
-          "ja": "論文の書誌情報などの公開グラフを、ブラウザから SPARQL で検索"
+      "examples": [
+        {
+          "name": "rete playground",
+          "url": "https://caviri.github.io/rete/docs/playground.html",
+          "note": {
+            "en": "Runs SPARQL in the browser on public graphs, such as bibliographic data",
+            "ja": "論文の書誌情報などの公開グラフを、ブラウザから SPARQL で検索"
+          }
+        },
+        {
+          "name": "Routes",
+          "url": "https://github.com/queria-io/routes",
+          "note": {
+            "en": "Finds routes in the browser or on the edge from road network tiles in PMTiles. Developed by this site's maintainer",
+            "ja": "PMTiles に入れた道路網から、ブラウザやエッジで経路を計算。このサイトの運営者が開発"
+          }
         }
-      }
+      ]
     }
   ],
   "mechanism": {

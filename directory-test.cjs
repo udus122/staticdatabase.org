@@ -169,6 +169,7 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#architecture + section > .architecture-tools').count(), 1)
     assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
+    assert.equal(await page.locator('.types-more').getAttribute('href'), new URL(base).pathname + 'architecture/types/')
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
     assert.equal(await page.locator('#design').count(), 0)
     const routesDiagram = page.locator('.comparison .route')
@@ -182,15 +183,15 @@ async function test(browser, lang) {
     const reasons = page.locator('.reasons p')
     assert.equal(await reasons.count(), 4)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
-    await page.goto(base + 'types/')
+    await page.goto(base + 'architecture/types/')
     const { types, choose } = require('./types.json')
     assert.deepEqual(await page.locator('.type h3').allInnerTexts(), types.map(type => type.name[lang]))
     assert.equal(await page.locator('#choose ~ table tbody tr').count(), choose.rows.length)
     for (const id of await page.locator('main a[href^="#"]').evaluateAll(links => links.map(a => a.hash)))
       assert.equal(await page.locator(id).count(), 1, id)
     await layout()
-    const routes = ['', 'architecture/', 'types/', 'ecosystem/', 'resources/', 'fdl/']
-    for (const route of [...routes, 'faq/']) {
+    const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
+    for (const route of [...routes, 'faq/', 'architecture/types/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
       const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
@@ -205,6 +206,8 @@ async function test(browser, lang) {
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
       if (route === 'faq/') {
         assert.equal(await page.locator('footer a[href$="/faq/"]').count(), 1)
+      } else if (route === 'architecture/types/') {
+        assert.equal(await page.locator('header nav [aria-current="true"]').first().getAttribute('href'), new URL(base).pathname + 'architecture/')
       } else {
         assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
       }
@@ -217,7 +220,7 @@ async function test(browser, lang) {
       const footer = page.locator('body > footer')
       assert.equal(await footer.locator('.footer-intro a').count(), 1)
       assert.equal(await footer.locator('.footer-intro p').innerText(), require('./ui.' + lang + '.json').footerIntro)
-      assert.equal(await footer.locator('nav a').count(), 12)
+      assert.equal(await footer.locator('nav a').count(), 11)
       assert.doesNotMatch(await footer.innerText(), /undefined|{{|FLOPS|Queria/i)
       assert.equal(await page.locator('a[download][href*="CONTRIBUTING"]').count(), 0)
       const credits = footer.locator('.footer-credits')

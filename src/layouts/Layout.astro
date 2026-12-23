@@ -12,7 +12,7 @@ interface Props {
     | 'home'
     | 'faq'
     | 'architecture'
-    | 'types'
+    | 'architecture/types'
     | 'ecosystem'
     | 'resources'
     | 'fdl'
@@ -33,13 +33,13 @@ const title =
           ? ui.query
           : page === 'architecture'
             ? site.guide.heading
-            : page === 'types'
+            : page === 'architecture/types'
               ? site.types.title
               : directory[page]) + ' | Static Database'
 const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
-  types: site.types.lead,
+  'architecture/types': site.types.lead,
   faq: ui.faqIntro,
   ecosystem: directory.ecosystemLead,
   resources: directory.resourcesLead,
@@ -53,7 +53,6 @@ const english = new URL('/' + path, Astro.site).href
 const japanese = new URL('/ja/' + path, Astro.site).href
 const links = [
   ['architecture', ui.archNav],
-  ['types', site.types.nav],
   ['ecosystem', directory.ecosystem],
   ['resources', directory.resources],
   ['fdl', ui.searchNav],
@@ -98,7 +97,13 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
           links.map(([key, label]) => (
             <a
               href={home + key + '/'}
-              aria-current={page === key ? 'page' : undefined}
+              aria-current={
+                page === key
+                  ? 'page'
+                  : page.startsWith(key + '/')
+                    ? 'true'
+                    : undefined
+              }
             >
               {label}
             </a>
@@ -148,7 +153,6 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
             <strong>{ui.footerGuide}</strong>
             <a href={home + '#what'}>{ui.definition}</a>
             <a href={home + 'architecture/'}>{ui.archNav}</a>
-            <a href={home + 'types/'}>{site.types.title}</a>
             <a href={home + '#uses'}>{ui.uses}</a>
             <a href={home + '#guide'}>{ui.why}</a>
             <a href={home + 'faq/'}>{ui.faq}</a>

@@ -1,9 +1,9 @@
 {
   "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
-  "nav": { "en": "Types", "ja": "種類" },
+  "more": { "en": "Compare the types and choose one", "ja": "種類ごとの違いと選び方を見る" },
   "lead": {
-    "en": "Static databases differ in what you search by: a column value, a word, a location or a connection. This guide groups them into eight basic types and explains how to combine them.",
-    "ja": "静的データベースは、列の値、言葉、場所、つながりなど、何を手がかりにデータを探すかによって作り方が変わります。このページでは基本の8種類と、その組み合わせ方を説明します。"
+    "en": "Static databases differ in what you search by: a column value, a word, a location or a connection. There are eight basic types, and you can combine them.",
+    "ja": "静的データベースは、列の値、言葉、場所、つながりなど、何を手がかりにデータを探すかによって作り方が変わります。基本は8種類で、組み合わせて使うこともできます。"
   },
   "note": {
     "en": "This is a working classification for this guide, not an industry standard. It sorts by search method, so one file format can appear under more than one type.",
@@ -18,17 +18,17 @@
     },
     "steps": [
       {
-        "title": { "en": "Read the directory", "ja": "目録を読む" },
+        "title": { "en": "Read the index", "ja": "インデックスを読む" },
         "body": {
-          "en": "Fetch a small directory that lists what is stored where.",
-          "ja": "どのデータがどこにあるかを記録した、小さな目録を取得します。"
+          "en": "Fetch the index or metadata that records what is stored where.",
+          "ja": "どのデータがどこにあるかを記録した、インデックスやメタデータを取得します。"
         }
       },
       {
         "title": { "en": "Fetch the matching parts", "ja": "必要な部分を取得する" },
         "body": {
-          "en": "Use the directory to pick the parts that may contain an answer, and fetch only those.",
-          "ja": "目録をもとに、答えが含まれる可能性のある部分を選んで取得します。"
+          "en": "Use the index to pick the parts that may contain an answer, and fetch only those.",
+          "ja": "インデックスをもとに、答えが含まれる可能性のある部分を選んで取得します。"
         }
       },
       {
@@ -49,8 +49,8 @@
         "ja": "速さは、取得する量だけでなく通信の往復回数でも変わります。前の応答を見ないと次に読む場所が決まらない場合、その分だけ待ち時間が増えます。"
       },
       {
-        "en": "If the whole dataset is small, load it once and search it in memory. You can skip the directory and partial reads.",
-        "ja": "データ全体が小さければ、最初にすべて読み込んでメモリ上で検索できます。目録や部分的な読み込みは要りません。"
+        "en": "If the whole dataset is small, load it once and search it in memory. You do not need an index or partial reads.",
+        "ja": "データ全体が小さければ、最初にすべて読み込んでメモリ上で検索できます。インデックスを作ったり、一部だけを読み込んだりする必要はありません。"
       }
     ]
   },
@@ -103,11 +103,11 @@
       "by": { "en": "SQL across several tables", "ja": "複数の表にまたがる SQL" },
       "layout": {
         "en": "Tables, indexes and the schema are stored in one file, divided into pages or blocks.",
-        "ja": "表、索引、スキーマを1つのファイルにまとめ、ページやブロックに区切って保存します。"
+        "ja": "表、インデックス、スキーマを1つのファイルにまとめ、ページやブロックに区切って保存します。"
       },
       "reads": {
         "en": "With an index, the engine reads pages from the top of the index down to the matching rows. Without one, it reads the table from start to end.",
-        "ja": "索引を使える場合は、索引の上位のページから順にたどり、該当する行のページを読みます。使えない場合は、表を先頭から最後まで読みます。"
+        "ja": "インデックスを使える場合は、インデックスの上位のページから順にたどり、該当する行のページを読みます。使えない場合は、表を先頭から最後まで読みます。"
       },
       "good": {
         "en": "Publishing related tables together and looking up a few rows with SQL, including joins.",
@@ -115,7 +115,7 @@
       },
       "poor": {
         "en": "Partial reads over slow connections. Following an index takes several round trips, because each page points to the next.",
-        "ja": "遅い回線での部分的な読み込み。索引のページを読むまで次のページの場所が分からないため、通信の往復が重なります。"
+        "ja": "遅い回線での部分的な読み込み。インデックスのページを読むまで次のページの場所が分からないため、通信の往復が重なります。"
       },
       "examples": [
         {
@@ -148,7 +148,7 @@
       },
       "poor": {
         "en": "Partial matches, sorting and totals. These need another index or a full read.",
-        "ja": "部分一致の検索、並べ替え、集計。別の索引を用意するか、全件を読む必要があります。"
+        "ja": "部分一致の検索、並べ替え、集計。別のインデックスを用意するか、全件を読む必要があります。"
       },
       "examples": [
         {
@@ -169,7 +169,7 @@
       "by": { "en": "Words in the text", "ja": "文章に含まれる言葉" },
       "layout": {
         "en": "An inverted index maps each word to the documents that contain it. The index is split so that each word can be read separately.",
-        "ja": "言葉ごとに、その言葉を含む文書の一覧を記録した転置索引を作ります。言葉ごとに読み出せるよう、索引を分割しておきます。"
+        "ja": "言葉ごとに、その言葉を含む文書の一覧を記録した転置インデックスを作ります。言葉ごとに読み出せるよう、インデックスを分割しておきます。"
       },
       "reads": {
         "en": "The document lists for the search terms, then the titles and excerpts of the results to display.",
@@ -187,12 +187,12 @@
         {
           "name": "Pagefind",
           "url": "https://pagefind.app/",
-          "note": { "en": "Indexes built HTML and loads parts of the index in the browser", "ja": "ビルド済みの HTML から索引を作り、ブラウザが索引の一部だけを読む" }
+          "note": { "en": "Indexes built HTML and loads parts of the index in the browser", "ja": "ビルド済みの HTML からインデックスを作り、ブラウザがインデックスの一部だけを読む" }
         },
         {
           "name": "Tantivy",
           "url": "https://github.com/quickwit-oss/tantivy",
-          "note": { "en": "Search library; Quickwit uses it to search indexes on object storage", "ja": "検索ライブラリ。Quickwit はこれを使い、オブジェクトストレージ上の索引を検索する" }
+          "note": { "en": "Search library; Quickwit uses it to search indexes on object storage", "ja": "検索ライブラリ。Quickwit はこれを使い、オブジェクトストレージ上のインデックスを検索する" }
         },
         {
           "name": "MiniSearch",
@@ -206,8 +206,8 @@
       "name": { "en": "Vector", "ja": "ベクトル型" },
       "by": { "en": "Similarity of meaning or appearance", "ja": "意味や見た目の近さ" },
       "layout": {
-        "en": "Text or images are converted into vectors, and similar vectors are grouped together. The center of each group goes in the directory.",
-        "ja": "文章や画像をベクトルに変換し、近いベクトルを同じグループにまとめます。各グループの中心を目録に記録します。"
+        "en": "Text or images are converted into vectors, and similar vectors are grouped together. The center of each group goes in the index.",
+        "ja": "文章や画像をベクトルに変換し、近いベクトルを同じグループにまとめます。各グループの中心の位置をインデックスに記録します。"
       },
       "reads": {
         "en": "The group centers, then the vectors in the groups closest to the query.",
@@ -225,7 +225,7 @@
         {
           "name": "Lance",
           "url": "https://lance.org/format/index/vector/",
-          "note": { "en": "Stores vector indexes alongside the table", "ja": "表と一緒にベクトル索引を保存する" }
+          "note": { "en": "Stores vector indexes alongside the table", "ja": "表と一緒にベクトルインデックスを保存する" }
         },
         {
           "name": "HypVector",
@@ -240,11 +240,11 @@
       "by": { "en": "A location or area", "ja": "位置や範囲" },
       "layout": {
         "en": "Nearby items are stored close together. Map tiles divide the world into squares at each zoom level, while a spatial index such as an R-tree records the bounding box of each group of features.",
-        "ja": "場所の近いデータを、ファイルの中でも近くに置きます。地図タイルは縮尺ごとに地図を四角く区切ります。R 木などの空間索引は、地物のまとまりごとに、それを囲む長方形の範囲を記録します。"
+        "ja": "場所の近いデータを、ファイルの中でも近くに置きます。地図タイルは縮尺ごとに地図を四角く区切ります。R 木などの空間インデックスは、地物のまとまりごとに、それを囲む長方形の範囲を記録します。"
       },
       "reads": {
-        "en": "The directory or spatial index, then the tiles or features that overlap the area.",
-        "ja": "目録や空間索引を読み、次に、指定した範囲と重なるタイルや地物を読みます。"
+        "en": "The index, then the tiles or features that overlap the area.",
+        "ja": "インデックスを読み、次に、指定した範囲と重なるタイルや地物を読みます。"
       },
       "good": {
         "en": "Displaying the visible part of a map, or extracting features inside an area.",
@@ -263,7 +263,7 @@
         {
           "name": "FlatGeobuf",
           "url": "https://flatgeobuf.org/",
-          "note": { "en": "Points, lines and polygons with an R-tree", "ja": "点・線・面のデータに R 木の索引を付ける" }
+          "note": { "en": "Points, lines and polygons with an R-tree", "ja": "点・線・面のデータに R 木のインデックスを付ける" }
         },
         {
           "name": "COPC",
@@ -352,10 +352,10 @@
     },
     "patterns": [
       {
-        "title": { "en": "One engine with several indexes", "ja": "1つのエンジンに複数の索引を持たせる" },
+        "title": { "en": "One engine with several indexes", "ja": "1つのエンジンに複数のインデックスを持たせる" },
         "body": {
           "en": "The engine builds each index from the same data and combines the results. For example, it can rank documents by both words and meaning. You are limited to the search methods the engine supports.",
-          "ja": "同じデータから複数の索引を作り、1つのエンジンが結果をまとめます。たとえば、言葉の一致と意味の近さの両方を使って文書を順位付けできます。使える探し方は、エンジンが対応するものに限られます。"
+          "ja": "同じデータから複数のインデックスを作り、1つのエンジンが結果をまとめます。たとえば、言葉の一致と意味の近さの両方を使って文書を順位付けできます。使える探し方は、エンジンが対応するものに限られます。"
         },
         "examples": [
           {

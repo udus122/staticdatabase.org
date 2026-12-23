@@ -2,12 +2,13 @@
 import type { Site } from '../lib/site'
 import Architecture from './Architecture.astro'
 import QueryComparison from './QueryComparison.astro'
+import TypeIcon from './TypeIcon.astro'
 import BenefitIcon from './BenefitIcon.astro'
 interface Props {
   site: Site
 }
 const { site } = Astro.props
-const { guide, ui, home, technologies } = site
+const { guide, ui, home, technologies, types } = site
 const examples = [
   [['parquet'], ['lance'], ['iceberg', 'ducklake']],
   [
@@ -70,6 +71,26 @@ const examples = [
       }
     </div>
     <a class="catalog-link" href={home + 'ecosystem/'}>{ui.allTools} →</a>
+  </section>
+  <section>
+    <h2 id="types">{types.title}</h2>
+    <p>{types.lead}</p>
+    <ul class="type-links">
+      {
+        types.types.map(({ id, name, by }) => (
+          <li>
+            <a href={home + 'architecture/types/#' + id}>
+              <TypeIcon id={id} />
+              <span>
+                {name}
+                <small>{by}</small>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="types-more" href={home + 'architecture/types/'}>{types.more} →</a>
   </section>
   <section class="principles">
     <h2 id="benefits">{ui.why}</h2>
@@ -241,10 +262,43 @@ const examples = [
     color: var(--purple);
     text-decoration: underline;
   }
+  .type-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin: 20px 0;
+  }
+  .type-links a {
+    align-items: flex-start;
+    padding: 6px 0;
+  }
+  .type-links small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .types-more {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .types-more:hover {
+    text-decoration: underline;
+  }
   img {
     width: 18px;
     height: 18px;
     object-fit: contain;
+  }
+  @media (max-width: 480px) {
+    .type-links {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media (max-width: 800px) {
     .architecture-tools {

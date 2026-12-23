@@ -169,7 +169,11 @@ export async function loadSite(lang: 'en' | 'ja') {
       ].join(' '),
       url: 'architecture/',
     },
-    types: { title: types.title, body: searchText(types), url: 'types/' },
+    types: {
+      title: types.title,
+      body: searchText(types),
+      url: 'architecture/types/',
+    },
     demoTitle: ui.query,
     demoText: [
       ui.pitch,

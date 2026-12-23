@@ -6,7 +6,7 @@ import TypeIcon from './TypeIcon.astro'
 interface Props {
   site: Site
 }
-const { home, types: guide } = Astro.props.site
+const { home, ui, types: guide } = Astro.props.site
 const { fields, mechanism, combine, versions, choose } = guide
 const facets = ['by', 'layout', 'reads', 'good', 'poor'] as const
 function typeName(id: string) {
@@ -17,6 +17,7 @@ function typeName(id: string) {
 ---
 
 <main class="detail types">
+  <a class="parent" href={home + 'architecture/'}>← {ui.archNav}</a>
   <h1>{guide.title}</h1>
   <p>{guide.lead}</p>
   <section>
@@ -152,6 +153,16 @@ function typeName(id: string) {
     color: var(--muted);
     line-height: 1.85;
     margin: 12px 0;
+  }
+  .parent {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .parent:hover {
+    text-decoration: underline;
   }
   .note {
     font-size: 14px;

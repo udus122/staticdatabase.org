@@ -16,7 +16,7 @@ export async function getStaticPaths() {
       'home',
       'faq',
       'architecture',
-      'types',
+      'architecture/types',
       'ecosystem',
       'resources',
       'fdl',
@@ -41,7 +41,7 @@ const { site, page } = Astro.props
       <Home site={site} />
     ) : page === 'architecture' ? (
       <ArchitectureGuide site={site} />
-    ) : page === 'types' ? (
+    ) : page === 'architecture/types' ? (
       <TypesGuide site={site} />
     ) : page === 'faq' ? (
       <Faq site={site} />

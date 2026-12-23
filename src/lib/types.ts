@@ -44,6 +44,8 @@ export function searchText(guide: TypesGuide) {
       type.good,
       type.poor,
       ...examples(type.examples),
+      ...type.readers.items.map(({ name }) => name),
+      type.readers.note,
     ]),
     combine.title,
     combine.intro,

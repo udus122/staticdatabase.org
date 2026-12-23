@@ -60,7 +60,8 @@
     "reads": { "en": "What one search reads", "ja": "1回の検索で読むもの" },
     "good": { "en": "Good for", "ja": "得意なこと" },
     "poor": { "en": "Not good for", "ja": "不得意なこと" },
-    "examples": { "en": "Examples", "ja": "代表的な技術" }
+    "examples": { "en": "Examples", "ja": "代表例" },
+    "readers": { "en": "Read with", "ja": "読み込みに使うもの" }
   },
   "details": { "en": "Each type in detail", "ja": "種類ごとの解説" },
   "types": [
@@ -95,7 +96,27 @@
           "url": "https://github.com/vortex-data/vortex",
           "note": { "en": "Extensible columnar format", "ja": "圧縮方式などを拡張できる列指向の形式" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "DuckDB",
+            "url": "https://duckdb.org/"
+          },
+          {
+            "name": "DataFusion",
+            "url": "https://datafusion.apache.org/"
+          },
+          {
+            "name": "hyparquet",
+            "url": "https://github.com/hyparam/hyparquet"
+          }
+        ],
+        "note": {
+          "en": "DuckDB and DataFusion run SQL. hyparquet reads Parquet in JavaScript.",
+          "ja": "DuckDB と DataFusion は SQL を実行できます。hyparquet は JavaScript で Parquet を読みます。"
+        }
+      }
     },
     {
       "id": "database-file",
@@ -121,14 +142,34 @@
         {
           "name": "SQLite",
           "url": "https://www.sqlite.org/fileformat2.html",
-          "note": { "en": "sql.js-httpvfs reads its pages over HTTP Range", "ja": "sql.js-httpvfs を使うと HTTP Range でページ単位に読める" }
+          "note": {
+            "en": "sql.js-httpvfs reads its pages over HTTP Range",
+            "ja": "sql.js-httpvfs を使うと HTTP Range でページ単位に読める"
+          }
         },
         {
           "name": "DuckDB",
           "url": "https://duckdb.org/docs/current/guides/network_cloud_storage/duckdb_over_https_or_s3",
           "note": { "en": "Attaches database files over HTTPS as read-only", "ja": "HTTPS 上のデータベースファイルに読み取り専用で接続できる" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "SQLite",
+            "url": "https://www.sqlite.org/"
+          },
+          {
+            "name": "sql.js-httpvfs",
+            "url": "https://github.com/phiresky/sql.js-httpvfs"
+          },
+          {
+            "name": "DuckDB",
+            "url": "https://duckdb.org/"
+          }
+        ],
+        "note": { "en": "The database engine itself reads the file.", "ja": "データベースエンジンがそのままファイルを読みます。" }
+      }
     },
     {
       "id": "key-value",
@@ -142,10 +183,7 @@
         "en": "Only the file or slot for that key. With one file per key, a lookup takes one request.",
         "ja": "そのキーに対応するファイルや区画だけを読みます。1件を1ファイルにしておけば、1回のリクエストで済みます。"
       },
-      "good": {
-        "en": "Showing one item, such as a product by its product code.",
-        "ja": "商品コードから商品を1件表示するような処理。"
-      },
+      "good": { "en": "Showing one item, such as a product by its product code.", "ja": "商品コードから商品を1件表示するような処理。" },
       "poor": {
         "en": "Partial matches, sorting and totals. These need another index or a full read.",
         "ja": "部分一致の検索、並べ替え、集計。別のインデックスを用意するか、全件を読む必要があります。"
@@ -154,14 +192,24 @@
         {
           "name": "cdb",
           "url": "https://cr.yp.to/cdb.html",
-          "note": { "en": "Constant database for local disks; a lookup normally takes two disk accesses", "ja": "ローカルディスク向けの書き換えない DB。通常は2回のディスクアクセスで1件を引ける" }
+          "note": {
+            "en": "Constant database for local disks; a lookup normally takes two disk accesses",
+            "ja": "ローカルディスク向けの書き換えない DB。通常は2回のディスクアクセスで1件を引ける"
+          }
         },
         {
           "name": "JSON",
           "url": "https://www.rfc-editor.org/rfc/rfc8259",
           "note": { "en": "One file per key works without a dedicated library", "ja": "キーごとに1ファイルを置けば、専用のライブラリなしで使える" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [],
+        "note": {
+          "en": "With one JSON file per key, the standard fetch function is enough.",
+          "ja": "キーごとに JSON ファイルを置く場合は、JavaScript 標準の fetch で読めます。"
+        }
+      }
     },
     {
       "id": "full-text",
@@ -187,19 +235,42 @@
         {
           "name": "Pagefind",
           "url": "https://pagefind.app/",
-          "note": { "en": "Indexes built HTML and loads parts of the index in the browser", "ja": "ビルド済みの HTML からインデックスを作り、ブラウザがインデックスの一部だけを読む" }
+          "note": {
+            "en": "Indexes built HTML and loads parts of the index in the browser",
+            "ja": "ビルド済みの HTML からインデックスを作り、ブラウザがインデックスの一部だけを読む"
+          }
         },
         {
           "name": "Tantivy",
           "url": "https://github.com/quickwit-oss/tantivy",
-          "note": { "en": "Search library; Quickwit uses it to search indexes on object storage", "ja": "検索ライブラリ。Quickwit はこれを使い、オブジェクトストレージ上のインデックスを検索する" }
+          "note": {
+            "en": "Search library; Quickwit uses it to search indexes on object storage",
+            "ja": "検索ライブラリ。Quickwit はこれを使い、オブジェクトストレージ上のインデックスを検索する"
+          }
         },
         {
           "name": "MiniSearch",
           "url": "https://github.com/lucaong/minisearch",
           "note": { "en": "In-memory search for data small enough to load in full", "ja": "全体を読み込める量のデータをメモリ上で検索する" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "Pagefind",
+            "url": "https://pagefind.app/"
+          },
+          {
+            "name": "Tantivy",
+            "url": "https://github.com/quickwit-oss/tantivy"
+          },
+          {
+            "name": "MiniSearch",
+            "url": "https://github.com/lucaong/minisearch"
+          }
+        ],
+        "note": { "en": "Each tool reads the index it created.", "ja": "インデックスを作ったツールで、そのまま検索します。" }
+      }
     },
     {
       "id": "vector",
@@ -229,10 +300,26 @@
         },
         {
           "name": "HypVector",
-          "url": "https://github.com/hyparam/hypvector",
-          "note": { "en": "Searches vectors in Parquet from the browser with HTTP Range", "ja": "Parquet に保存したベクトルを、ブラウザから HTTP Range で検索する" }
+          "url": "https://www.npmjs.com/package/hypvector",
+          "note": {
+            "en": "Searches vectors in Parquet from the browser with HTTP Range",
+            "ja": "Parquet に保存したベクトルを、ブラウザから HTTP Range で検索する"
+          }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "LanceDB",
+            "url": "https://lancedb.com/"
+          },
+          {
+            "name": "HypVector",
+            "url": "https://www.npmjs.com/package/hypvector"
+          }
+        ],
+        "note": { "en": "HypVector also runs in the browser.", "ja": "HypVector はブラウザでも動きます。" }
+      }
     },
     {
       "id": "spatial",
@@ -275,7 +362,27 @@
           "url": "https://genome.ucsc.edu/goldenPath/help/bigWig.html",
           "note": { "en": "The same idea in one dimension: positions on a genome", "ja": "同じ考え方を、ゲノム上の位置という1次元の範囲に使う" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "PMTiles + MapLibre",
+            "url": "https://github.com/protomaps/PMTiles"
+          },
+          {
+            "name": "FlatGeobuf",
+            "url": "https://github.com/flatgeobuf/flatgeobuf"
+          },
+          {
+            "name": "bbi-js",
+            "url": "https://github.com/GMOD/bbi-js"
+          }
+        ],
+        "note": {
+          "en": "Each format has its own JavaScript library. bbi-js reads bigWig.",
+          "ja": "形式ごとに JavaScript のライブラリがあります。bbi-js は bigWig を読みます。"
+        }
+      }
     },
     {
       "id": "array",
@@ -290,8 +397,8 @@
         "ja": "配列のメタデータを読み、次に、指定した範囲を含む区画を読みます。どの区画を読むかは座標から計算できます。"
       },
       "good": {
-        "en": "Satellite images, weather data and microscope images, where you read a slice of a large grid.",
-        "ja": "衛星画像、気象データ、顕微鏡画像など、大きな格子の一部を取り出す処理。"
+        "en": "Reading a slice of a large grid. For example, you can view one city in a Sentinel-2 satellite image published as COGs, or read temperatures for one region and period from ERA5, a record of past weather converted to Zarr.",
+        "ja": "大きな格子の一部を取り出す処理。たとえば、COG で公開されている衛星 Sentinel-2 の画像から1つの市だけを表示したり、Zarr に変換された過去の気象データ ERA5 から、特定の地域と期間の気温を読んだりできます。"
       },
       "poor": {
         "en": "Reads that cut across the chunk shape. If each chunk holds one time step of a wide area, reading many years at one point touches every time step.",
@@ -307,8 +414,40 @@
           "name": "Zarr",
           "url": "https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html",
           "note": { "en": "Chunked arrays with any number of dimensions", "ja": "任意の次元数の配列を区画に分けて保存する" }
+        },
+        {
+          "name": "Sentinel-2 COGs",
+          "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+          "dataset": true,
+          "note": { "en": "Public satellite images in COG", "ja": "COG で公開されている衛星画像" }
+        },
+        {
+          "name": "ARCO-ERA5",
+          "url": "https://github.com/google-research/arco-era5",
+          "dataset": true,
+          "note": { "en": "Public weather data in Zarr", "ja": "Zarr で公開されている気象データ" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "geotiff.js",
+            "url": "https://github.com/geotiffjs/geotiff.js"
+          },
+          {
+            "name": "zarrita.js",
+            "url": "https://github.com/manzt/zarrita.js"
+          },
+          {
+            "name": "Xarray",
+            "url": "https://xarray.dev/"
+          }
+        ],
+        "note": {
+          "en": "In the browser, geotiff.js and zarrita.js return the numbers in the requested range, and the app does the calculations. In Python, Xarray handles both.",
+          "ja": "ブラウザでは geotiff.js や zarrita.js が指定した範囲の数値を返し、平均などの計算はアプリで行います。Python では Xarray が読み込みと計算の両方を行います。"
+        }
+      }
     },
     {
       "id": "graph",
@@ -341,7 +480,23 @@
           "url": "https://www.w3.org/submissions/HDT/",
           "note": { "en": "Compact, indexed format for knowledge graphs", "ja": "知識グラフを圧縮したまま一部を読める形式" }
         }
-      ]
+      ],
+      "readers": {
+        "items": [
+          {
+            "name": "Valhalla",
+            "url": "https://github.com/valhalla/valhalla"
+          },
+          {
+            "name": "HDT-Node",
+            "url": "https://github.com/RubenVerborgh/HDT-Node"
+          }
+        ],
+        "note": {
+          "en": "Valhalla finds routes. HDT-Node reads HDT from Node.js.",
+          "ja": "Valhalla は経路を探索します。HDT-Node は Node.js で HDT を読みます。"
+        }
+      }
     }
   ],
   "combine": {
@@ -389,7 +544,10 @@
           {
             "name": "OpenSidewalkMap",
             "url": "https://github.com/kauevestena/oswm_codebase",
-            "note": { "en": "PMTiles for the map and a separate sidewalk network for routing", "ja": "地図の表示に PMTiles、経路の計算に別の歩道網データを使う" }
+            "note": {
+              "en": "PMTiles for the map and a separate sidewalk network for routing",
+              "ja": "地図の表示に PMTiles、経路の計算に別の歩道網データを使う"
+            }
           }
         ]
       }
@@ -437,17 +595,61 @@
     ],
     "small": { "en": "Load it all", "ja": "全体を読み込む" },
     "rows": [
-      { "task": { "en": "Filter a small list", "ja": "小さな一覧を絞り込む" }, "type": null, "try": "JSON" },
-      { "task": { "en": "Total sales by month or region", "ja": "月別や地域別に集計する" }, "type": "table", "try": "Parquet + DuckDB" },
-      { "task": { "en": "Publish an existing set of related tables", "ja": "関連する複数の表をまとめて公開する" }, "type": "database-file", "try": "SQLite" },
-      { "task": { "en": "Show one record from its ID", "ja": "ID から1件を表示する" }, "type": "key-value", "try": "JSON" },
-      { "task": { "en": "Search articles by keyword", "ja": "記事をキーワードで検索する" }, "type": "full-text", "try": "Pagefind" },
-      { "task": { "en": "Find similar images or passages", "ja": "似た画像や文章を探す" }, "type": "vector", "try": "Lance + LanceDB" },
-      { "task": { "en": "Display a large map", "ja": "広い範囲の地図を表示する" }, "type": "spatial", "try": "PMTiles + MapLibre" },
-      { "task": { "en": "Extract features inside an area", "ja": "範囲内の地物を取り出す" }, "type": "spatial", "try": "FlatGeobuf" },
-      { "task": { "en": "View part of a satellite image", "ja": "衛星画像の一部を見る" }, "type": "array", "try": "Cloud Optimized GeoTIFF" },
-      { "task": { "en": "Read weather data for a place and period", "ja": "場所と期間を指定して気象データを読む" }, "type": "array", "try": "Zarr" },
-      { "task": { "en": "Find a route", "ja": "経路を探す" }, "type": "graph", "try": "Valhalla" }
+      {
+        "task": { "en": "Filter a small list", "ja": "小さな一覧を絞り込む" },
+        "type": null,
+        "try": "JSON"
+      },
+      {
+        "task": { "en": "Total sales by month or region", "ja": "月別や地域別に集計する" },
+        "type": "table",
+        "try": "Parquet + DuckDB"
+      },
+      {
+        "task": { "en": "Publish an existing set of related tables", "ja": "関連する複数の表をまとめて公開する" },
+        "type": "database-file",
+        "try": "SQLite"
+      },
+      {
+        "task": { "en": "Show one record from its ID", "ja": "ID から1件を表示する" },
+        "type": "key-value",
+        "try": "JSON"
+      },
+      {
+        "task": { "en": "Search articles by keyword", "ja": "記事をキーワードで検索する" },
+        "type": "full-text",
+        "try": "Pagefind"
+      },
+      {
+        "task": { "en": "Find similar images or passages", "ja": "似た画像や文章を探す" },
+        "type": "vector",
+        "try": "Lance + LanceDB"
+      },
+      {
+        "task": { "en": "Display a large map", "ja": "広い範囲の地図を表示する" },
+        "type": "spatial",
+        "try": "PMTiles + MapLibre"
+      },
+      {
+        "task": { "en": "Extract features inside an area", "ja": "範囲内の地物を取り出す" },
+        "type": "spatial",
+        "try": "FlatGeobuf"
+      },
+      {
+        "task": { "en": "View part of a satellite image", "ja": "衛星画像の一部を見る" },
+        "type": "array",
+        "try": "Cloud Optimized GeoTIFF"
+      },
+      {
+        "task": { "en": "Read weather data for a place and period", "ja": "場所と期間を指定して気象データを読む" },
+        "type": "array",
+        "try": "Zarr"
+      },
+      {
+        "task": { "en": "Find a route", "ja": "経路を探す" },
+        "type": "graph",
+        "try": "Valhalla"
+      }
     ]
   }
 }

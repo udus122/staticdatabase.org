@@ -29,7 +29,12 @@ function typeName(id: string) {
             <TypeIcon id={id} />
             <strong>{name}</strong>
             <span>{by}</span>
-            <small>{examples.map((e) => e.name).join(' · ')}</small>
+            <small>
+              {examples
+                .filter((e) => !('dataset' in e))
+                .map((e) => e.name)
+                .join(' · ')}
+            </small>
           </a>
         ))
       }
@@ -71,6 +76,17 @@ function typeName(id: string) {
               <dt>{fields.examples}</dt>
               <dd>
                 <ExampleList items={type.examples} />
+              </dd>
+            </div>
+            <div>
+              <dt>{fields.readers}</dt>
+              <dd>
+                {type.readers.items.map(({ name, url }) => (
+                  <a class="reader" href={url}>
+                    {name}
+                  </a>
+                ))}
+                <div>{type.readers.note}</div>
               </dd>
             </div>
           </dl>
@@ -261,6 +277,15 @@ function typeName(id: string) {
   dd {
     margin: 0;
     color: var(--muted);
+  }
+  .reader {
+    display: inline-block;
+    margin-right: 16px;
+    color: var(--purple);
+    font-weight: 600;
+  }
+  .reader:hover {
+    text-decoration: underline;
   }
   .patterns {
     display: grid;

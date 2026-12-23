@@ -32,7 +32,6 @@ export function searchText(guide: TypesGuide) {
     items.flatMap(({ name, note }) => [name, note])
   return [
     guide.lead,
-    guide.note,
     choose.title,
     guide.details,
     ...guide.types.flatMap((type) => [

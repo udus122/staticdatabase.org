@@ -8,7 +8,14 @@ import '../styles/style.css'
 
 interface Props {
   site: Site
-  page: 'home' | 'faq' | 'architecture' | 'ecosystem' | 'resources' | 'fdl'
+  page:
+    | 'home'
+    | 'faq'
+    | 'architecture'
+    | 'types'
+    | 'ecosystem'
+    | 'resources'
+    | 'fdl'
 }
 
 const { site, page } = Astro.props
@@ -26,10 +33,13 @@ const title =
           ? ui.query
           : page === 'architecture'
             ? site.guide.heading
-            : directory[page]) + ' | Static Database'
+            : page === 'types'
+              ? site.types.title
+              : directory[page]) + ' | Static Database'
 const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
+  types: site.types.lead,
   faq: ui.faqIntro,
   ecosystem: directory.ecosystemLead,
   resources: directory.resourcesLead,
@@ -43,6 +53,7 @@ const english = new URL('/' + path, Astro.site).href
 const japanese = new URL('/ja/' + path, Astro.site).href
 const links = [
   ['architecture', ui.archNav],
+  ['types', site.types.nav],
   ['ecosystem', directory.ecosystem],
   ['resources', directory.resources],
   ['fdl', ui.searchNav],
@@ -137,6 +148,7 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
             <strong>{ui.footerGuide}</strong>
             <a href={home + '#what'}>{ui.definition}</a>
             <a href={home + 'architecture/'}>{ui.archNav}</a>
+            <a href={home + 'types/'}>{site.types.title}</a>
             <a href={home + '#uses'}>{ui.uses}</a>
             <a href={home + '#guide'}>{ui.why}</a>
             <a href={home + 'faq/'}>{ui.faq}</a>

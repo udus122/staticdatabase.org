@@ -1,0 +1,311 @@
+---
+import type { Site } from '../lib/site'
+import ExampleList from './ExampleList.astro'
+import TypeIcon from './TypeIcon.astro'
+
+interface Props {
+  site: Site
+}
+const { home, types: guide } = Astro.props.site
+const { fields, mechanism, combine, versions, choose } = guide
+const facets = ['by', 'layout', 'reads', 'good', 'poor'] as const
+function typeName(id: string) {
+  const type = guide.types.find((t) => t.id === id)
+  if (!type) throw Error('Unknown static database type: ' + id)
+  return type.name
+}
+---
+
+<main class="detail types">
+  <h1>{guide.title}</h1>
+  <p>{guide.lead}</p>
+  <section>
+    <h2 id="overview">{guide.overview}</h2>
+    <div class="cards">
+      {
+        guide.types.map(({ id, name, by, examples }) => (
+          <a href={'#' + id}>
+            <TypeIcon id={id} />
+            <strong>{name}</strong>
+            <span>{by}</span>
+            <small>{examples.map((e) => e.name).join(' · ')}</small>
+          </a>
+        ))
+      }
+    </div>
+    <p class="note">{guide.note}</p>
+  </section>
+  <section>
+    <h2 id="mechanism">{mechanism.title}</h2>
+    <p>{mechanism.intro}</p>
+    <ol class="steps">
+      {
+        mechanism.steps.map(({ title, body }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    {mechanism.notes.map((note) => <p>{note}</p>)}
+  </section>
+  <section>
+    <h2 id="details">{guide.details}</h2>
+    {
+      guide.types.map((type) => (
+        <section class="type">
+          <h3 id={type.id}>
+            <TypeIcon id={type.id} />
+            {type.name}
+          </h3>
+          <dl>
+            {facets.map((key) => (
+              <div>
+                <dt>{fields[key]}</dt>
+                <dd>{type[key]}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>{fields.examples}</dt>
+              <dd>
+                <ExampleList items={type.examples} />
+              </dd>
+            </div>
+          </dl>
+        </section>
+      ))
+    }
+  </section>
+  <section>
+    <h2 id="combinations">{combine.title}</h2>
+    <p>{combine.intro}</p>
+    <div class="patterns">
+      {
+        combine.patterns.map(({ title, body, link, examples }) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            {link && (
+              <p>
+                <a href={home + link.path}>{link.label}</a>
+              </p>
+            )}
+            <ExampleList items={examples} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section>
+    <h2 id="versions">{versions.title}</h2>
+    <p>{versions.body}</p>
+    <ExampleList items={versions.examples} />
+  </section>
+  <section>
+    <h2 id="choose">{choose.title}</h2>
+    <p>{choose.intro}</p>
+    <table aria-labelledby="choose">
+      <thead
+        ><tr>{choose.headers.map((label) => <th scope="col">{label}</th>)}</tr
+        ></thead
+      >
+      <tbody>
+        {
+          choose.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.task}</th>
+              <td>
+                {row.type ? (
+                  <a href={'#' + row.type}>{typeName(row.type)}</a>
+                ) : (
+                  choose.small
+                )}
+              </td>
+              <td>{row.try}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</main>
+<style>
+  h1 {
+    text-wrap: balance;
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    margin: 52px 0 16px;
+    font-size: clamp(21px, 3vw, 26px);
+  }
+  h2,
+  h3 {
+    scroll-margin-top: calc(var(--header-height, 72px) + 24px);
+  }
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  p {
+    color: var(--muted);
+    line-height: 1.85;
+    margin: 12px 0;
+  }
+  .note {
+    font-size: 14px;
+  }
+  p a,
+  td a {
+    color: var(--purple);
+    font-weight: 600;
+  }
+  :is(p, td) a:hover {
+    text-decoration: underline;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .cards a:hover {
+    border-color: var(--purple);
+  }
+  .cards strong {
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .cards small {
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--subtle);
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(110deg, var(--soft), var(--lavender));
+    counter-increment: step;
+  }
+  .steps h3::before {
+    content: counter(step) '. ';
+    color: var(--purple);
+  }
+  .steps p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .type {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+  .type h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+  }
+  h3:target {
+    color: var(--purple);
+  }
+  dl {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+    padding: 6px 0;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .patterns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  .patterns > div {
+    border-top: 2px solid #bba6ff;
+    padding-top: 16px;
+  }
+  td,
+  th {
+    white-space: normal;
+    font: inherit;
+    line-height: 1.65;
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+  }
+  th {
+    font-weight: 600;
+  }
+  tbody th {
+    background: none;
+    color: var(--ink);
+    width: 44%;
+  }
+  td {
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .steps,
+    .patterns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    table {
+      font-size: 13px;
+    }
+    td,
+    th {
+      padding: 10px 6px;
+    }
+  }
+  @media (max-width: 380px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

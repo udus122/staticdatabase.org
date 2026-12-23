@@ -29,6 +29,7 @@ async function searchSite(term) {
   )
   const pages = [
     config.architecture,
+    config.types,
     { title: config.definition, body: config.intro, url: '#what' },
     { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
   ]

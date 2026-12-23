@@ -1,0 +1,453 @@
+{
+  "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
+  "nav": { "en": "Types", "ja": "種類" },
+  "lead": {
+    "en": "Static databases differ in what you search by: a column value, a word, a location or a connection. This guide groups them into eight basic types and explains how to combine them.",
+    "ja": "静的データベースは、列の値、言葉、場所、つながりなど、何を手がかりにデータを探すかによって作り方が変わります。このページでは基本の8種類と、その組み合わせ方を説明します。"
+  },
+  "note": {
+    "en": "This is a working classification for this guide, not an industry standard. It sorts by search method, so one file format can appear under more than one type.",
+    "ja": "この分類は業界標準ではなく、このガイドで使う整理です。ファイル形式ではなく探し方で分けているため、1つの形式が複数の種類に当てはまることもあります。"
+  },
+  "overview": { "en": "The eight basic types", "ja": "基本の8種類" },
+  "mechanism": {
+    "title": { "en": "How they all work", "ja": "共通の仕組み" },
+    "intro": {
+      "en": "When the data is too large to download in full, most types follow the same three steps.",
+      "ja": "データが大きく、全体をダウンロードできない場合、多くの種類は次の3段階でデータを読みます。"
+    },
+    "steps": [
+      {
+        "title": { "en": "Read the directory", "ja": "目録を読む" },
+        "body": {
+          "en": "Fetch a small directory that lists what is stored where.",
+          "ja": "どのデータがどこにあるかを記録した、小さな目録を取得します。"
+        }
+      },
+      {
+        "title": { "en": "Fetch the matching parts", "ja": "必要な部分を取得する" },
+        "body": {
+          "en": "Use the directory to pick the parts that may contain an answer, and fetch only those.",
+          "ja": "目録をもとに、答えが含まれる可能性のある部分を選んで取得します。"
+        }
+      },
+      {
+        "title": { "en": "Finish the search locally", "ja": "手元で絞り込む" },
+        "body": {
+          "en": "Filter, sort or aggregate the fetched data inside the app.",
+          "ja": "取得したデータをアプリの中で絞り込み、並べ替えや集計をします。"
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "There are two ways to fetch part of a dataset. One is to request a byte range of a large file with HTTP Range. The other is to split the data into many small files and request the ones you need.",
+        "ja": "データの一部を取得する方法は2つあります。1つは、大きなファイルの一部を HTTP Range で指定する方法です。もう1つは、データを小さなファイルに分けておき、必要なファイルを選ぶ方法です。"
+      },
+      {
+        "en": "Speed depends on the number of round trips as well as the amount of data. If each request depends on the previous response, the waiting time adds up.",
+        "ja": "速さは、取得する量だけでなく通信の往復回数でも変わります。前の応答を見ないと次に読む場所が決まらない場合、その分だけ待ち時間が増えます。"
+      },
+      {
+        "en": "If the whole dataset is small, load it once and search it in memory. You can skip the directory and partial reads.",
+        "ja": "データ全体が小さければ、最初にすべて読み込んでメモリ上で検索できます。目録や部分的な読み込みは要りません。"
+      }
+    ]
+  },
+  "fields": {
+    "by": { "en": "Search by", "ja": "探す手がかり" },
+    "layout": { "en": "How data is stored", "ja": "データの持ち方" },
+    "reads": { "en": "What one search reads", "ja": "1回の検索で読むもの" },
+    "good": { "en": "Good for", "ja": "得意なこと" },
+    "poor": { "en": "Not good for", "ja": "不得意なこと" },
+    "examples": { "en": "Examples", "ja": "代表的な技術" }
+  },
+  "details": { "en": "Each type in detail", "ja": "種類ごとの解説" },
+  "types": [
+    {
+      "id": "table",
+      "name": { "en": "Table", "ja": "テーブル型" },
+      "by": { "en": "Column values and conditions", "ja": "列の値や条件" },
+      "layout": {
+        "en": "Rows are divided into groups, and each group stores its values column by column. The file metadata records where each column is and, usually, its minimum and maximum values.",
+        "ja": "行をいくつかのグループに分け、グループの中では列ごとに値をまとめて保存します。各列の位置と、多くの場合は最小値・最大値も、ファイルのメタデータに記録します。"
+      },
+      "reads": {
+        "en": "The metadata, then the columns used in the query. Groups whose minimum and maximum rule out a match are skipped.",
+        "ja": "メタデータを読み、次にクエリで使う列を読みます。最小値・最大値から、条件に合う行がないと分かるグループは読みません。"
+      },
+      "good": {
+        "en": "Aggregating a few columns over many rows, such as monthly totals by region.",
+        "ja": "地域別の月間合計のように、多くの行から少数の列を集計する処理。"
+      },
+      "poor": {
+        "en": "Finding one row by a column the file is not sorted by. The value ranges overlap, so many groups must be read.",
+        "ja": "並べ替えに使っていない列で1行を探す処理。グループ間で値の範囲が重なり、多くのグループを読むことになります。"
+      },
+      "examples": [
+        {
+          "name": "Apache Parquet",
+          "url": "https://parquet.apache.org/",
+          "note": { "en": "Columnar format read by many analytics tools", "ja": "多くの分析ツールが対応する列指向の形式" }
+        },
+        {
+          "name": "Vortex",
+          "url": "https://github.com/vortex-data/vortex",
+          "note": { "en": "Extensible columnar format", "ja": "圧縮方式などを拡張できる列指向の形式" }
+        }
+      ]
+    },
+    {
+      "id": "database-file",
+      "name": { "en": "Database file", "ja": "データベースファイル型" },
+      "by": { "en": "SQL across several tables", "ja": "複数の表にまたがる SQL" },
+      "layout": {
+        "en": "Tables, indexes and the schema are stored in one file, divided into pages or blocks.",
+        "ja": "表、索引、スキーマを1つのファイルにまとめ、ページやブロックに区切って保存します。"
+      },
+      "reads": {
+        "en": "With an index, the engine reads pages from the top of the index down to the matching rows. Without one, it reads the table from start to end.",
+        "ja": "索引を使える場合は、索引の上位のページから順にたどり、該当する行のページを読みます。使えない場合は、表を先頭から最後まで読みます。"
+      },
+      "good": {
+        "en": "Publishing related tables together and looking up a few rows with SQL, including joins.",
+        "ja": "関連する複数の表をまとめて公開し、結合を含む SQL で少数の行を取り出す処理。"
+      },
+      "poor": {
+        "en": "Partial reads over slow connections. Following an index takes several round trips, because each page points to the next.",
+        "ja": "遅い回線での部分的な読み込み。索引のページを読むまで次のページの場所が分からないため、通信の往復が重なります。"
+      },
+      "examples": [
+        {
+          "name": "SQLite",
+          "url": "https://www.sqlite.org/fileformat2.html",
+          "note": { "en": "sql.js-httpvfs reads its pages over HTTP Range", "ja": "sql.js-httpvfs を使うと HTTP Range でページ単位に読める" }
+        },
+        {
+          "name": "DuckDB",
+          "url": "https://duckdb.org/docs/current/guides/network_cloud_storage/duckdb_over_https_or_s3",
+          "note": { "en": "Attaches database files over HTTPS as read-only", "ja": "HTTPS 上のデータベースファイルに読み取り専用で接続できる" }
+        }
+      ]
+    },
+    {
+      "id": "key-value",
+      "name": { "en": "Key–value", "ja": "キーバリュー型" },
+      "by": { "en": "An exact ID or key", "ja": "完全に一致する ID やキー" },
+      "layout": {
+        "en": "The key determines where the record is stored. You can use the key in the file name, group keys by hash, or put a hash table in one file.",
+        "ja": "キーから保存場所が決まるようにします。キーをファイル名に使う、キーのハッシュ値でファイルを分ける、1つのファイルにハッシュ表を入れる、といった方法があります。"
+      },
+      "reads": {
+        "en": "Only the file or slot for that key. With one file per key, a lookup takes one request.",
+        "ja": "そのキーに対応するファイルや区画だけを読みます。1件を1ファイルにしておけば、1回のリクエストで済みます。"
+      },
+      "good": {
+        "en": "Showing one item, such as a product by its product code.",
+        "ja": "商品コードから商品を1件表示するような処理。"
+      },
+      "poor": {
+        "en": "Partial matches, sorting and totals. These need another index or a full read.",
+        "ja": "部分一致の検索、並べ替え、集計。別の索引を用意するか、全件を読む必要があります。"
+      },
+      "examples": [
+        {
+          "name": "cdb",
+          "url": "https://cr.yp.to/cdb.html",
+          "note": { "en": "Constant database for local disks; a lookup normally takes two disk accesses", "ja": "ローカルディスク向けの書き換えない DB。通常は2回のディスクアクセスで1件を引ける" }
+        },
+        {
+          "name": "JSON",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259",
+          "note": { "en": "One file per key works without a dedicated library", "ja": "キーごとに1ファイルを置けば、専用のライブラリなしで使える" }
+        }
+      ]
+    },
+    {
+      "id": "full-text",
+      "name": { "en": "Full-text", "ja": "全文検索型" },
+      "by": { "en": "Words in the text", "ja": "文章に含まれる言葉" },
+      "layout": {
+        "en": "An inverted index maps each word to the documents that contain it. The index is split so that each word can be read separately.",
+        "ja": "言葉ごとに、その言葉を含む文書の一覧を記録した転置索引を作ります。言葉ごとに読み出せるよう、索引を分割しておきます。"
+      },
+      "reads": {
+        "en": "The document lists for the search terms, then the titles and excerpts of the results to display.",
+        "ja": "検索語に対応する文書の一覧を読み、次に、表示する検索結果のタイトルや抜粋を読みます。"
+      },
+      "good": {
+        "en": "Searching articles and documentation and ranking the results by relevance.",
+        "ja": "記事やドキュメントを検索し、関連の強い順に並べる処理。"
+      },
+      "poor": {
+        "en": "Common words, which have long document lists. Languages without spaces, such as Japanese, also depend on how the text was split into words.",
+        "ja": "多くの文書に出てくる言葉の検索。文書の一覧が長くなり、読む量が増えます。日本語のように単語の間を空けない言語では、文章の区切り方によって見つかる結果が変わります。"
+      },
+      "examples": [
+        {
+          "name": "Pagefind",
+          "url": "https://pagefind.app/",
+          "note": { "en": "Indexes built HTML and loads parts of the index in the browser", "ja": "ビルド済みの HTML から索引を作り、ブラウザが索引の一部だけを読む" }
+        },
+        {
+          "name": "Tantivy",
+          "url": "https://github.com/quickwit-oss/tantivy",
+          "note": { "en": "Search library; Quickwit uses it to search indexes on object storage", "ja": "検索ライブラリ。Quickwit はこれを使い、オブジェクトストレージ上の索引を検索する" }
+        },
+        {
+          "name": "MiniSearch",
+          "url": "https://github.com/lucaong/minisearch",
+          "note": { "en": "In-memory search for data small enough to load in full", "ja": "全体を読み込める量のデータをメモリ上で検索する" }
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "name": { "en": "Vector", "ja": "ベクトル型" },
+      "by": { "en": "Similarity of meaning or appearance", "ja": "意味や見た目の近さ" },
+      "layout": {
+        "en": "Text or images are converted into vectors, and similar vectors are grouped together. The center of each group goes in the directory.",
+        "ja": "文章や画像をベクトルに変換し、近いベクトルを同じグループにまとめます。各グループの中心を目録に記録します。"
+      },
+      "reads": {
+        "en": "The group centers, then the vectors in the groups closest to the query.",
+        "ja": "グループの中心を読み、次に、検索したい内容に近いグループのベクトルを読みます。"
+      },
+      "good": {
+        "en": "Finding similar images, or documents that use different words for the same topic.",
+        "ja": "似た画像や、言葉は違っても内容が近い文書を探す処理。"
+      },
+      "poor": {
+        "en": "Searches that must return every match. Reading only nearby groups can miss some results. The query must also be converted with the same model as the data.",
+        "ja": "漏れが許されない検索。近いグループだけを読むと、一部の結果を見落とすことがあります。また、検索する内容も、データと同じモデルでベクトルに変換する必要があります。"
+      },
+      "examples": [
+        {
+          "name": "Lance",
+          "url": "https://lance.org/format/index/vector/",
+          "note": { "en": "Stores vector indexes alongside the table", "ja": "表と一緒にベクトル索引を保存する" }
+        },
+        {
+          "name": "HypVector",
+          "url": "https://github.com/hyparam/hypvector",
+          "note": { "en": "Searches vectors in Parquet from the browser with HTTP Range", "ja": "Parquet に保存したベクトルを、ブラウザから HTTP Range で検索する" }
+        }
+      ]
+    },
+    {
+      "id": "spatial",
+      "name": { "en": "Spatial", "ja": "空間型" },
+      "by": { "en": "A location or area", "ja": "位置や範囲" },
+      "layout": {
+        "en": "Nearby items are stored close together. Map tiles divide the world into squares at each zoom level, while a spatial index such as an R-tree records the bounding box of each group of features.",
+        "ja": "場所の近いデータを、ファイルの中でも近くに置きます。地図タイルは縮尺ごとに地図を四角く区切ります。R 木などの空間索引は、地物のまとまりごとに、それを囲む長方形の範囲を記録します。"
+      },
+      "reads": {
+        "en": "The directory or spatial index, then the tiles or features that overlap the area.",
+        "ja": "目録や空間索引を読み、次に、指定した範囲と重なるタイルや地物を読みます。"
+      },
+      "good": {
+        "en": "Displaying the visible part of a map, or extracting features inside an area.",
+        "ja": "地図の表示範囲だけを描く処理や、範囲内の地物を取り出す処理。"
+      },
+      "poor": {
+        "en": "Searching the whole region by name or attribute. Map tiles may also simplify shapes, so they are not a substitute for the original data in precise measurements.",
+        "ja": "名前や属性で全域を探す処理。また、地図タイルでは形を簡略化することがあるため、正確な計測には元のデータを使います。"
+      },
+      "examples": [
+        {
+          "name": "PMTiles",
+          "url": "https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md",
+          "note": { "en": "Map tiles in one file", "ja": "地図タイルを1つのファイルにまとめる" }
+        },
+        {
+          "name": "FlatGeobuf",
+          "url": "https://flatgeobuf.org/",
+          "note": { "en": "Points, lines and polygons with an R-tree", "ja": "点・線・面のデータに R 木の索引を付ける" }
+        },
+        {
+          "name": "COPC",
+          "url": "https://copc.io/",
+          "note": { "en": "3D point clouds in an octree", "ja": "3次元の点群を八分木で整理する" }
+        },
+        {
+          "name": "bigWig",
+          "url": "https://genome.ucsc.edu/goldenPath/help/bigWig.html",
+          "note": { "en": "The same idea in one dimension: positions on a genome", "ja": "同じ考え方を、ゲノム上の位置という1次元の範囲に使う" }
+        }
+      ]
+    },
+    {
+      "id": "array",
+      "name": { "en": "Array", "ja": "配列型" },
+      "by": { "en": "Coordinates such as time, latitude and longitude", "ja": "時刻・緯度・経度などの座標" },
+      "layout": {
+        "en": "A large grid of numbers is cut into chunks of a fixed shape. Images often include lower-resolution copies as well.",
+        "ja": "格子状に並んだ大量の数値を、決まった形の区画に分けて保存します。画像では、解像度を下げた縮小版も一緒に保存することがあります。"
+      },
+      "reads": {
+        "en": "The array metadata, then the chunks that cover the requested range. Chunk positions follow from the coordinates.",
+        "ja": "配列のメタデータを読み、次に、指定した範囲を含む区画を読みます。どの区画を読むかは座標から計算できます。"
+      },
+      "good": {
+        "en": "Satellite images, weather data and microscope images, where you read a slice of a large grid.",
+        "ja": "衛星画像、気象データ、顕微鏡画像など、大きな格子の一部を取り出す処理。"
+      },
+      "poor": {
+        "en": "Reads that cut across the chunk shape. If each chunk holds one time step of a wide area, reading many years at one point touches every time step.",
+        "ja": "区画の形に合わない読み方。1時刻の広い範囲を1区画にすると、1地点の長期間の値を読むために、すべての時刻の区画が必要になります。"
+      },
+      "examples": [
+        {
+          "name": "Cloud Optimized GeoTIFF",
+          "url": "https://cogeo.org/in-depth.html",
+          "note": { "en": "Aerial and satellite images with tiles and overviews", "ja": "航空写真や衛星画像を区画に分け、縮小版と一緒に保存する" }
+        },
+        {
+          "name": "Zarr",
+          "url": "https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html",
+          "note": { "en": "Chunked arrays with any number of dimensions", "ja": "任意の次元数の配列を区画に分けて保存する" }
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "name": { "en": "Graph", "ja": "グラフ型" },
+      "by": { "en": "Connections between items", "ja": "もの同士のつながり" },
+      "layout": {
+        "en": "Each node is stored with a list of the nodes it connects to. Road networks can be divided into geographic tiles, with major roads kept in a separate level.",
+        "ja": "点ごとに、つながっている相手の一覧を保存します。道路網では、地域ごとの区画に分け、幹線道路を別の階層にまとめる方法があります。"
+      },
+      "reads": {
+        "en": "The starting node and its connections, then the parts reached by following them.",
+        "ja": "出発点とそのつながりを読み、次に、たどった先の部分を順に読みます。"
+      },
+      "good": {
+        "en": "Finding routes, or following relationships between people, organizations and works.",
+        "ja": "経路の探索や、人・組織・作品などの関係をたどる処理。"
+      },
+      "poor": {
+        "en": "Long searches over HTTP. The next part to read is unknown until the previous one arrives. For a small graph, loading it in full is simpler.",
+        "ja": "HTTP 越しに遠くまでたどる処理。前の部分が届くまで、次に読む場所が決まりません。小さなグラフなら、最初に全体を読み込む方が簡単です。"
+      },
+      "examples": [
+        {
+          "name": "Valhalla tiles",
+          "url": "https://github.com/valhalla/valhalla/blob/master/docs/docs/concepts/tiles.md",
+          "note": { "en": "Road network tiles in three levels", "ja": "道路網を3つの階層に分けたタイル" }
+        },
+        {
+          "name": "RDF HDT",
+          "url": "https://www.w3.org/submissions/HDT/",
+          "note": { "en": "Compact, indexed format for knowledge graphs", "ja": "知識グラフを圧縮したまま一部を読める形式" }
+        }
+      ]
+    }
+  ],
+  "combine": {
+    "title": { "en": "Combining types", "ja": "種類の組み合わせ（ハイブリッド型）" },
+    "intro": {
+      "en": "Real applications often need more than one way to search. There are two ways to combine types.",
+      "ja": "実際のアプリでは、探し方が1つでは足りないことがよくあります。組み合わせ方は2通りです。"
+    },
+    "patterns": [
+      {
+        "title": { "en": "One engine with several indexes", "ja": "1つのエンジンに複数の索引を持たせる" },
+        "body": {
+          "en": "The engine builds each index from the same data and combines the results. For example, it can rank documents by both words and meaning. You are limited to the search methods the engine supports.",
+          "ja": "同じデータから複数の索引を作り、1つのエンジンが結果をまとめます。たとえば、言葉の一致と意味の近さの両方を使って文書を順位付けできます。使える探し方は、エンジンが対応するものに限られます。"
+        },
+        "examples": [
+          {
+            "name": "Rangefind",
+            "url": "https://github.com/xjodoin/rangefind",
+            "note": { "en": "Text, vectors and locations", "ja": "全文検索・ベクトル・位置" }
+          },
+          {
+            "name": "Lance",
+            "url": "https://lance.org/format/index/",
+            "note": { "en": "Column values, text and vectors", "ja": "列の値・全文検索・ベクトル" }
+          },
+          {
+            "name": "SQLite",
+            "url": "https://www.sqlite.org/fts5.html",
+            "note": { "en": "SQL and full-text search with FTS5", "ja": "SQL と、FTS5 による全文検索" }
+          }
+        ]
+      },
+      {
+        "title": { "en": "Separate types side by side", "ja": "別々の種類を並べて使う" },
+        "body": {
+          "en": "Choose a format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs. You can replace one without rebuilding the others, but you must publish and switch matching versions together.",
+          "ja": "記事の検索には Pagefind、統計の集計には Parquet というように、用途ごとに形式を選び、共通の ID を使ってアプリの中でつなぎます。1つだけを別の形式に替えることもできますが、データの版をそろえて公開し、同時に切り替える必要があります。"
+        },
+        "link": {
+          "path": "faq/#question-6",
+          "label": { "en": "How to keep versions in sync", "ja": "版のずれを防ぐ方法" }
+        },
+        "examples": [
+          {
+            "name": "OpenSidewalkMap",
+            "url": "https://github.com/kauevestena/oswm_codebase",
+            "note": { "en": "PMTiles for the map and a separate sidewalk network for routing", "ja": "地図の表示に PMTiles、経路の計算に別の歩道網データを使う" }
+          }
+        ]
+      }
+    ]
+  },
+  "versions": {
+    "title": { "en": "Managing versions across files", "ja": "複数のファイルを版として管理する仕組み" },
+    "body": {
+      "en": "Apache Iceberg, DuckLake, Delta Lake and Icechunk record which files make up each version of a dataset. They are not a ninth type. They sit on top of a basic type, so readers can keep using one version while a new one is published.",
+      "ja": "Apache Iceberg、DuckLake、Delta Lake、Icechunk は、どのファイルを合わせると1つの版になるかを記録します。9番目の種類ではなく、基本の種類に重ねて使う仕組みです。新しい版を公開している間も、利用者は1つの版を読み続けられます。"
+    },
+    "examples": [
+      {
+        "name": "Apache Iceberg",
+        "url": "https://iceberg.apache.org/spec/",
+        "note": { "en": "Tables", "ja": "テーブル型" }
+      },
+      {
+        "name": "DuckLake",
+        "url": "https://ducklake.select/",
+        "note": { "en": "Tables", "ja": "テーブル型" }
+      },
+      {
+        "name": "Delta Lake",
+        "url": "https://delta.io/",
+        "note": { "en": "Tables", "ja": "テーブル型" }
+      },
+      {
+        "name": "Icechunk",
+        "url": "https://icechunk.io/en/latest/reference/spec/",
+        "note": { "en": "Zarr arrays", "ja": "Zarr の配列" }
+      }
+    ]
+  },
+  "choose": {
+    "title": { "en": "How to choose", "ja": "選び方" },
+    "intro": {
+      "en": "Start from what your users want to find. If several rows apply, combine the types.",
+      "ja": "利用者が何を探したいかから選びます。複数の行に当てはまる場合は、種類を組み合わせます。"
+    },
+    "headers": [
+      { "en": "What you want to do", "ja": "やりたいこと" },
+      { "en": "Type", "ja": "種類" },
+      { "en": "Try first", "ja": "最初に試す技術" }
+    ],
+    "small": { "en": "Load it all", "ja": "全体を読み込む" },
+    "rows": [
+      { "task": { "en": "Filter a small list", "ja": "小さな一覧を絞り込む" }, "type": null, "try": "JSON" },
+      { "task": { "en": "Total sales by month or region", "ja": "月別や地域別に集計する" }, "type": "table", "try": "Parquet + DuckDB" },
+      { "task": { "en": "Publish an existing set of related tables", "ja": "関連する複数の表をまとめて公開する" }, "type": "database-file", "try": "SQLite" },
+      { "task": { "en": "Show one record from its ID", "ja": "ID から1件を表示する" }, "type": "key-value", "try": "JSON" },
+      { "task": { "en": "Search articles by keyword", "ja": "記事をキーワードで検索する" }, "type": "full-text", "try": "Pagefind" },
+      { "task": { "en": "Find similar images or passages", "ja": "似た画像や文章を探す" }, "type": "vector", "try": "Lance + LanceDB" },
+      { "task": { "en": "Display a large map", "ja": "広い範囲の地図を表示する" }, "type": "spatial", "try": "PMTiles + MapLibre" },
+      { "task": { "en": "Extract features inside an area", "ja": "範囲内の地物を取り出す" }, "type": "spatial", "try": "FlatGeobuf" },
+      { "task": { "en": "View part of a satellite image", "ja": "衛星画像の一部を見る" }, "type": "array", "try": "Cloud Optimized GeoTIFF" },
+      { "task": { "en": "Read weather data for a place and period", "ja": "場所と期間を指定して気象データを読む" }, "type": "array", "try": "Zarr" },
+      { "task": { "en": "Find a route", "ja": "経路を探す" }, "type": "graph", "try": "Valhalla" }
+    ]
+  }
+}

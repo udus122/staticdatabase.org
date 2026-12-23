@@ -71,6 +71,7 @@ function pageVersion(lang) {
     'ecosystem/',
     '',
     'architecture/',
+    'types/',
     'faq/',
     'fdl/',
   ]) {

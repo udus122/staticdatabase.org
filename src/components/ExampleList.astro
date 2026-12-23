@@ -1,0 +1,38 @@
+---
+interface Props {
+  items: { name: string; url: string; note: string }[]
+}
+const { items } = Astro.props
+---
+
+<ul>
+  {
+    items.map(({ name, url, note }) => (
+      <li>
+        <a href={url}>{name}</a>
+        <span>{note}</span>
+      </li>
+    ))
+  }
+</ul>
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 2px 0;
+  }
+  a {
+    font-weight: 600;
+    color: var(--purple);
+    margin-right: 10px;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  span {
+    color: var(--muted);
+  }
+</style>

@@ -182,7 +182,14 @@ async function test(browser, lang) {
     const reasons = page.locator('.reasons p')
     assert.equal(await reasons.count(), 4)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
-    const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
+    await page.goto(base + 'types/')
+    const { types, choose } = require('./types.json')
+    assert.deepEqual(await page.locator('.type h3').allInnerTexts(), types.map(type => type.name[lang]))
+    assert.equal(await page.locator('#choose ~ table tbody tr').count(), choose.rows.length)
+    for (const id of await page.locator('main a[href^="#"]').evaluateAll(links => links.map(a => a.hash)))
+      assert.equal(await page.locator(id).count(), 1, id)
+    await layout()
+    const routes = ['', 'architecture/', 'types/', 'ecosystem/', 'resources/', 'fdl/']
     for (const route of [...routes, 'faq/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
@@ -210,7 +217,7 @@ async function test(browser, lang) {
       const footer = page.locator('body > footer')
       assert.equal(await footer.locator('.footer-intro a').count(), 1)
       assert.equal(await footer.locator('.footer-intro p').innerText(), require('./ui.' + lang + '.json').footerIntro)
-      assert.equal(await footer.locator('nav a').count(), 11)
+      assert.equal(await footer.locator('nav a').count(), 12)
       assert.doesNotMatch(await footer.innerText(), /undefined|{{|FLOPS|Queria/i)
       assert.equal(await page.locator('a[download][href*="CONTRIBUTING"]').count(), 0)
       const credits = footer.locator('.footer-credits')
@@ -382,7 +389,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 12)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 14)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

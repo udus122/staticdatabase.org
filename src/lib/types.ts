@@ -26,7 +26,7 @@ export function loadTypes(lang: Lang) {
 
 // Text shown on the page, without URLs and IDs, for site search.
 export function searchText(guide: TypesGuide) {
-  const { choose, mechanism, combine, versions } = guide
+  const { choose, mechanism, versions } = guide
   const names = (items: { name: string }[]) => items.map(({ name }) => name)
   const examples = (items: { name: string; note: string }[]) =>
     items.flatMap(({ name, note }) => [name, note])
@@ -47,13 +47,6 @@ export function searchText(guide: TypesGuide) {
     mechanism.intro,
     ...mechanism.steps.flatMap(({ title, body }) => [title, body]),
     ...mechanism.notes,
-    combine.title,
-    combine.intro,
-    ...combine.patterns.flatMap(({ title, body, examples: items }) => [
-      title,
-      body,
-      ...examples(items),
-    ]),
     versions.title,
     versions.body,
     ...examples(versions.examples),

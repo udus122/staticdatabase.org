@@ -2,8 +2,8 @@
   "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
   "more": { "en": "Compare the types and choose one", "ja": "各種類の用途と仕組みを見る" },
   "lead": {
-    "en": "Static databases fall into eight basic types by search method. Every type publishes files to static hosting, such as object storage, and searches them inside the app. You can also combine types.",
-    "ja": "静的データベースは、検索方法によって8種類に分けられます。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。複数の種類を組み合わせることもできます。"
+    "en": "Static databases fall into eight basic types by search method, plus hybrids that combine them. Every type publishes files to static hosting, such as object storage, and searches them inside the app.",
+    "ja": "静的データベースは、検索方法によって8種類に分けられます。複数の種類を組み合わせたハイブリッド型もあります。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。"
   },
   "note": {
     "en": "This is a working classification for this guide, not an industry standard. One file format can appear under more than one type.",
@@ -207,6 +207,33 @@
         { "name": "rete", "url": "https://github.com/caviri/rete" },
         { "name": "Routes", "url": "https://github.com/queria-io/routes" }
       ]
+    },
+    {
+      "id": "hybrid",
+      "name": { "en": "Hybrid", "ja": "ハイブリッド型" },
+      "by": { "en": "Two or more search methods", "ja": "複数の検索方法" },
+      "task": {
+        "en": "Search by both words and meaning, or filter text results by location",
+        "ja": "言葉と意味の両方で文書を探す、場所で絞って全文検索する"
+      },
+      "how": {
+        "en": "One engine builds several indexes from the same data and combines the results. Another way is to use a separate format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs.",
+        "ja": "同じデータから複数のインデックスを作り、1つのエンジンが結果をまとめます。記事の検索は Pagefind、統計の集計は Parquet のように形式を使い分け、共通の ID でつなぐ方法もあります。"
+      },
+      "caution": {
+        "en": "With separate formats, update all the files together. Otherwise, search results and statistics may come from different dates.",
+        "ja": "形式を使い分ける場合は、すべてのファイルを同時に更新します。一部だけ新しくすると、検索結果と集計の内容が食い違います。"
+      },
+      "formats": [
+        { "name": "Rangefind", "url": "https://github.com/xjodoin/rangefind" },
+        { "name": "Lance", "url": "https://lance.org/format/index/" },
+        { "name": "SQLite FTS5", "url": "https://www.sqlite.org/fts5.html" }
+      ],
+      "readers": [
+        { "name": "Rangefind", "url": "https://github.com/xjodoin/rangefind" },
+        { "name": "LanceDB", "url": "https://lancedb.com/" },
+        { "name": "SQLite", "url": "https://www.sqlite.org/" }
+      ]
     }
   ],
   "mechanism": {
@@ -246,68 +273,6 @@
       {
         "en": "If the whole dataset is small, load it once and search it in memory.",
         "ja": "データ全体が小さければ、最初にすべて読み込み、メモリ上で検索するだけで済みます。"
-      }
-    ]
-  },
-  "combine": {
-    "title": { "en": "Combining types", "ja": "ハイブリッド型" },
-    "intro": {
-      "en": "Real applications often need more than one way to search. There are two ways to combine types.",
-      "ja": "複数の検索方法を使うアプリでは、種類を組み合わせます。方法は2つあります。"
-    },
-    "patterns": [
-      {
-        "title": { "en": "One engine with several indexes", "ja": "1つのエンジンで複数の検索に対応" },
-        "body": {
-          "en": "The engine builds each index from the same data and combines the results. For example, it can rank documents by both words and meaning. You are limited to the search methods the engine supports.",
-          "ja": "同じデータから複数のインデックスを作り、1つのエンジンが結果をまとめます。たとえば、言葉の一致と意味の近さの両方を使って文書を順位付けできます。使える検索方法は、エンジンが対応するものに限られます。"
-        },
-        "examples": [
-          {
-            "name": "Rangefind",
-            "url": "https://github.com/xjodoin/rangefind",
-            "note": { "en": "Text, vectors and locations", "ja": "全文検索・ベクトル・位置" }
-          },
-          {
-            "name": "Lance",
-            "url": "https://lance.org/format/index/",
-            "note": { "en": "Column values, text and vectors", "ja": "列の値・全文検索・ベクトル" }
-          },
-          {
-            "name": "SQLite",
-            "url": "https://www.sqlite.org/fts5.html",
-            "note": { "en": "SQL and full-text search with FTS5", "ja": "SQL と、FTS5 による全文検索" }
-          }
-        ]
-      },
-      {
-        "title": { "en": "Separate types side by side", "ja": "用途ごとに形式を使い分け" },
-        "body": {
-          "en": "Choose a format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs. You can replace one without rebuilding the others, but you must publish and switch matching versions together.",
-          "ja": "記事の検索には Pagefind、統計の集計には Parquet というように、用途ごとに形式を選び、共通の ID を使ってアプリの中でつなぎます。1つだけを別の形式に替えることもできますが、データの版をそろえて公開し、同時に切り替える必要があります。"
-        },
-        "link": {
-          "path": "faq/#question-6",
-          "label": { "en": "How to keep versions in sync", "ja": "版のずれを防ぐ方法" }
-        },
-        "examples": [
-          {
-            "name": "Open Climate Risk",
-            "url": "https://carbonplan.org/blog/mapping-ocr-data",
-            "note": {
-              "en": "Zarr, PMTiles and GeoParquet for a wildfire risk map, with no custom servers",
-              "ja": "Zarr・PMTiles・GeoParquet を使い、専用のサーバーなしで山火事リスクの地図を公開"
-            }
-          },
-          {
-            "name": "OpenSidewalkMap",
-            "url": "https://github.com/kauevestena/oswm_codebase",
-            "note": {
-              "en": "PMTiles for the map and a separate sidewalk network for routing",
-              "ja": "地図の表示に PMTiles、経路の計算に別の歩道網データを使う"
-            }
-          }
-        ]
       }
     ]
   },

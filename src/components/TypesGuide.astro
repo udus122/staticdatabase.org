@@ -8,7 +8,7 @@ interface Props {
   site: Site
 }
 const { home, ui, types: guide } = Astro.props.site
-const { choose, mechanism, combine, versions } = guide
+const { choose, mechanism, versions } = guide
 ---
 
 <main class="detail types">
@@ -75,26 +75,6 @@ const { choose, mechanism, combine, versions } = guide
               <strong>{guide.caution}</strong> {caution}
             </p>
           </section>
-        ))
-      }
-    </div>
-  </section>
-  <section>
-    <h2 id="combinations">{combine.title}</h2>
-    <p>{combine.intro}</p>
-    <div class="patterns">
-      {
-        combine.patterns.map(({ title, body, link, examples }) => (
-          <div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-            {link && (
-              <p>
-                <a href={home + link.path}>{link.label}</a>
-              </p>
-            )}
-            <ExampleList items={examples} />
-          </div>
         ))
       }
     </div>
@@ -183,6 +163,9 @@ const { choose, mechanism, combine, versions } = guide
     padding: 18px 0;
     border-top: 1px solid var(--line);
   }
+  .type:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .type h3 {
     display: flex;
     align-items: center;
@@ -199,17 +182,6 @@ const { choose, mechanism, combine, versions } = guide
   }
   h3:target {
     color: var(--purple);
-  }
-  .patterns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    margin-top: 20px;
-    font-size: 15px;
-  }
-  .patterns > div {
-    border-top: 2px solid #bba6ff;
-    padding-top: 16px;
   }
   td,
   th {
@@ -241,7 +213,6 @@ const { choose, mechanism, combine, versions } = guide
   }
   @media (max-width: 680px) {
     .steps,
-    .patterns,
     .types-grid {
       grid-template-columns: minmax(0, 1fr);
     }

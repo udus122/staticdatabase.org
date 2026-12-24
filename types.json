@@ -201,7 +201,7 @@
       ],
       "readers": [
         { "name": "rete", "url": "https://github.com/caviri/rete" },
-        { "name": "Routes", "url": "https://github.com/queria-io/routes" }
+        { "name": "@queria-io/routes", "url": "https://www.npmjs.com/package/@queria-io/routes" }
       ]
     },
     {

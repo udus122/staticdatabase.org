@@ -2,7 +2,7 @@
 
 ### Search guide headings and text
 
-Build the search data alongside your pages and publish both together. This saves you from running a dedicated search server. In this demo, the browser loads headings and body text once and looks for matching substrings locally. Changing the search term makes no requests to a search API.
+Build the search data with your pages and publish both together. You don’t need a search server. In this demo, the browser loads the headings and body text once and looks for matching substrings locally. Changing the search term sends no requests.
 
 1. **FDL** Publish a table of headings and body text
 2. **Static site** Serve pages and search data together
@@ -20,11 +20,11 @@ console.table(rows.filter(row =>
 ))
 ```
 
-[FDL.js](https://www.npmjs.com/package/@queria-io/fdl) — Run in a browser app on this site’s origin with @queria-io/fdl installed.
+[FDL.js](https://www.npmjs.com/package/@queria-io/fdl): Run this in a browser app on this site’s origin with @queria-io/fdl installed.
 
-### Add data previews to a catalog without a dedicated API
+### Add data previews to a catalog without a preview API
 
-The browser reads the published table directly, so you can skip maintaining a preview API or keeping sample CSVs in sync. Before importing a table, readers can check details that column names alone won’t tell them, such as whether product IDs have leading zeros.
+The browser reads the published table directly, so you don’t have to maintain a preview API or keep sample CSVs in sync. Before importing a table, readers can check things the column names don’t show, such as whether product IDs have leading zeros.
 
 1. **Apache Iceberg** Create a snapshot of the table to share
 2. **Object storage** Serve metadata and Parquet
@@ -41,11 +41,11 @@ const rows = await icebergRead({
 console.table(rows)
 ```
 
-[Icebird](https://www.npmjs.com/package/icebird) — Replace the example URL with your Iceberg table root.
+[Icebird](https://www.npmjs.com/package/icebird): Replace the example URL with your Iceberg table root.
 
 ### Analyze logs directly in the browser
 
-When an error rate spikes on a chart, users can select that time window and break down errors by endpoint. The browser reruns the analysis on the same logs as filters change, so developers can add charts without building a dedicated API for each one.
+When an error rate spikes on a chart, users can select that time window and break down errors by endpoint. When a filter changes, the browser runs the analysis again on the same logs. Developers can add a chart without building an API for it.
 
 1. **Frozen DuckLake** Publish a read-only table of logs
 2. **HTTPS hosting** Serve the catalog and Parquet files
@@ -71,7 +71,7 @@ WHERE new_rate > prior_rate
 ORDER BY increase_pp DESC;
 ```
 
-This query compares error rates before and after a release. [Frozen DuckLake](https://ducklake.select/2025/10/24/frozen-ducklake/) · [DuckDB-Wasm](https://perspective-dev.github.io/guide/use_cases/ducklake.html) — Replace the catalog URL and table name. This example assumes absolute data file URLs.
+This query compares error rates before and after a release. [Frozen DuckLake](https://ducklake.select/2025/10/24/frozen-ducklake/) · [DuckDB-Wasm](https://perspective-dev.github.io/guide/use_cases/ducklake.html). Replace the catalog URL and table name. This example assumes absolute data file URLs.
 
 ### Share one database across multiple apps
 

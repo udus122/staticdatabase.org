@@ -13,6 +13,6 @@
   },
   "description": {
     "ja": "ニューヨークのタクシーの乗車記録を例に、SQL の列指定や条件で DuckDB が読み込むデータ量を減らす方法を紹介します。",
-    "en": "Using New York City taxi trips, DuckDB shows how column selection and filters reduce the amount of data read from Parquet."
+    "en": "This DuckDB post uses New York City taxi trips to show how picking columns and filtering rows cut the amount of data read from Parquet."
   }
 }

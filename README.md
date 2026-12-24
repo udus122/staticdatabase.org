@@ -1,6 +1,6 @@
 # Static Database
 
-A static database lets an app query files served over HTTP. This bilingual guide is a working example. Astro builds the pages, and the browser searches the guide and filters the technology and resource directories using data published alongside the HTML.
+A static database lets an app query files served over HTTP. This repository is a guide to static databases in English and Japanese, and the site itself runs on one. Astro builds the pages, and the browser searches the guide and filters the technology and resource directories using data published alongside the HTML.
 
 [English guide](concept.md) · [日本語ガイド](concept.ja.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/udus122/staticdatabase.org/discussions)
 
@@ -34,7 +34,7 @@ Keep guide headings unique within each language. For a catalog entry, follow [th
 ## How the site works
 
 1. [Astro Content Collections](src/content.config.ts) load the guides and validate the catalog. [The site builder](src/lib/site.ts) uses the same entries for pages and searchable rows.
-2. [The catalog builder](build_catalog.py) calls `fdl.build.write_tables` to write four tables in one FDL snapshot per language — `sections`, `technologies`, `showcases` and `showcase_technologies`. It also exports SQLite and individual Parquet files. Astro copies the data into `dist/data/`.
+2. [The catalog builder](build_catalog.py) calls `fdl.build.write_tables` to write four tables in one FDL snapshot per language: `sections`, `technologies`, `showcases` and `showcase_technologies`. It also exports SQLite and individual Parquet files. Astro copies the data into `dist/data/`.
 3. Each page references a specific snapshot. [The browser reader](src/scripts/database.js) opens it on demand with FDL.js. The directories and search share table reads on that page. Searching from a directory only adds the guide sections. For this small dataset, case-insensitive substring matching is enough.
 
 Local builds retain earlier snapshots in `static/data/`. Use public content only. Build releases from a clean checkout to avoid publishing local history.
@@ -51,7 +51,7 @@ pnpm test
 
 You can set `CHROMIUM` to an installed Chromium executable instead of installing one. Browser tests cover both languages, byte-range responses, offline search and viewport widths from 320 to 1440 pixels.
 
-During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. This check runs entirely locally.
+During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. Everything runs on your machine.
 
 After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all seven pages in each language (home, architecture, types, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`. Run `node catalog-test.mjs` to test the verifier against disposable copies with invalid rows, a mismatched Parquet file and an outdated FAQ version.
 

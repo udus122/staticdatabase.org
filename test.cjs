@@ -86,7 +86,7 @@ async function test(browser, lang) {
     const results = page.locator('#site-results .hits a')
     assert.equal(
       await page.locator('.hero h1').innerText(),
-      'No database server.\nQuery anywhere.',
+      'Query data without\na database server',
     )
     assert.equal(
       await page

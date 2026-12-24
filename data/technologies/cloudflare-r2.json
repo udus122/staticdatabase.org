@@ -4,7 +4,7 @@
   "category": "storage",
   "url": "https://www.cloudflare.com/products/r2/",
   "description": {
-    "ja": "配信用のデータや索引を保存し、Workers から直接読み込めます。",
+    "ja": "配信用のデータやインデックスを保存し、Workers から直接読み込めます。",
     "en": "Store data and indexes for direct access from Cloudflare Workers."
   },
   "logo": "/logos/r2.svg"

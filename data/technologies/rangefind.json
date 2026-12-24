@@ -5,7 +5,7 @@
   "url": "https://github.com/xjodoin/rangefind",
   "logo": "/logos/rangefind.svg",
   "description": {
-    "ja": "静的な索引から必要な部分を HTTP で読み込み、キーワード検索とベクトル検索を組み合わせられます。",
+    "ja": "静的なインデックスから必要な部分を HTTP で読み込み、キーワード検索とベクトル検索を組み合わせられます。",
     "en": "Fetches byte ranges from static indexes for keyword and vector search."
   }
 }

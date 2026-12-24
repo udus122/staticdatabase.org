@@ -169,6 +169,7 @@ async function test(browser, lang) {
     assert.equal(await page.locator('#architecture + section > .architecture-tools').count(), 1)
     assert.doesNotMatch(await page.locator('main').innerText(), /横浜市|川崎市|Yokohama|Kawasaki/)
     assert.equal(await page.locator('.architecture-tools li a').count(), 12)
+    assert.equal(await page.locator('.types-more').getAttribute('href'), new URL(base).pathname + 'architecture/types/')
     assert.equal(await page.locator('.catalog-link').getAttribute('href'), new URL(base).pathname + 'ecosystem/')
     assert.equal(await page.locator('#design').count(), 0)
     const routesDiagram = page.locator('.comparison .route')
@@ -182,8 +183,15 @@ async function test(browser, lang) {
     const reasons = page.locator('.reasons p')
     assert.equal(await reasons.count(), 4)
     for (const reason of await reasons.all()) assert(await reason.isVisible())
+    await page.goto(base + 'architecture/types/')
+    const { types } = require('./types.json')
+    assert.deepEqual(await page.locator('.type h3').allInnerTexts(), types.map(type => type.name[lang]))
+    assert.equal(await page.locator('#choose ~ table tbody tr').count(), types.length)
+    for (const id of await page.locator('main a[href^="#"]').evaluateAll(links => links.map(a => a.hash)))
+      assert.equal(await page.locator(id).count(), 1, id)
+    await layout()
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
-    for (const route of [...routes, 'faq/']) {
+    for (const route of [...routes, 'faq/', 'architecture/types/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
       const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
@@ -198,6 +206,8 @@ async function test(browser, lang) {
       assert.equal(await page.locator('header .brand').getAttribute('href'), route ? new URL(base).pathname : '#')
       if (route === 'faq/') {
         assert.equal(await page.locator('footer a[href$="/faq/"]').count(), 1)
+      } else if (route === 'architecture/types/') {
+        assert.equal(await page.locator('header nav [aria-current="true"]').first().getAttribute('href'), new URL(base).pathname + 'architecture/')
       } else {
         assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
       }
@@ -382,7 +392,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 12)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 14)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

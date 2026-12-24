@@ -5,6 +5,7 @@ import { toString as nodeText } from 'mdast-util-to-string'
 import en from '../../ui.en.json'
 import ja from '../../ui.ja.json'
 import { loadCatalog } from './catalog'
+import { loadTypes, searchText } from './types'
 
 function parseGuide(markdown: string, ui: typeof en | typeof ja) {
   const sections: {
@@ -140,6 +141,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     encoding: 'utf8',
     stdio: ['pipe', 'pipe', 'inherit'],
   }).trim()
+  const types = loadTypes(lang)
   const searchData = {
     id,
     home,
@@ -166,6 +168,11 @@ export async function loadSite(lang: 'en' | 'ja') {
         ),
       ].join(' '),
       url: 'architecture/',
+    },
+    types: {
+      title: types.title,
+      body: searchText(types),
+      url: 'architecture/types/',
     },
     demoTitle: ui.query,
     demoText: [
@@ -195,6 +202,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     benefits,
     limits,
     technologies: catalog.technologies,
+    types,
   }
 }
 

@@ -1,0 +1,242 @@
+---
+import type { Site } from '../lib/site'
+import ExampleList from './ExampleList.astro'
+import Links from './Links.astro'
+import TypeIcon from './TypeIcon.astro'
+
+interface Props {
+  site: Site
+}
+const { home, ui, types: guide } = Astro.props.site
+const { choose, mechanism, versions } = guide
+---
+
+<main class="detail types">
+  <a class="parent" href={home + 'architecture/'}>← {ui.archNav}</a>
+  <h1>{guide.title}</h1>
+  <p>{guide.lead}</p>
+  <section>
+    <h2 id="choose">{choose.title}</h2>
+    <table aria-labelledby="choose">
+      <thead
+        ><tr>{choose.headers.map((label) => <th scope="col">{label}</th>)}</tr
+        ></thead
+      >
+      <tbody>
+        {
+          guide.types.map(({ id, name, task, formats, readers }) => (
+            <tr>
+              <th scope="row">
+                <a href={'#' + id}>
+                  <TypeIcon id={id} />
+                  {name}
+                </a>
+              </th>
+              <td>{task}</td>
+              {[formats, readers].map((items, i) => (
+                <td data-label={choose.headers[i + 2]}>
+                  <Links items={items} />
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2 id="mechanism">{mechanism.title}</h2>
+    <p>{mechanism.intro}</p>
+    <ol class="steps">
+      {
+        mechanism.steps.map(({ title, body }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    {mechanism.notes.map((note) => <p>{note}</p>)}
+  </section>
+  <section>
+    <h2 id="details">{guide.details}</h2>
+    <div class="types-grid">
+      {
+        guide.types.map(({ id, name, how, caution }) => (
+          <section class="type">
+            <h3 id={id}>
+              <TypeIcon id={id} />
+              {name}
+            </h3>
+            <p>{how}</p>
+            <p>
+              <strong>{guide.caution}</strong> {caution}
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+  <section>
+    <h2 id="versions">{versions.title}</h2>
+    <p>{versions.body}</p>
+    <ExampleList items={versions.examples} />
+  </section>
+</main>
+<style>
+  h1 {
+    text-wrap: balance;
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    margin: 52px 0 16px;
+    font-size: clamp(21px, 3vw, 26px);
+  }
+  h2,
+  h3 {
+    scroll-margin-top: calc(var(--header-height, 72px) + 24px);
+  }
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  p {
+    color: var(--muted);
+    line-height: 1.85;
+    margin: 12px 0;
+  }
+  .parent {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .parent:hover {
+    text-decoration: underline;
+  }
+  p a,
+  td a {
+    color: var(--purple);
+    font-weight: 600;
+  }
+  :is(p, td) a:hover {
+    text-decoration: underline;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(110deg, var(--soft), var(--lavender));
+    counter-increment: step;
+  }
+  .steps h3::before {
+    content: counter(step) '. ';
+    color: var(--purple);
+  }
+  .steps p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+  .type {
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .type:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .type h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .type p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .type strong {
+    margin-right: 6px;
+    color: var(--ink);
+  }
+  h3:target {
+    color: var(--purple);
+  }
+  td,
+  th {
+    white-space: normal;
+    font: inherit;
+    line-height: 1.65;
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
+  }
+  th {
+    font-weight: 600;
+  }
+  tbody th {
+    background: none;
+    white-space: nowrap;
+  }
+  tbody th a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--purple);
+  }
+  tbody th a:hover {
+    text-decoration: underline;
+  }
+  td {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 680px) {
+    .steps,
+    .types-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    thead {
+      display: none;
+    }
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: auto;
+    }
+    tr {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody th,
+    td {
+      padding: 2px 0;
+      border: 0;
+    }
+    td[data-label]::before {
+      content: attr(data-label) ' ';
+      margin-right: 6px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+</style>

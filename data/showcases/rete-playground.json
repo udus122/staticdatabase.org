@@ -1,0 +1,17 @@
+{
+  "id": "rete-playground",
+  "kind": "demo",
+  "publisher": "rete",
+  "url": "https://caviri.github.io/rete/docs/playground.html",
+  "technologies": [
+    "rete"
+  ],
+  "title": {
+    "ja": "ブラウザからナレッジグラフを検索する",
+    "en": "Query knowledge graphs in the browser"
+  },
+  "description": {
+    "ja": "公開された論文の書誌情報などのグラフに、ブラウザ内のエンジンが SPARQL を実行します。グラフのファイルは静的に配信され、専用のサーバーは使いません。",
+    "en": "An in-browser engine runs SPARQL on public graphs, such as bibliographic data. The graphs are static files, with no database server."
+  }
+}

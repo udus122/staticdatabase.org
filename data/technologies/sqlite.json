@@ -5,7 +5,7 @@
   "url": "https://www.sqlite.org/",
   "logo": "/logos/sqlite.svg",
   "description": {
-    "ja": "表と索引をひとつのファイルにまとめ、アプリ内で SQL を実行できます。",
+    "ja": "表とインデックスをひとつのファイルにまとめ、アプリ内で SQL を実行できます。",
     "en": "An embedded SQL engine that can keep tables and indexes in one database file."
   }
 }

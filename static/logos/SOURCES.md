@@ -20,4 +20,5 @@ Images are used to identify their respective projects. Cloudflare R2 and Cloud S
 - [Pagefind](https://pagefind.app/meta/favicon-32x32.png) and [Rangefind](https://github.com/xjodoin/rangefind/blob/main/site/src/assets/favicon.svg) site icons
 - [SQLite](https://github.com/devicons/devicon/blob/master/icons/sqlite/sqlite-original.svg) from Devicon
 - FDL uses a temporary illustration created for this directory.
+- SDB uses an original mark drawn for the project.
 - [GitHub mark](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg) from Primer Octicons ([MIT](octicons-license.txt)).

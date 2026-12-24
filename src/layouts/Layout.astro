@@ -8,7 +8,14 @@ import '../styles/style.css'
 
 interface Props {
   site: Site
-  page: 'home' | 'faq' | 'architecture' | 'ecosystem' | 'resources' | 'fdl'
+  page:
+    | 'home'
+    | 'faq'
+    | 'architecture'
+    | 'architecture/types'
+    | 'ecosystem'
+    | 'resources'
+    | 'fdl'
 }
 
 const { site, page } = Astro.props
@@ -26,10 +33,13 @@ const title =
           ? ui.query
           : page === 'architecture'
             ? site.guide.heading
-            : directory[page]) + ' | Static Database'
+            : page === 'architecture/types'
+              ? site.types.title
+              : directory[page]) + ' | Static Database'
 const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
+  'architecture/types': site.types.lead,
   faq: ui.faqIntro,
   ecosystem: directory.ecosystemLead,
   resources: directory.resourcesLead,
@@ -87,7 +97,13 @@ const searchLabel = lang === 'ja' ? 'サイト内検索' : 'Search site'
           links.map(([key, label]) => (
             <a
               href={home + key + '/'}
-              aria-current={page === key ? 'page' : undefined}
+              aria-current={
+                page === key
+                  ? 'page'
+                  : page.startsWith(key + '/')
+                    ? 'true'
+                    : undefined
+              }
             >
               {label}
             </a>

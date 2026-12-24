@@ -1,8 +1,8 @@
 {
   "ecosystem": "Ecosystem",
   "resources": "Resources",
-  "ecosystemLead": "Explore tools for publishing and querying static databases, and see how people use them.",
-  "resourcesLead": "Explore how people build and use static databases.",
+  "ecosystemLead": "Tools for publishing and querying static databases, with examples of how people use them.",
+  "resourcesLead": "Articles, demos, papers and talks about building and using static databases.",
   "invite": "Contributions are welcome!",
   "instructions": "Contribution guide",
   "shareProject": "Share in GitHub Discussions",
@@ -33,6 +33,6 @@
   "noJS": "Enable JavaScript to browse the directory.",
   "loadError": "Could not load the data.",
   "noResults": "No results",
-  "powered": "This directory is a static database. Your browser reads Parquet files with FDL.js and searches them locally.",
+  "powered": "This list is itself a static database. Your browser reads the Parquet files with FDL.js and searches them locally.",
   "allKinds": "All"
 }

@@ -86,7 +86,7 @@ async function test(browser, lang) {
     const results = page.locator('#site-results .hits a')
     assert.equal(
       await page.locator('.hero h1').innerText(),
-      'No database server.\nQuery anywhere.',
+      'Query data without\na database server',
     )
     assert.equal(
       await page
@@ -124,13 +124,13 @@ async function test(browser, lang) {
       await page.locator('.hero p').innerText(),
       ja
         ? /DB サーバーを運用せずに.*共有し、\n好きな環境でクエリを実行/
-        : /Share a database without running a database server.*environment of your choice/,
+        : /Publish your data as static files and query it from a browser/,
     )
     assert.match(
       await page.locator('#what > p').innerText(),
       ja
         ? /データや検索インデックスを静的ファイルとして公開します。\n利用者はアプリに組み込まれたクエリエンジンで、検索条件や集計方法を自由に指定できます。/s
-        : /data and optional search indexes as static files\. With the query engine built into the application, users can choose how to filter and aggregate the data/s,
+        : /often with search indexes, published as static files\. The query engine is built into the app, so users can filter and aggregate the data/s,
     )
     assert.equal(await page.locator('#uses > h2 + .cases').count(), 1)
     assert.deepEqual(await page.locator('.hero .overview text').allTextContents(),

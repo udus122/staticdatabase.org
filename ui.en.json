@@ -1,14 +1,14 @@
 {
   "footerIntro": "Share data as files and query it anywhere.",
   "footerGuide": "Guide",
-  "footerResources": "Explore",
+  "footerResources": "Tools and resources",
   "archNav": "Architecture",
-  "usesMore": "Explore all resources",
-  "benefitsMore": "Compare the two architectures",
-  "limitsMore": "Explore limitations and alternatives",
+  "usesMore": "See all resources",
+  "benefitsMore": "Compare with a traditional setup",
+  "limitsMore": "See the limitations and alternatives",
   "askQuestion": "Ask a question on GitHub Discussions",
-  "archMore": "Explore the architecture",
-  "archIntro": "See how static databases separate file delivery from query execution and compare them with a traditional API and database.",
+  "archMore": "More about the architecture",
+  "archIntro": "How a static database separates serving files from running queries, and how that compares with a traditional API and database.",
   "comparison": {
     "title": "Where queries run",
     "client": "App",
@@ -33,24 +33,24 @@
       ]
     ]
   },
-  "limitHeaders": ["Task", "Why it’s a poor fit", "Alternative"],
+  "limitHeaders": ["Task", "Problem", "Alternative"],
   "archLimits": "Limitations",
   "archDetails": {
     "Availability": {
       "id": "reliability",
-      "body": "Once you have the data you need, queries can continue even if the file host goes offline."
+      "body": "Once the app has the data it needs, queries keep working even if the file host goes down."
     },
     "Scalability": {
       "id": "scalability",
-      "body": "Multiple instances of the query engine can share the workload using the same data."
+      "body": "Queries can be spread across many devices or servers, all reading the same version of the data."
     },
     "Maintainability": {
       "id": "maintainability",
-      "body": "Embedding the query engine in the application removes the need to maintain a dedicated database server."
+      "body": "The query engine is part of the app, so you have no separate database server to maintain."
     },
     "Cost efficiency": {
       "id": "cost-efficiency",
-      "body": "When queries run on users’ devices, the publisher avoids server compute costs per query."
+      "body": "If queries run on users’ devices, you don’t pay for server compute on each query."
     },
     "Transactions": {
       "id": "transactions",
@@ -75,11 +75,11 @@
     "Compute-intensive analysis": {
       "id": "compute-intensive-analysis",
       "body": "Join the tables on an analytics server and return only the results.",
-      "reason": "Joining large tables can exhaust device memory."
+      "reason": "Joining large tables can use up a device’s memory."
     }
   },
   "archFlow": "Overview",
-  "archSteps": ["Share data across compatible tools.", "Serve files over HTTP.", "Execute queries."],
+  "archSteps": ["Share data across compatible tools.", "Serve files over HTTP.", "Run queries."],
   "archSelection": "Components",
   "archChoices": [
     [
@@ -110,19 +110,19 @@
   "retry": "Retry",
   "why": "Operational benefits",
   "empty": "No matches",
-  "pitch": "This site uses a static database for the technology and resource directories and site search.",
-  "limits": "When a static database is a poor fit",
+  "pitch": "The technology list, the resource list and the search box on this site all use a static database.",
+  "limits": "When not to use a static database",
   "faqMore": "View all questions",
-  "faqIntro": "Answers about using static databases with existing data, publishing updates and managing access.",
+  "faqIntro": "How to get started with a static database, use it with your existing database, publish updates and control access.",
   "faq": "FAQ",
   "definition": "What is a static database?",
   "searchNav": "About",
-  "tagline": "Share a database without running a database server and query it in the environment of your choice.",
+  "tagline": "Publish your data as static files and query it from a browser, the command line or your own server code.",
   "overview": "Query the same static database from a browser, CLI, edge runtime or serverless function.",
-  "allTools": "Explore the Ecosystem",
-  "stepsTitle": "Searching the site in your browser",
-  "buildOverview": "The site uses the same Markdown and JSON files to build the pages and the searchable tables. Edit a resource description once and the change appears in both the directory and search results.",
-  "stackTitle": "One source for pages and data",
+  "allTools": "See more tools in the ecosystem",
+  "stepsTitle": "How search works in your browser",
+  "buildOverview": "The pages and the search tables are built from the same Markdown and JSON files. If you edit a resource description, both the resource list and the search results change.",
+  "stackTitle": "Pages and data from the same files",
   "usage": "How we use it",
   "technology": "Technology",
   "stack": {

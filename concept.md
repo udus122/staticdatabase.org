@@ -1,64 +1,64 @@
-A static database publishes data and optional search indexes as static files. With the query engine built into the application, users can choose how to filter and aggregate the data.
+A static database is data, often with search indexes, published as static files. The query engine is built into the app, so users can filter and aggregate the data however they like.
 
 ### Static database architecture
 
 - **Open Data Formats** Share data across tools.
 - **Static File Hosting** Serve files over HTTP.
-- **Embedded Query Engines** Execute queries
+- **Embedded Query Engines** Run queries.
 
 ## Operational benefits
 
 ### Availability
 
-Once you have the data you need locally, you can keep running queries even if the file host goes offline.
+Once the data is on your device, you can keep running queries even if the file host goes down.
 
 ### Scalability
 
-When each user’s device runs its own queries, the workload stays distributed as usage grows. A CDN can help distribute the files.
+Each user’s device can run its own queries, so more users don’t mean more work for a single server. A CDN can deliver the files.
 
 ### Maintainability
 
-An engine inside the app runs queries. That leaves you with no dedicated database server to monitor or patch.
+Queries run inside the app, so there is no database server to set up, monitor or patch.
 
 ### Cost efficiency
 
-Running queries on users’ devices saves the cost of keeping a compute server running. Storage and data transfer can still incur charges.
+If queries run on users’ devices, you don’t pay for a server that is always on. You may still pay for storage and data transfer.
 
 ## Use cases
 
 ### Full-text search for documentation
 
-Build the search index when you publish the docs. Readers can search the full text in their browsers, so you can run the site without a search server.
+Build a search index when you publish the docs, and readers can search the full text in their browser. You don’t need to run a search server.
 
 [Search the Godot documentation](/resources/#godot-search)
 
 ### Catalog filters
 
-People often try several filters on the same list of products or tools. Once the browser has the catalog, changing a filter takes no extra round trip to the server.
+This site loads its whole technology list into the browser at the start. After that, changing the category or the search term sends no more requests.
 
 [How this site filters its technology directory](/resources/#static-database-guide)
 
 ### Analyzing historical data
 
-Publish each month’s completed trips as Parquet files. Analysts can count trips by hour while reading only the months and columns they need.
+Publish taxi trip records as Parquet files, split by month. To count trips by hour, analysts read only the months and columns they need.
 
 [Analyze taxi trips with DuckDB](/resources/#duckdb-parquet)
 
 ### Store locations on a map
 
-Group store locations into map tiles. The browser can fetch just the tiles in view without downloading every store in the country.
+Put store locations into map tiles. The browser then fetches only the tiles in view, not every store in the country.
 
 [Display a map with PMTiles and MapLibre](/resources/#pmtiles-map)
 
 ### Walking routes
 
-Publish a file describing how sidewalks connect and how steep they are. A browser can compare the shortest route with one that avoids steep slopes without asking a server to recalculate each route.
+Publish a file describing how sidewalks connect and how steep they are. The browser can then compare the shortest route with one that avoids steep slopes. Changing the settings doesn’t send a request to a server.
 
 [Compare routes with OpenSidewalkMap](/resources/#opensidewalkmap)
 
 ### Estimating population in a trade area
 
-Publish population counts on a grid. When comparing potential store locations, you can redraw the trade area around each one and reuse the same grid to estimate how many people live inside.
+Publish population counts for small grid cells. To compare possible store locations, draw a trade area around each one and estimate how many people live inside it, all from the same file.
 
 [Draw an area with MapPopulation](/resources/#map-population)
 
@@ -66,62 +66,62 @@ Publish population counts on a grid. When comparing potential store locations, y
 
 ### Getting started
 
-#### Does sharing a file make it a static database?
+#### Is any shared file a static database?
 
-It depends on how you use it. Offering trip records for download is file distribution. If an app queries those records to count trips by hour whenever you select a station on a map, the file serves as a database.
+No, it depends on what happens after the download. If people just download trip records, you are sharing a file. If an app counts trips by hour from those records each time you pick a station on a map, the file is working as a database.
 
 #### Can the data in a static database change?
 
-Yes. When prices change, for example, publish a new catalog file and point the app to it. An open page shows the new prices once it fetches that version.
+Yes. When prices change, for example, publish a new catalog file and point the app to it. Pages that are already open show the new prices after they fetch the new file.
 
 #### Do I have to download the entire dataset every time?
 
-You can fetch a small list once and reuse it. For a large Parquet table, a reader can fetch just the columns you need if both the reader and the host support HTTP range requests.
+No. An app can download a small list once and reuse it. With a large Parquet table, it can fetch only the columns it needs, as long as the host and the Parquet reader both support HTTP range requests.
 
 ### Using existing data
 
 #### Can I distribute an existing SQLite file?
 
-An app with SQLite embedded can open the file and run SQL queries. For public releases, export only the tables and columns you intend to share into a fresh file. The original file may still contain deleted data.
+Yes. An app with SQLite built in can open the file and run SQL on it. Before you publish, export only the tables and columns you want to share to a new file, because the original may still contain deleted data.
 
 #### Do I need to migrate my existing database?
 
-You can keep it. For example, publish a product catalog as Parquet alongside your HTML. Shoppers can filter it in their browser with DuckDB-Wasm, and you can analyze the same table with Python. Your existing database still reserves stock at checkout.
+No, you can use both. For example, an online store can publish its product catalog as Parquet next to its HTML. Shoppers filter it in their browser with DuckDB-Wasm, and you can analyze the same table with Python. Your existing database still reserves stock at checkout.
 
 ### Updates and access
 
 #### How do I keep the data and search index in sync?
 
-Give each version its own URLs. Switch to the new version once both files are available. Keep each search on one version until the results appear so that cached files from an earlier release stay separate.
+Give each version its own URLs, and point the app to the new version only after both files are up. Use the same version from the start of a search until the results appear. That way, old cached files never get mixed with new data.
 
 #### Can I restrict which rows each member sees?
 
-Anyone who receives a file can read every row, including rows hidden in the interface. If access varies by member, check permissions on the server and return only the rows each member may see.
+Not with files alone. Anyone who has the file can read every row, even rows the app hides. If members should see different rows, check permissions on a server and return only the rows each member is allowed to see.
 
-#### Does withdrawing data remove earlier copies?
+#### If I take data down, do older copies disappear?
 
-Removing data from a new release leaves older versions accessible at their original URLs. Stop serving those versions and clear caches you control. Copies that users have saved are beyond your control.
+No. Even if a new version leaves the data out, older versions stay available at their own URLs. Stop serving them and clear the caches you control. You can’t take back copies that users have saved.
 
-## When a static database is a poor fit
+## When not to use a static database
 
-Static files are a poor fit for immediate updates. When serving files directly to browsers, also consider access permissions and device capacity.
+Static files don’t work well when updates have to appear right away. If browsers download the files directly, also think about who is allowed to see the data and how much users’ devices can handle.
 
 ### Transactions
 
-Published files cannot reserve inventory and record an order in one step. An online store can use a relational database transaction to commit both changes together.
+A published file can’t reserve stock and record an order in one step. An online store needs a relational database transaction for that.
 
 ### Real-time updates
 
-Readers see other people’s changes only after fetching an updated snapshot.
+Users don’t see other people’s changes until they fetch a new version of the file.
 
 ### Dynamic, fine-grained access control
 
-Readers can inspect hidden rows and columns in any file their browser receives. Apply permissions before sending data.
+Hiding rows or columns in the browser doesn’t protect them. Anyone can read them in the downloaded file, so filter the data by permission before you send it.
 
 ### Repeated full scans
 
-Downloading all the logs for every query can take longer than the calculation itself.
+If every query downloads the full logs, the download can take longer than the calculation.
 
 ### Compute-intensive analysis
 
-Joining several large tables can exhaust a device’s memory. A server or a compute cluster can run the same analysis on the published files.
+Joining several large tables can use up a device’s memory. You can run the same analysis on the published files from a server or a compute cluster instead.

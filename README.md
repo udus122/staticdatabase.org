@@ -24,7 +24,7 @@ Use `pnpm dev` for live editing at [localhost:4321](http://localhost:4321/). To 
 | Change | Files |
 | --- | --- |
 | Edit the guide | [concept.md](concept.md) and [concept.ja.md](concept.ja.md) |
-| Edit the types of static databases | [types.json](types.json) |
+| Edit the static database patterns | [patterns.json](patterns.json) |
 | Edit the SDB page | [sdb.json](sdb.json) |
 | Update labels and page copy | [ui.en.json](ui.en.json), [ui.ja.json](ui.ja.json), [directory.en.json](directory.en.json) and [directory.ja.json](directory.ja.json) |
 | Add a technology | [data/technologies](data/technologies) |
@@ -54,7 +54,7 @@ You can set `CHROMIUM` to an installed Chromium executable instead of installing
 
 During `pnpm build`, [verify.mjs](verify.mjs) runs a Node CLI and a local Cloudflare Worker against the same snapshots over loopback. It compares search counts and saves the results in `dist/data/{lang}/verified.json`. Everything runs on your machine.
 
-After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all eight pages in each language (home, architecture, types, SDB, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`. Run `node catalog-test.mjs` to test the verifier against disposable copies with invalid rows, a mismatched Parquet file and an outdated FAQ version.
+After the build, [verify-catalog.mjs](verify-catalog.mjs) checks that all eight pages in each language (home, architecture, patterns, SDB, ecosystem, resources, FAQ and about) reference the same FDL snapshot. It compares the technologies, resources and their relationships against the source JSON in that snapshot, the SQLite database and the standalone Parquet files. Missing, duplicate, unexpected or changed rows fail the build. To repeat the checks without rebuilding, run `pnpm verify:catalog`. Run `node catalog-test.mjs` to test the verifier against disposable copies with invalid rows, a mismatched Parquet file and an outdated FAQ version.
 
 ## Deployment
 

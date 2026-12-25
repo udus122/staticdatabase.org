@@ -61,7 +61,7 @@ const names = new Map(types.types.map(({ id, name }) => [id, name]))
           support.rows.map(({ type, call, url, body, experimental }) => (
             <tr>
               <th scope="row">
-                <a href={home + 'architecture/types/#' + type}>
+                <a href={home + 'patterns/#' + type}>
                   <TypeIcon id={type} />
                   {names.get(type)}
                 </a>

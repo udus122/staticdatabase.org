@@ -1,20 +1,20 @@
 {
-  "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
-  "more": { "en": "Compare the types", "ja": "各種類の用途と仕組みを見る" },
+  "title": { "en": "Static database patterns", "ja": "静的データベースのパターン" },
+  "more": { "en": "Compare the patterns", "ja": "各パターンの用途と仕組みを見る" },
   "lead": {
-    "en": "There are eight basic types of static database, grouped by how you search the data, plus hybrids that combine them. With every type, you put files on static hosting such as object storage, and the app searches them itself.",
-    "ja": "静的データベースは、検索方法によって8種類に分けられます。複数の種類を組み合わせたハイブリッド型もあります。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。"
+    "en": "Static databases follow eight basic patterns, grouped by how you search the data, plus hybrids that combine them. With every pattern, you put files on static hosting such as object storage, and the app searches them itself.",
+    "ja": "静的データベースは、検索方法によって8つのパターンに分けられます。複数のパターンを組み合わせたハイブリッド型もあります。どのパターンも、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。"
   },
   "choose": {
     "title": { "en": "Use cases and tools", "ja": "用途と代表的な技術" },
     "headers": [
-      { "en": "Type", "ja": "種類" },
+      { "en": "Pattern", "ja": "パターン" },
       { "en": "Use case", "ja": "用途" },
       { "en": "Format", "ja": "形式" },
       { "en": "Tools", "ja": "ツール" }
     ]
   },
-  "details": { "en": "How each type works", "ja": "各種類の仕組み" },
+  "details": { "en": "How each pattern works", "ja": "各パターンの仕組み" },
   "caution": { "en": "Note:", "ja": "注意点" },
   "types": [
     {
@@ -214,7 +214,7 @@
       },
       "how": {
         "en": "A hybrid uses two or more of the eight search methods together. For example, SQLite FTS5 combines SQL filters with full-text search in one query. You can also use a separate format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs.",
-        "ja": "8種類のうち、2つ以上の検索方法を一緒に使います。たとえば SQLite FTS5 では、SQL での絞り込みと全文検索を1つのクエリで使えます。記事の検索は Pagefind、統計の集計は Parquet のように形式を使い分け、共通の ID でつなぐ方法もあります。"
+        "ja": "8つのパターンのうち、2つ以上の検索方法を一緒に使います。たとえば SQLite FTS5 では、SQL での絞り込みと全文検索を1つのクエリで使えます。記事の検索は Pagefind、統計の集計は Parquet のように形式を使い分け、共通の ID でつなぐ方法もあります。"
       },
       "caution": {
         "en": "With separate formats, update all the files together. Otherwise, search results and statistics may come from different dates.",
@@ -233,8 +233,8 @@
   "mechanism": {
     "title": { "en": "How they work", "ja": "共通の仕組み" },
     "intro": {
-      "en": "When the data is too large to download in full, most types follow the same three steps.",
-      "ja": "データが大きく、全体をダウンロードできない場合、多くの種類は次の3段階でデータを読みます。"
+      "en": "When the data is too large to download in full, most patterns follow the same three steps.",
+      "ja": "データが大きく、全体をダウンロードできない場合、多くのパターンでは次の3段階でデータを読みます。"
     },
     "steps": [
       {
@@ -273,8 +273,8 @@
   "versions": {
     "title": { "en": "Managing versions across files", "ja": "データのバージョン管理" },
     "body": {
-      "en": "These tools record which files make up each version of a dataset. You use them together with one of the types above. Readers can keep using one version while you publish the next.",
-      "ja": "どのファイルを合わせると1つの版になるかを記録する仕組みです。基本の種類に重ねて使い、新しい版を公開している間も、利用者は1つの版を読み続けられます。"
+      "en": "These tools record which files make up each version of a dataset. You use them together with one of the patterns above. Readers can keep using one version while you publish the next.",
+      "ja": "どのファイルを合わせると1つの版になるかを記録する仕組みです。これらのパターンに重ねて使い、新しい版を公開している間も、利用者は1つの版を読み続けられます。"
     },
     "examples": [
       {

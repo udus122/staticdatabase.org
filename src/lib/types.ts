@@ -1,5 +1,5 @@
+import types from '../../patterns.json'
 import sdb from '../../sdb.json'
-import types from '../../types.json'
 
 export type Lang = 'en' | 'ja'
 type Localized<T> = T extends { en: string; ja: string }

@@ -173,7 +173,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     types: {
       title: types.title,
       body: searchText(types),
-      url: 'architecture/types/',
+      url: 'patterns/',
     },
     sdb: { title: sdb.title, body: sdbSearchText(sdb), url: 'sdb/' },
     demoTitle: ui.query,

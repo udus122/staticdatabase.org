@@ -1,7 +1,7 @@
 {
   "title": { "en": "Build a static database with SDB", "ja": "SDB で静的データベースを作る" },
   "lead": { "en": "SDB (Static Database Builder) is an open-source library that turns CSV or Parquet into search files and generates the functions your app calls to search them. It is developed by the maintainer of this site.", "ja": "SDB（Static Database Builder）は、CSV や Parquet から検索用のファイルを作り、アプリから呼び出す検索関数を生成するオープンソースのライブラリです。このサイトの運営者が開発しています。" },
-  "more": { "en": "See how to use SDB and what it can build", "ja": "使い方と作れる種類を見る" },
+  "more": { "en": "See how to use SDB and what it can build", "ja": "使い方と作れるパターンを見る" },
   "links": [
     {
       "name": { "en": "Documentation", "ja": "ドキュメント" },
@@ -59,9 +59,9 @@
     ]
   },
   "support": {
-    "title": { "en": "Types you can build", "ja": "作れる種類" },
+    "title": { "en": "Patterns you can build", "ja": "作れるパターン" },
     "headers": [
-      { "en": "Type", "ja": "種類" },
+      { "en": "Pattern", "ja": "パターン" },
       { "en": "Search function", "ja": "検索の関数" },
       { "en": "What it does", "ja": "できること" },
       { "en": "Status", "ja": "状態" }

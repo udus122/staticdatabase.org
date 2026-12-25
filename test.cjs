@@ -275,7 +275,7 @@ async function test(browser, lang) {
           : 'Dynamic, fine-grained access control',
       ),
     )
-    assert.equal(await page.locator('#limits + #faq details').count(), 3)
+    assert.equal(await page.locator('#limits + #sdb + #faq details').count(), 3)
     const preview = await page.locator('#faq h3').allTextContents()
     await page.locator('#faq > .catalog-link').click()
     await page.waitForURL(url + 'faq/')

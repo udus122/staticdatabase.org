@@ -6,6 +6,7 @@ export const GET: APIRoute = ({ site }) => {
       '',
       'architecture/',
       'architecture/types/',
+      'sdb/',
       'faq/',
       'ecosystem/',
       'resources/',

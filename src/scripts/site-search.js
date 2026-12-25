@@ -30,6 +30,7 @@ async function searchSite(term) {
   const pages = [
     config.architecture,
     config.types,
+    config.sdb,
     { title: config.definition, body: config.intro, url: '#what' },
     { title: config.demoTitle, body: config.demoText, url: 'fdl/' },
   ]

@@ -1,0 +1,139 @@
+{
+  "title": { "en": "Build a static database with SDB", "ja": "SDB で静的データベースを作る" },
+  "lead": { "en": "SDB (Static Database Builder) is an open-source library that turns CSV or Parquet into search files and generates the functions your app calls to search them. It is developed by the maintainer of this site.", "ja": "SDB（Static Database Builder）は、CSV や Parquet から検索用のファイルを作り、アプリから呼び出す検索関数を生成するオープンソースのライブラリです。このサイトの運営者が開発しています。" },
+  "more": { "en": "See how to use SDB and what it can build", "ja": "使い方と作れる種類を見る" },
+  "links": [
+    {
+      "name": { "en": "Documentation", "ja": "ドキュメント" },
+      "url": { "en": "https://sdb.staticdatabase.org/", "ja": "https://sdb.staticdatabase.org/ja/" }
+    },
+    { "name": "GitHub", "url": "https://github.com/queria-io/static-db-builder" },
+    { "name": "npm", "url": "https://www.npmjs.com/package/static-db-builder" }
+  ],
+  "usage": {
+    "title": { "en": "Usage", "ja": "使い方" },
+    "steps": [
+      {
+        "title": { "en": "Choose the searches", "ja": "検索を設定する" },
+        "file": "sdb.config.ts",
+        "body": { "en": "List the source file and a search for each column.", "ja": "元のファイルと、列ごとの検索方法を書きます。" },
+        "code": "import { csv } from 'static-db-builder/source/csv'\nimport { contains, exact } from 'static-db-builder/engine/parquet'\n\nexport default {\n  source: csv('./items.csv'),\n  indexes: {\n    items: {\n      byId: exact('id'),\n      search: contains('title', { filterBy: 'category' }),\n    },\n  },\n}"
+      },
+      {
+        "title": { "en": "Build", "ja": "ビルドする" },
+        "file": { "en": "Terminal", "ja": "ターミナル" },
+        "body": { "en": "This writes the search files and the typed search functions.", "ja": "検索用のファイルと、型の付いた検索関数ができます。" },
+        "code": "npm install static-db-builder\nnpx sdb build"
+      },
+      {
+        "title": { "en": "Search from the app", "ja": "アプリから検索する" },
+        "file": "app.ts",
+        "body": { "en": "Serve the files with your site and call the functions.", "ja": "ファイルをサイトと一緒に配信し、関数を呼び出します。" },
+        "code": "import { createClient, httpFiles } from 'static-db-builder/client'\nimport { search } from './sdb.generated'\n\nconst db = await createClient(search, { files: httpFiles('/') })\n\nawait db.items.byId('001')\nawait db.items.search('speaker', { where: { category: 'audio' } })"
+      }
+    ]
+  },
+  "features": {
+    "title": { "en": "What SDB does for you", "ja": "SDB が行うこと" },
+    "items": [
+      {
+        "title": { "en": "File layout", "ja": "ファイルの分割" },
+        "url": { "en": "https://sdb.staticdatabase.org/design/", "ja": "https://sdb.staticdatabase.org/ja/design/" },
+        "body": { "en": "Splits the data to suit each search and the size limits of the host, so the app downloads only the parts it needs.", "ja": "検索方法と置き場所の上限に合わせてデータを分けます。アプリは必要な部分だけを読み込みます。" }
+      },
+      {
+        "title": { "en": "Result checks", "ja": "検索結果の検査" },
+        "url": { "en": "https://sdb.staticdatabase.org/guide/check/", "ja": "https://sdb.staticdatabase.org/ja/guide/check/" },
+        "body": { "en": "Runs your searches on every build. If a result is not what you expect, the previous version stays in place.", "ja": "ビルドのたびに検索を実行します。期待した結果と違えば、前のバージョンを残します。" }
+      },
+      {
+        "title": { "en": "Comparing settings", "ja": "設定の比較" },
+        "url": { "en": "https://sdb.staticdatabase.org/guide/benchmark/", "ja": "https://sdb.staticdatabase.org/ja/guide/benchmark/" },
+        "body": { "en": "Measures the bytes read and the round trips for each setting, using your own data.", "ja": "手元のデータで、読み込む量や通信の往復の回数を設定ごとに測ります。" }
+      },
+      {
+        "title": { "en": "Deployment", "ja": "デプロイ" },
+        "url": { "en": "https://sdb.staticdatabase.org/guide/deploy/", "ja": "https://sdb.staticdatabase.org/ja/guide/deploy/" },
+        "body": { "en": "Uploads to storage such as Amazon S3 or Cloudflare R2 and switches all files to the new version at once. You can also switch back.", "ja": "Amazon S3 や Cloudflare R2 などに置き、すべてのファイルを新しいバージョンへ一度に切り替えます。前のバージョンにも戻せます。" }
+      }
+    ]
+  },
+  "support": {
+    "title": { "en": "Types you can build", "ja": "作れる種類" },
+    "headers": [
+      { "en": "Type", "ja": "種類" },
+      { "en": "Search function", "ja": "検索の関数" },
+      { "en": "What it does", "ja": "できること" },
+      { "en": "Status", "ja": "状態" }
+    ],
+    "available": { "en": "Available", "ja": "利用可" },
+    "experimental": { "en": "Experimental", "ja": "試験中" },
+    "note": { "en": "Experimental functions and their file formats may change in a later release. sqlite() and grid() are not in version 0.13.0 and will be in the next release.", "ja": "試験中の関数と保存形式は、今後のリリースで変わることがあります。sqlite() と grid() はバージョン 0.13.0 には入っておらず、次のリリースで使えるようになります。" },
+    "rows": [
+      {
+        "type": "table",
+        "call": "query(), sql()",
+        "experimental": false,
+        "url": { "en": "https://sdb.staticdatabase.org/guide/tables/", "ja": "https://sdb.staticdatabase.org/ja/guide/tables/" },
+        "body": { "en": "Filter a small table by any condition, or total and join tables with SQL", "ja": "小さい表を自由な条件で絞り込む、SQL で集計や結合をする" }
+      },
+      {
+        "type": "database-file",
+        "call": "sqlite()",
+        "experimental": true,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/#query-a-table-with-sql", "ja": "https://sdb.staticdatabase.org/ja/reference/search/#sql-で表を検索する" },
+        "body": { "en": "Filter a large table with SQL, using indexes in a SQLite file", "ja": "SQLite のインデックスを使い、大きい表を SQL で絞り込む" }
+      },
+      {
+        "type": "key-value",
+        "call": "exact()",
+        "experimental": false,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/", "ja": "https://sdb.staticdatabase.org/ja/reference/search/" },
+        "body": { "en": "Get the rows for an ID. An experimental version keeps them all in one sorted file", "ja": "ID から行を引く。1つのファイルにまとめる方式は試験中" }
+      },
+      {
+        "type": "full-text",
+        "call": "pagefind(), contains()",
+        "experimental": false,
+        "url": { "en": "https://sdb.staticdatabase.org/guide/articles/", "ja": "https://sdb.staticdatabase.org/ja/guide/articles/" },
+        "body": { "en": "Search articles by relevance, or find part of a name", "ja": "記事を関連の強い順に探す、名前の一部から探す" }
+      },
+      {
+        "type": "vector",
+        "call": "nearest()",
+        "experimental": true,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/#find-the-nearest-vectors", "ja": "https://sdb.staticdatabase.org/ja/reference/search/#近いベクトルを探す" },
+        "body": { "en": "Compare every vector and return the closest rows", "ja": "すべてのベクトルと比べ、近い順に返す" }
+      },
+      {
+        "type": "spatial",
+        "call": "covers()",
+        "experimental": false,
+        "url": { "en": "https://sdb.staticdatabase.org/guide/places/", "ja": "https://sdb.staticdatabase.org/ja/guide/places/" },
+        "body": { "en": "Find the areas that contain a point", "ja": "地点を含む区域を探す" }
+      },
+      {
+        "type": "spatial",
+        "call": "pmtiles()",
+        "experimental": true,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/#read-tiles-from-pmtiles-archives", "ja": "https://sdb.staticdatabase.org/ja/reference/search/#pmtiles-のファイルからタイルを読む" },
+        "body": { "en": "Read map tiles from a PMTiles file", "ja": "PMTiles のファイルから地図タイルを読む" }
+      },
+      {
+        "type": "array",
+        "call": "grid()",
+        "experimental": true,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/#read-a-range-of-an-array", "ja": "https://sdb.staticdatabase.org/ja/reference/search/#配列の範囲を読む" },
+        "body": { "en": "Read a range of cells from a Zarr array", "ja": "Zarr の配列から、範囲を指定して値を読む" }
+      },
+      {
+        "type": "graph",
+        "call": "exact() + many()",
+        "experimental": false,
+        "url": { "en": "https://sdb.staticdatabase.org/reference/search/#look-up-many-values-at-once", "ja": "https://sdb.staticdatabase.org/ja/reference/search/#複数の値をまとめて引く" },
+        "body": { "en": "Follow a table of connections, one step per request", "ja": "つながりの表を、1段ずつまとめてたどる" }
+      }
+    ],
+    "hybrid": { "en": "For a hybrid, add several searches to one table. SDB builds and switches their files together, so every search uses the same version of the data.", "ja": "ハイブリッド型は、1つの表に複数の検索を設定して作ります。ファイルはまとめて作られ、同時に切り替わるので、どの検索も同じバージョンのデータを使います。" }
+  }
+}

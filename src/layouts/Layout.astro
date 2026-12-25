@@ -13,6 +13,7 @@ interface Props {
     | 'faq'
     | 'architecture'
     | 'architecture/types'
+    | 'sdb'
     | 'ecosystem'
     | 'resources'
     | 'fdl'
@@ -35,11 +36,14 @@ const title =
             ? site.guide.heading
             : page === 'architecture/types'
               ? site.types.title
-              : directory[page]) + ' | Static Database'
+              : page === 'sdb'
+                ? site.sdb.title
+                : directory[page]) + ' | Static Database'
 const description = {
   home: site.guide.intro[0],
   architecture: ui.archIntro,
   'architecture/types': site.types.lead,
+  sdb: site.sdb.lead,
   faq: ui.faqIntro,
   ecosystem: directory.ecosystemLead,
   resources: directory.resourcesLead,

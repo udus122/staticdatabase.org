@@ -191,7 +191,7 @@ async function test(browser, lang) {
       assert.equal(await page.locator(id).count(), 1, id)
     await layout()
     const routes = ['', 'architecture/', 'ecosystem/', 'resources/', 'fdl/']
-    for (const route of [...routes, 'faq/', 'architecture/types/']) {
+    for (const route of [...routes, 'faq/', 'architecture/types/', 'sdb/']) {
       await page.goto(base + route)
       const nav = page.locator('header nav')
       const labels = lang === 'ja' ? ['エコシステム', 'リソース'] : ['Ecosystem', 'Resources']
@@ -208,6 +208,11 @@ async function test(browser, lang) {
         assert.equal(await page.locator('footer a[href$="/faq/"]').count(), 1)
       } else if (route === 'architecture/types/') {
         assert.equal(await page.locator('header nav [aria-current="true"]').first().getAttribute('href'), new URL(base).pathname + 'architecture/')
+      } else if (route === 'sdb/') {
+        const { support, usage } = require('./sdb.json')
+        assert.equal(await page.locator('#support ~ table tbody tr').count(), support.rows.length)
+        assert.deepEqual(await page.locator('main pre').allTextContents(), usage.steps.map(step => step.code))
+        await layout()
       } else {
         assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), route ? new URL(base).pathname + route : '#')
       }
@@ -392,7 +397,7 @@ async function test(browser, lang) {
   assert.match(html, /Page not found/)
   assert.match(html, /ページが見つかりません/)
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text()
-  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 14)
+  assert.equal(sitemap.split('<loc>https://staticdatabase.org/').length - 1, 16)
   assert.doesNotMatch(sitemap, /404/)
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,

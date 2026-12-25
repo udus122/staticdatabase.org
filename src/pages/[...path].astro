@@ -5,7 +5,6 @@ import Faq from '../components/Faq.astro'
 import Home from '../components/Home.astro'
 import Demo from '../components/Demo.astro'
 import Directory from '../components/Directory.astro'
-import SdbGuide from '../components/SdbGuide.astro'
 import TypesGuide from '../components/TypesGuide.astro'
 import { loadSite } from '../lib/site'
 
@@ -18,7 +17,6 @@ export async function getStaticPaths() {
       'faq',
       'architecture',
       'patterns',
-      'sdb',
       'ecosystem',
       'resources',
       'fdl',
@@ -45,8 +43,6 @@ const { site, page } = Astro.props
       <ArchitectureGuide site={site} />
     ) : page === 'patterns' ? (
       <TypesGuide site={site} />
-    ) : page === 'sdb' ? (
-      <SdbGuide site={site} />
     ) : page === 'faq' ? (
       <Faq site={site} />
     ) : page === 'fdl' ? (

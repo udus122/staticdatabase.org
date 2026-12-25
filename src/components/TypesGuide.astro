@@ -7,7 +7,7 @@ import TypeIcon from './TypeIcon.astro'
 interface Props {
   site: Site
 }
-const { home, sdb, types: guide } = Astro.props.site
+const { ui, types: guide } = Astro.props.site
 const { choose, mechanism, versions } = guide
 ---
 
@@ -83,9 +83,9 @@ const { choose, mechanism, versions } = guide
     <ExampleList items={versions.examples} />
   </section>
   <section>
-    <h2 id="sdb">{sdb.title}</h2>
-    <p>{sdb.lead}</p>
-    <p><a href={home + 'sdb/'}>{sdb.more} →</a></p>
+    <h2 id="sdb">{ui.sdb.title}</h2>
+    <p>{ui.sdb.body}</p>
+    <p><a href={ui.sdb.url}>{ui.sdb.link}</a></p>
   </section>
 </main>
 <style>

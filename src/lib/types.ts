@@ -1,5 +1,4 @@
 import types from '../../patterns.json'
-import sdb from '../../sdb.json'
 
 export type Lang = 'en' | 'ja'
 type Localized<T> = T extends { en: string; ja: string }
@@ -23,29 +22,6 @@ export type TypesGuide = Localized<typeof types>
 
 export function loadTypes(lang: Lang) {
   return localize(types, lang) as TypesGuide
-}
-
-export function loadSdb(lang: Lang) {
-  return localize(sdb, lang) as Localized<typeof sdb>
-}
-
-export function sdbSearchText({
-  lead,
-  usage,
-  features,
-  support,
-}: Localized<typeof sdb>) {
-  return [
-    lead,
-    usage.title,
-    ...usage.steps.flatMap(({ title, body }) => [title, body]),
-    features.title,
-    ...features.items.flatMap(({ title, body }) => [title, body]),
-    support.title,
-    ...support.rows.flatMap(({ call, body }) => [call, body]),
-    support.note,
-    support.hybrid,
-  ].join(' ')
 }
 
 // Text shown on the page, without URLs and IDs, for site search.

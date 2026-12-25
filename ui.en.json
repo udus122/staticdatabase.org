@@ -3,6 +3,12 @@
   "footerGuide": "Guide",
   "footerResources": "Tools and resources",
   "archNav": "Architecture",
+  "sdb": {
+    "title": "Build a static database with SDB",
+    "body": "SDB (Static Database Builder) is an open-source library that turns CSV or Parquet into search files and the functions your app calls to search them. It also checks search results, compares settings, deploys the files and switches versions. It is developed by the maintainer of this site.",
+    "link": "Read the SDB documentation",
+    "url": "https://sdb.staticdatabase.org/"
+  },
   "typesNav": "Patterns",
   "usesMore": "See all resources",
   "benefitsMore": "Compare with a traditional setup",

@@ -72,7 +72,6 @@ function pageVersion(lang) {
     '',
     'architecture/',
     'patterns/',
-    'sdb/',
     'faq/',
     'fdl/',
   ]) {

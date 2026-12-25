@@ -10,7 +10,7 @@ interface Props {
   site: Site
 }
 const { site } = Astro.props
-const { ui, home, guide, sdb } = site
+const { ui, home, guide } = site
 const sections = (category: string) =>
   guide.sections.filter((s) => s.category === category)
 ---
@@ -100,9 +100,9 @@ const sections = (category: string) =>
       >
     </section>
     <section id="sdb">
-      <h2>{sdb.title}</h2>
-      <p>{sdb.lead}</p>
-      <a class="catalog-link" href={home + 'sdb/'}>{sdb.more} →</a>
+      <h2>{ui.sdb.title}</h2>
+      <p>{ui.sdb.body}</p>
+      <a class="catalog-link" href={ui.sdb.url}>{ui.sdb.link}</a>
     </section>
     <section id="faq">
       <h2>{ui.faq}</h2>

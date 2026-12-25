@@ -1,0 +1,10 @@
+{
+  "id": "zarr",
+  "name": "Zarr",
+  "category": "format",
+  "url": "https://zarr.dev/",
+  "description": {
+    "ja": "多次元の配列を区画に分けて保存し、必要な範囲だけを読み込める形式です。気象や衛星観測のデータに使われています。",
+    "en": "Stores multidimensional arrays in chunks so clients can read just the range they need. Common for weather and satellite data."
+  }
+}

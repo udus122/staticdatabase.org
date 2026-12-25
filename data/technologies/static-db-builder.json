@@ -2,10 +2,10 @@
   "id": "static-db-builder",
   "name": "SDB",
   "category": "publishing",
-  "url": "https://github.com/queria-io/static-db-builder",
+  "url": "https://sdb.staticdatabase.org/",
   "logo": "/logos/sdb.svg",
   "description": {
-    "ja": "CSV や Parquet から検索用のファイルと型付きのクライアントを作ります。公開前に検索結果の確認や設定の比較もできます。現在はアルファ版です。",
-    "en": "Builds search files and a typed client from CSV or Parquet, with tools to test results and compare settings before publishing. Currently in alpha."
+    "ja": "CSV や Parquet から、検索用のファイルと型の付いた検索関数を作ります。公開前に検索結果を検査し、クラウドのストレージへのデプロイとバージョンの切り替えも行います。",
+    "en": "Builds search files and typed search functions from CSV or Parquet. It also checks the results before release, deploys to cloud storage and switches versions."
   }
 }

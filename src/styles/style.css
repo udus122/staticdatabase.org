@@ -114,7 +114,6 @@ button {
   font-weight: 600;
   font-size: 14px;
 }
-header nav > a[aria-current="true"],
 header nav a[aria-current="page"],
 nav a:hover,
 footer a {

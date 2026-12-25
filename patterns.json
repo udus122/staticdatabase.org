@@ -1,20 +1,20 @@
 {
-  "title": { "en": "Types of static databases", "ja": "静的データベースの種類" },
-  "more": { "en": "Compare the types", "ja": "各種類の用途と仕組みを見る" },
+  "title": { "en": "Static database patterns", "ja": "静的データベースのパターン" },
+  "more": { "en": "Compare the patterns", "ja": "各パターンの用途と仕組みを見る" },
   "lead": {
-    "en": "There are eight basic types of static database, grouped by how you search the data, plus hybrids that combine them. With every type, you put files on static hosting such as object storage, and the app searches them itself.",
-    "ja": "静的データベースは、検索方法によって8種類に分けられます。複数の種類を組み合わせたハイブリッド型もあります。どの種類も、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。"
+    "en": "Static databases follow eight basic patterns, grouped by how you search the data, plus hybrids that combine them. With every pattern, you put files on static hosting such as object storage, and the app searches them itself.",
+    "ja": "静的データベースは、検索方法によって8つのパターンに分けられます。複数のパターンを組み合わせたハイブリッド型もあります。どのパターンも、オブジェクトストレージなどに置いたファイルをアプリの中で検索します。"
   },
   "choose": {
     "title": { "en": "Use cases and tools", "ja": "用途と代表的な技術" },
     "headers": [
-      { "en": "Type", "ja": "種類" },
+      { "en": "Pattern", "ja": "パターン" },
       { "en": "Use case", "ja": "用途" },
       { "en": "Format", "ja": "形式" },
       { "en": "Tools", "ja": "ツール" }
     ]
   },
-  "details": { "en": "How each type works", "ja": "各種類の仕組み" },
+  "details": { "en": "How each pattern works", "ja": "各パターンの仕組み" },
   "caution": { "en": "Note:", "ja": "注意点" },
   "types": [
     {
@@ -50,8 +50,8 @@
         "ja": "表とインデックスを1つのファイルにまとめます。インデックスを順にたどり、該当する行のページを読みます。"
       },
       "caution": {
-        "en": "Each page points to the next, so partial reads take several round trips.",
-        "ja": "ページを読むまで次の場所が分からないため、一部だけを読むと通信の往復が重なります。"
+        "en": "In SQLite, a query that can’t use an index reads the whole table. Each page also points to the next, so partial reads take several round trips.",
+        "ja": "SQLite では、インデックスを使えない検索や集計で、表全体を読みます。また、ページを読むまで次の場所が分からないため、通信の往復が重なります。"
       },
       "formats": [
         { "name": "SQLite", "url": "https://www.sqlite.org/fileformat2.html" },
@@ -112,12 +112,12 @@
       "by": { "en": "Similarity of meaning or appearance", "ja": "意味や見た目の近さ" },
       "task": { "en": "Find similar images or passages", "ja": "似た画像や文章を探す" },
       "how": {
-        "en": "Text or images are converted into vectors and grouped by similarity. A search reads only the groups closest to the query.",
-        "ja": "文章や画像をベクトルに変換し、近いもの同士をグループにまとめます。検索する内容に近いグループだけを読みます。"
+        "en": "Text or images are converted into vectors, and a search finds the vectors closest to the query. With many vectors, they are grouped by similarity and only the closest groups are read. A smaller set can be compared in full.",
+        "ja": "文章や画像をベクトルに変換し、検索する内容に近いものを探します。件数が多ければ、近いもの同士をグループにまとめ、近いグループだけを読みます。少なければ、すべてのベクトルと比べます。"
       },
       "caution": {
-        "en": "The search can miss some matches. You also have to convert the query with the same model as the data.",
-        "ja": "一部の結果を見落とすことがあります。検索する内容も、データと同じモデルで変換する必要があります。"
+        "en": "Reading only some groups can miss matches. You also have to convert the query with the same model as the data.",
+        "ja": "一部のグループだけを読むと、近いものを見落とすことがあります。検索する内容も、データと同じモデルで変換する必要があります。"
       },
       "formats": [
         { "name": "Lance", "url": "https://lance.org/format/index/vector/" },
@@ -188,8 +188,8 @@
         "ja": "経路を探す、人・組織・作品などの関係をたどる"
       },
       "how": {
-        "en": "Items and the connections between them are stored in blocks that can be read separately. A search starts at one item and reads only the blocks it reaches.",
-        "ja": "ものとつながりを、分けて読めるまとまりごとに保存します。出発点からたどり、必要なまとまりだけを読みます。"
+        "en": "Items and the connections between them are stored in blocks that can be read separately. A search starts at one item and reads only the blocks it reaches. If you only follow a few steps, a table of connections looked up by key is enough.",
+        "ja": "ものとつながりを、分けて読めるまとまりごとに保存します。出発点からたどり、必要なまとまりだけを読みます。数段先までなら、つながりを1行ずつ入れた表をキーで引く方法でもたどれます。"
       },
       "caution": {
         "en": "The further a search goes, the more requests it needs. The .rete format can still change before version 1.0.",
@@ -214,7 +214,7 @@
       },
       "how": {
         "en": "A hybrid uses two or more of the eight search methods together. For example, SQLite FTS5 combines SQL filters with full-text search in one query. You can also use a separate format for each task, such as Pagefind for articles and Parquet for statistics, and connect them in the app with shared IDs.",
-        "ja": "8種類のうち、2つ以上の検索方法を一緒に使います。たとえば SQLite FTS5 では、SQL での絞り込みと全文検索を1つのクエリで使えます。記事の検索は Pagefind、統計の集計は Parquet のように形式を使い分け、共通の ID でつなぐ方法もあります。"
+        "ja": "8つのパターンのうち、2つ以上の検索方法を一緒に使います。たとえば SQLite FTS5 では、SQL での絞り込みと全文検索を1つのクエリで使えます。記事の検索は Pagefind、統計の集計は Parquet のように形式を使い分け、共通の ID でつなぐ方法もあります。"
       },
       "caution": {
         "en": "With separate formats, update all the files together. Otherwise, search results and statistics may come from different dates.",
@@ -233,8 +233,8 @@
   "mechanism": {
     "title": { "en": "How they work", "ja": "共通の仕組み" },
     "intro": {
-      "en": "When the data is too large to download in full, most types follow the same three steps.",
-      "ja": "データが大きく、全体をダウンロードできない場合、多くの種類は次の3段階でデータを読みます。"
+      "en": "When the data is too large to download in full, most patterns follow the same three steps.",
+      "ja": "データが大きく、全体をダウンロードできない場合、多くのパターンでは次の3段階でデータを読みます。"
     },
     "steps": [
       {
@@ -273,8 +273,8 @@
   "versions": {
     "title": { "en": "Managing versions across files", "ja": "データのバージョン管理" },
     "body": {
-      "en": "These tools record which files make up each version of a dataset. You use them together with one of the types above. Readers can keep using one version while you publish the next.",
-      "ja": "どのファイルを合わせると1つの版になるかを記録する仕組みです。基本の種類に重ねて使い、新しい版を公開している間も、利用者は1つの版を読み続けられます。"
+      "en": "These tools record which files make up each version of a dataset. You use them together with one of the patterns above. Readers can keep using one version while you publish the next.",
+      "ja": "どのファイルを合わせると1つの版になるかを記録する仕組みです。これらのパターンに重ねて使い、新しい版を公開している間も、利用者は1つの版を読み続けられます。"
     },
     "examples": [
       {

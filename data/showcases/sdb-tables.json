@@ -1,0 +1,18 @@
+{
+  "id": "sdb-tables",
+  "kind": "article",
+  "publisher": "SDB",
+  "url": "https://sdb.staticdatabase.org/guide/tables/",
+  "technologies": [
+    "static-db-builder",
+    "parquet"
+  ],
+  "title": {
+    "ja": "CSV の表をアプリから検索する",
+    "en": "Search a CSV table from an app"
+  },
+  "description": {
+    "ja": "SDB で表から検索用のファイルを作り、ID での検索、部分一致、条件での絞り込み、SQL での集計を使い分ける手順です。",
+    "en": "How to build search files from a table with SDB, then look up IDs, match part of a name, filter by any condition or run SQL."
+  }
+}

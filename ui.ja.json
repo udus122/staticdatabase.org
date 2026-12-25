@@ -3,6 +3,13 @@
   "footerGuide": "ガイド",
   "footerResources": "技術と資料",
   "archNav": "アーキテクチャ",
+  "sdb": {
+    "title": "SDB で静的データベースを作る",
+    "body": "SDB（Static Database Builder）は、CSV や Parquet から検索用のファイルとアプリの検索関数を作る、オープンソースのライブラリです。検索結果の検査、設定の比較、デプロイとバージョンの切り替えも行います。このサイトの運営者が開発しています。",
+    "link": "SDB のドキュメントを読む",
+    "url": "https://sdb.staticdatabase.org/ja/"
+  },
+  "typesNav": "パターン",
   "usesMore": "リソースをもっと見る",
   "benefitsMore": "従来の構成と比較する",
   "limitsMore": "向かないケースと代替案を見る",

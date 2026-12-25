@@ -172,7 +172,7 @@ export async function loadSite(lang: 'en' | 'ja') {
     types: {
       title: types.title,
       body: searchText(types),
-      url: 'architecture/types/',
+      url: 'patterns/',
     },
     demoTitle: ui.query,
     demoText: [

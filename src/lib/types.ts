@@ -1,4 +1,4 @@
-import types from '../../types.json'
+import types from '../../patterns.json'
 
 export type Lang = 'en' | 'ja'
 type Localized<T> = T extends { en: string; ja: string }

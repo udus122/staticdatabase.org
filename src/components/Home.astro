@@ -99,6 +99,11 @@ const sections = (category: string) =>
         >{ui.limitsMore} →</a
       >
     </section>
+    <section id="sdb">
+      <h2>{ui.sdb.title}</h2>
+      <p>{ui.sdb.body}</p>
+      <a class="catalog-link" href={ui.sdb.url}>{ui.sdb.link}</a>
+    </section>
     <section id="faq">
       <h2>{ui.faq}</h2>
       <Questions site={site} topic={guide.topics[0]} />

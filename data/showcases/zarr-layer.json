@@ -1,0 +1,17 @@
+{
+  "id": "zarr-layer",
+  "kind": "demo",
+  "publisher": "CarbonPlan",
+  "url": "https://zarr-layer.demo.carbonplan.org/",
+  "technologies": [
+    "zarr"
+  ],
+  "title": {
+    "ja": "Zarr の配列をブラウザの地図に表示する",
+    "en": "Show Zarr arrays on a browser map"
+  },
+  "description": {
+    "ja": "表示中の範囲に必要な区画だけを Zarr のファイルから読み込み、ブラウザで地図に描きます。地図タイルを事前に作る必要はありません。",
+    "en": "The browser reads only the Zarr chunks for the current view and draws them on the map, with no map tiles to prepare."
+  }
+}

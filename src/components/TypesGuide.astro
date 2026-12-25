@@ -7,12 +7,11 @@ import TypeIcon from './TypeIcon.astro'
 interface Props {
   site: Site
 }
-const { home, ui, types: guide } = Astro.props.site
+const { ui, types: guide } = Astro.props.site
 const { choose, mechanism, versions } = guide
 ---
 
 <main class="detail types">
-  <a class="parent" href={home + 'architecture/'}>← {ui.archNav}</a>
   <h1>{guide.title}</h1>
   <p>{guide.lead}</p>
   <section>
@@ -83,6 +82,11 @@ const { choose, mechanism, versions } = guide
     <p>{versions.body}</p>
     <ExampleList items={versions.examples} />
   </section>
+  <section>
+    <h2 id="sdb">{ui.sdb.title}</h2>
+    <p>{ui.sdb.body}</p>
+    <p><a href={ui.sdb.url}>{ui.sdb.link}</a></p>
+  </section>
 </main>
 <style>
   h1 {
@@ -106,16 +110,6 @@ const { choose, mechanism, versions } = guide
     color: var(--muted);
     line-height: 1.85;
     margin: 12px 0;
-  }
-  .parent {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--purple);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .parent:hover {
-    text-decoration: underline;
   }
   p a,
   td a {
